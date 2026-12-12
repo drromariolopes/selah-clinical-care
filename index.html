@@ -1162,6 +1162,22 @@ let usuarioEditando=null;
 let auth=null;
 let storage=null;
 let functionsSvc=null;
+// "Minhas Referências Médicas": precisa estar declarado bem cedo pelo mesmo
+// motivo do CONFIG_OAUTH logo abaixo — aplicarPerfil() -> atualizarVisibilidadeReferencias()
+// lê configReferenciasMedicas.ativo já na primeira execução do script. Os
+// valores reais (ligado/desligado e URLs) chegam depois via watchConfigReferencias().
+let configReferenciasMedicas = {
+  ativo: true,
+  urls: {
+    whitebook: 'https://www.whitebook.com.br/',
+    // Endereço oficial do portal web do WeMEDS não confirmado neste momento —
+    // por padrão aponta para a ficha oficial do app (App Store). Ajuste aqui
+    // (Usuários → Minhas Referências Médicas) assim que tiver a URL correta.
+    wemeds: 'https://apps.apple.com/br/app/wemeds/id1446915058',
+    msd: 'https://www.msdmanuals.com/pt/profissional',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/'
+  }
+};
 // "Meu Backup Médico" (camada 3, backup pessoal, por profissional): precisa
 // estar declarado bem cedo porque aplicarPerfil() -> atualizarVisibilidadeMeuBackup()
 // lê CONFIG_OAUTH logo na primeira execução do script (mesmo motivo do
@@ -3545,23 +3561,13 @@ let configDocumentos = { rodape:'', assinaturaUrl:'', assinaturaPath:'' };
 // Só vincula para fora (Whitebook, WeMEDS, Manual MSD, PubMed) — nunca
 // incorpora essas páginas por iframe, nunca pede/guarda senha dessas
 // plataformas, nunca envia dado de paciente a elas. Visível só no painel de
-// quem tem perfil "medico" (perfil "recepcionista" nunca vê a aba, pela
-// mesma trava .clinico-only já usada em Prontuários/Documentos/Financeiro).
-// Admin pode ligar/desligar o módulo inteiro e ajustar os endereços, sem
-// nunca ter acesso a login/senha pessoal de cada médico(a) nessas plataformas
-// (o app não guarda credencial nenhuma dessas plataformas — só o link).
-let configReferenciasMedicas = {
-  ativo: true,
-  urls: {
-    whitebook: 'https://www.whitebook.com.br/',
-    // Endereço oficial do portal web do WeMEDS não confirmado neste momento —
-    // por padrão aponta para a ficha oficial do app (App Store). Ajuste aqui
-    // (Usuários → Minhas Referências Médicas) assim que tiver a URL correta.
-    wemeds: 'https://apps.apple.com/br/app/wemeds/id1446915058',
-    msd: 'https://www.msdmanuals.com/pt/profissional',
-    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/'
-  }
-};
+// "Minhas Referências Médicas" (visível só para quem tem perfil "medico";
+// "recepcionista" nunca vê a aba, pela mesma trava .clinico-only já usada em
+// Prontuários/Documentos/Financeiro). Admin pode ligar/desligar o módulo
+// inteiro e ajustar os endereços, sem nunca ter acesso a login/senha pessoal
+// de cada médico(a) nessas plataformas (o app não guarda credencial nenhuma
+// dessas plataformas — só o link). Config/valores padrão: ver declaração de
+// configReferenciasMedicas perto do topo do arquivo.
 function watchConfigReferencias(){
   if(!db) return;
   db.doc('config/referenciasMedicas').onSnapshot(snap=>{
