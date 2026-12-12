@@ -109,24 +109,82 @@ service cloud.firestore {
       return request.resource.data.diff(resource.data).affectedKeys().hasAny(['evolucoes']);
     }
 
+    // --- Isolamento de pacientes por profissional (carteira própria) ---
+    // Cada paciente carrega um array `vinculados` com os UIDs dos médicos
+    // autorizados a ver o prontuário completo. Reversão deliberada da regra
+    // anterior ("qualquer médico vê qualquer paciente"), a pedido explícito:
+    // agora só quem está em `vinculados` (ou admin/conta principal, para
+    // suporte/auditoria) lê ou edita. O vínculo é criado (a) na criação do
+    // paciente — o próprio criador entra sozinho — ou (b) quando outro
+    // médico cadastra o MESMO paciente (confirmado por CPF/CI batendo em
+    // /pacientesIndex) e só assim recebe acesso ao histórico já existente.
+    function souVinculadoAoPaciente() {
+      return request.auth.uid in resource.data.get('vinculados', []);
+    }
+    function vejoQualquerPaciente() {
+      return souAdmin() || souContaPrincipal();
+    }
+    // Escrita restrita que só acrescenta o PRÓPRIO uid a `vinculados`, sem
+    // tocar em nenhum outro campo — é a única operação permitida a um
+    // médico que ainda não está vinculado. Usa comparação por conjunto (não
+    // por posição) para não depender de como o cliente montou o array.
+    function tocaSomenteVinculados() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vinculados']);
+    }
+    function vinculoApenasAdicionaMeuUid() {
+      let antigos = resource.data.get('vinculados', []);
+      let novos = request.resource.data.get('vinculados', []);
+      return !(request.auth.uid in antigos) && request.auth.uid in novos
+        && novos.toSet() == antigos.toSet().union([request.auth.uid].toSet());
+    }
+
     match /pacientes/{id} {
-      // Qualquer médico(a) pode ver o prontuário completo (histórico de
-      // todos os profissionais) — é exigência clínica explícita do controle
-      // de acesso: reconhecer que é o mesmo paciente e dar contexto clínico
-      // a quem o atende depois. A recepção não lê esta coleção (nem
-      // souMedico() permite).
-      allow read: if souMedico();
-      allow create: if souMedico();
-      // Atualizar: só médico(a); campos restritos (alergias, medicação etc.)
-      // só por quem registrou a última evolução; e o array de evoluções só
-      // pode crescer por acréscimo de uma entrada nova com autorUid = quem
-      // está escrevendo agora — nunca alterar/apagar uma entrada já gravada.
-      allow update: if souMedico()
-        && (!tocaCamposRestritos() || podeEditarCamposRestritos())
-        && (!tocaEvolucoes() || (evolucoesAntesInalteradas() && evolucaoApenasAdicionadaPorMim()));
+      allow get: if souMedico() && (vejoQualquerPaciente() || souVinculadoAoPaciente());
+      // "list" só é aceito pelo Firestore se a CONSULTA em si já filtra por
+      // vinculados array-contains <meu uid> (espelha o padrão já usado em
+      // agenda/donoDaAgenda) — por isso o app faz essa consulta filtrada
+      // para um médico comum, e sem filtro só para admin/conta principal.
+      allow list: if souMedico() && (vejoQualquerPaciente() || souVinculadoAoPaciente());
+      // Criar: só médico(a), e só pode nascer vinculado a si mesmo — nunca
+      // já nascer vinculado a outra pessoa.
+      allow create: if souMedico() && request.resource.data.get('vinculados', []) == [request.auth.uid];
+      // Atualizar: dois caminhos possíveis.
+      // 1) Já sou vinculado: edição normal — campos restritos (alergias,
+      //    medicação etc.) só por quem registrou a última evolução; e o
+      //    array de evoluções só cresce por acréscimo de uma entrada nova
+      //    com autorUid = quem está escrevendo agora.
+      // 2) Ainda não sou vinculado: só posso acrescentar meu próprio uid a
+      //    `vinculados` (nada mais) — usado quando cadastro o mesmo
+      //    paciente que outro profissional já tinha, confirmado por
+      //    documento batendo em /pacientesIndex.
+      // 3) Admin/conta principal: pode corrigir SÓ o array `vinculados`
+      //    (nunca dado clínico) — usado na migração inicial (preencher
+      //    vinculados dos pacientes já cadastrados, a partir de quem já
+      //    registrou evolução) e em correções manuais pontuais.
+      allow update: if souMedico() && (
+        (souVinculadoAoPaciente()
+          && (!tocaCamposRestritos() || podeEditarCamposRestritos())
+          && (!tocaEvolucoes() || (evolucoesAntesInalteradas() && evolucaoApenasAdicionadaPorMim())))
+        || (tocaSomenteVinculados() && vinculoApenasAdicionaMeuUid())
+        || (vejoQualquerPaciente() && tocaSomenteVinculados())
+      );
       // Excluir o PRONTUÁRIO INTEIRO de um paciente é ação administrativa
       // grave (não existe essa função na interface hoje) — restrita a admin.
       allow delete: if souAdmin();
+    }
+
+    // Índice mínimo CPF/CI -> id do paciente, usado só para detectar "este
+    // documento já existe" na hora do cadastro, sem expor nenhum dado
+    // clínico/pessoal (nome, telefone etc. nunca entram aqui — só o id).
+    // Doc id = "cpf_<dígitos>" ou "ci_<dígitos>", então um médico nunca
+    // consegue "roubar" um documento já indexado: create falha se o id já
+    // existe. Edição/remoção ficam restritas a admin (correção manual rara).
+    match /pacientesIndex/{docId} {
+      allow read: if souMedico();
+      allow create: if souMedico()
+        && request.resource.data.keys().hasOnly(['pacienteId'])
+        && request.resource.data.pacienteId is string;
+      allow update, delete: if souAdmin() || souContaPrincipal();
     }
 
     match /agenda/{id} {

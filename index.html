@@ -3886,7 +3886,7 @@ function atenderPaciente(nomePaciente, agendaId){
   if(!id){
     const aviso = document.getElementById('pac-nao-cadastrado-aviso');
     if(aviso){
-      aviso.textContent = 'Paciente "'+nomePaciente+'" ainda não está cadastrado. Vá até a aba Agenda, abra "Cadastro de paciente" e cadastre-o usando exatamente este nome: "'+nomePaciente+'".';
+      aviso.textContent = 'Paciente "'+nomePaciente+'" não encontrado na sua carteira de atendimento. Cadastre o paciente (aba Agenda → "Cadastro de paciente", usando exatamente este nome: "'+nomePaciente+'") para iniciar um novo vínculo assistencial — se o mesmo CPF/C.I. já tiver prontuário com outro profissional, o acesso é liberado automaticamente.';
       aviso.style.display='block';
     }
     document.getElementById('pac-select').value = '';
@@ -3901,8 +3901,22 @@ function atenderPaciente(nomePaciente, agendaId){
 }
 
 // ---------- PACIENTES / PRONTUARIO ----------
+// Normaliza CPF/CI para comparação e para a chave do índice (só dígitos).
+function normalizarDocumento(s){
+  return (s||'').replace(/\D/g,'');
+}
 function watchPacientes(){
-  db.collection('pacientes').orderBy('nome','asc').onSnapshot(snap=>{
+  // Isolamento por carteira: um médico comum só recebe (via listener em
+  // tempo real) os pacientes aos quais está vinculado — o Firestore exige
+  // que a própria consulta já filtre por "vinculados array-contains meu
+  // uid" para aceitar essa regra (mesmo padrão usado na Agenda). Admin e
+  // conta principal continuam vendo todos, para suporte/auditoria.
+  const meuUidAtual = auth && auth.currentUser ? auth.currentUser.uid : null;
+  const vejoTodos = souContaPrincipalLocal() || souAdminLocal();
+  const query = (vejoTodos || !meuUidAtual)
+    ? db.collection('pacientes').orderBy('nome','asc')
+    : db.collection('pacientes').where('vinculados','array-contains', meuUidAtual).orderBy('nome','asc');
+  query.onSnapshot(snap=>{
     patients={};
     const sel=document.getElementById('pac-select');
     const cur=sel.value;
@@ -3969,6 +3983,43 @@ function encontrarPacientesDuplicados(dados, ignorarId){
   });
   return achados;
 }
+// Consulta o índice mínimo CPF/CI -> id do paciente (sem nenhum dado
+// clínico/pessoal) para detectar, na hora do cadastro, se este documento já
+// pertence a outro profissional. Nunca usado para busca por nome/telefone —
+// isolamento por carteira exige documento batendo, não dado alterável.
+async function buscarPacienteNoIndice(tipo, valorNormalizado){
+  if(!valorNormalizado) return null;
+  const snap = await db.doc('pacientesIndex/'+tipo+'_'+valorNormalizado).get();
+  return snap.exists ? (snap.data().pacienteId||null) : null;
+}
+// Vincula ao MEU uid um paciente já cadastrado por outro profissional (mesmo
+// documento) — a regra do Firestore só permite, a quem ainda não está
+// vinculado, essa escrita específica (só acrescenta o próprio uid, nunca
+// toca em nenhum outro campo do prontuário). Depois de vinculado, busco o
+// documento para exibir na hora, sem esperar o listener em tempo real.
+async function vincularPacienteExistente(id){
+  const meuUidAtual = auth && auth.currentUser ? auth.currentUser.uid : null;
+  if(!meuUidAtual) throw new Error('Sessão inválida.');
+  await db.doc('pacientes/'+id).update({
+    vinculados: firebase.firestore.FieldValue.arrayUnion(meuUidAtual)
+  });
+  const snap = await db.doc('pacientes/'+id).get();
+  if(snap.exists) patients[id] = snap.data();
+}
+// Abre um paciente no prontuário mesmo que o <select> ainda não tenha a
+// opção dele (acabou de ser vinculado e o listener em tempo real ainda não
+// reconciliou) — adiciona a opção na hora se faltar.
+function abrirPacienteNoProntuario(id){
+  const p = patients[id];
+  if(!p) return;
+  const sel = document.getElementById('pac-select');
+  if(![...sel.options].some(o=>o.value===id)){
+    const o=document.createElement('option'); o.value=id; o.textContent=p.nome; sel.appendChild(o);
+  }
+  sel.value = id;
+  selectPaciente();
+  document.getElementById('pac-detail').scrollIntoView({behavior:'smooth', block:'start'});
+}
 async function addPaciente(){
   const nome=document.getElementById('pac-nome').value.trim();
   if(!nome){ alert('Informe o nome do paciente.'); return; }
@@ -3992,15 +4043,62 @@ async function addPaciente(){
     await db.doc('pacientes/'+pacienteCadastroExistenteId).update(dados);
     registrarAuditoria('paciente', `Cadastro de ${nome} atualizado`);
   } else {
+    // 1) Duplicidade dentro da MINHA própria carteira (nome/doc parecido) —
+    // aviso simples, como antes.
     const duplicados = encontrarPacientesDuplicados(dados, pacienteCadastroExistenteId);
     if(duplicados.length){
       const lista = duplicados.map(d=>`- ${d.p.nome}${d.p.nascimento?' (nasc. '+d.p.nascimento+')':''} — ${d.motivo}`).join('\n');
-      const continuar = confirm('Já existe um cadastro parecido:\n\n'+lista+'\n\nDeseja cadastrar mesmo assim como um paciente novo?');
+      const continuar = confirm('Já existe um cadastro parecido na sua carteira:\n\n'+lista+'\n\nDeseja cadastrar mesmo assim como um paciente novo?');
       if(!continuar) return;
       registrarAuditoria('paciente', `Cadastro de ${nome} confirmado apesar de possível duplicidade com: ${duplicados.map(d=>d.p.nome).join(', ')}`);
     }
-    await db.collection('pacientes').add(Object.assign({evolucoes:[]}, dados));
-    registrarAuditoria('paciente', `Paciente ${nome} cadastrado`);
+
+    // 2) Mesmo documento (CPF/CI) já cadastrado por OUTRO profissional?
+    // Só documento concede vínculo automático — nunca nome, telefone,
+    // e-mail ou data de nascimento (exigência explícita de segurança).
+    const cpfNorm = normalizarDocumento(dados.cpf);
+    const ciNorm = normalizarDocumento(dados.ci);
+    let pacienteExistenteId = null;
+    try{
+      if(cpfNorm) pacienteExistenteId = await buscarPacienteNoIndice('cpf', cpfNorm);
+      if(!pacienteExistenteId && ciNorm) pacienteExistenteId = await buscarPacienteNoIndice('ci', ciNorm);
+    }catch(e){ console.error('Falha ao consultar índice de documentos', e); }
+
+    let avisoTexto = null;
+    if(pacienteExistenteId && patients[pacienteExistenteId]){
+      // Já é meu (carteira própria) — não duplica, só abre o existente.
+      avisoTexto = 'Você já tem este paciente cadastrado (mesmo documento). Abrindo o cadastro existente.';
+    } else if(pacienteExistenteId){
+      try{
+        await vincularPacienteExistente(pacienteExistenteId);
+        registrarAuditoria('paciente', `Vínculo criado automaticamente com paciente já cadastrado por outro profissional (mesmo ${cpfNorm?'CPF':'C.I.'}).`);
+        avisoTexto = 'Este paciente já tem prontuário com outro profissional (mesmo documento). Seu acesso foi liberado agora — você já pode ver o histórico completo e registrar seu próprio atendimento.';
+      }catch(e){
+        console.error('Falha ao vincular paciente existente', e);
+        alert('Não foi possível vincular automaticamente ao cadastro existente. Tente novamente ou avise o administrador.');
+        return;
+      }
+    } else {
+      // Paciente genuinamente novo — nasce vinculado só a mim.
+      const meuUidAtual = auth && auth.currentUser ? auth.currentUser.uid : null;
+      const novoDoc = await db.collection('pacientes').add(Object.assign({evolucoes:[], vinculados: meuUidAtual?[meuUidAtual]:[]}, dados));
+      try{
+        if(cpfNorm) await db.doc('pacientesIndex/cpf_'+cpfNorm).set({pacienteId: novoDoc.id});
+        if(ciNorm) await db.doc('pacientesIndex/ci_'+ciNorm).set({pacienteId: novoDoc.id});
+      }catch(e){
+        // Corrida rara (dois cadastros simultâneos com o mesmo documento):
+        // o paciente já foi criado, só não dá para garantir a indexação —
+        // registra em auditoria para revisão manual em vez de falhar
+        // silenciosamente.
+        console.error('Falha ao indexar documento do paciente', e);
+        registrarAuditoria('paciente', `Atenção: paciente ${nome} cadastrado mas não foi possível indexar o documento (possível corrida com outro cadastro simultâneo).`);
+      }
+      registrarAuditoria('paciente', `Paciente ${nome} cadastrado`);
+    }
+    if(pacienteExistenteId){
+      if(avisoTexto) alert(avisoTexto);
+      abrirPacienteNoProntuario(pacienteExistenteId);
+    }
   }
   pacienteCadastroExistenteId=null;
   const aviso=document.getElementById('cadastro-aviso-preenchido'); if(aviso) aviso.style.display='none';

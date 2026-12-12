@@ -25,13 +25,24 @@ service firebase.storage {
       return request.auth != null && request.auth.token.email != null &&
         request.auth.token.email.lower() == 'drromariolopes@gmail.com';
     }
+    function vejoQualquerPaciente() {
+      return souAdmin() || souContaPrincipal();
+    }
+    // Espelha o isolamento por carteira do Firestore (campo `vinculados` em
+    // /pacientes/{id}): anexos do prontuário (exames, documentos) só podem
+    // ser lidos/enviados por quem está vinculado àquele paciente específico,
+    // ou por admin/conta principal.
+    function souVinculadoAoPaciente(pacienteId) {
+      return request.auth.uid in
+        firestore.get(/databases/(default)/documents/pacientes/$(pacienteId)).data.get('vinculados', []);
+    }
 
     match /assinaturas/{arquivo} {
       allow read, write: if temPerfil();
     }
 
     match /prontuario/{pacienteId}/{arquivo} {
-      allow read, write: if souMedico();
+      allow read, write: if souMedico() && (vejoQualquerPaciente() || souVinculadoAoPaciente(pacienteId));
     }
 
     // Backups institucionais gerados pela Cloud Function agendada (Admin SDK,
