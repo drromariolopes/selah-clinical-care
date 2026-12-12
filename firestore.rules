@@ -194,17 +194,6 @@ service cloud.firestore {
       allow read, write: if temPerfil();
     }
 
-    // Caminho específico tem prioridade sobre o match genérico /config/{id}
-    // acima: só admin/conta principal pode LIGAR/DESLIGAR o módulo "Minhas
-    // Referências Médicas" ou trocar os endereços — qualquer pessoa com
-    // perfil continua podendo LER (precisa, para o app montar os cartões),
-    // mas não escrever. Este documento nunca guarda login/senha/token de
-    // nenhuma plataforma externa, só os endereços (URLs) de cada uma.
-    match /config/referenciasMedicas {
-      allow read: if temPerfil();
-      allow write: if souAdmin() || souContaPrincipal();
-    }
-
     match /contadores/{id} {
       allow read, write: if temPerfil();
     }
