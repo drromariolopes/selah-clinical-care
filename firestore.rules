@@ -38,6 +38,24 @@ service cloud.firestore {
         request.auth.token.email.lower() == 'drromariolopes@gmail.com';
     }
 
+    // Recepção/secretaria: único perfil que enxerga a agenda de TODOS os
+    // profissionais (pode criar/ver/remarcar/cancelar para qualquer um), sem
+    // que isso dê, por si só, acesso de edição ao prontuário clínico.
+    function souSecretaria() {
+      return temPerfil() && meuPerfilFirestore() == 'recepcionista';
+    }
+    // Quem vê/gerencia a agenda completa: recepção, a conta principal, ou
+    // quem tem o flag `admin` (correções administrativas). Espelha
+    // podeVerAgendaCompleta() no app.
+    function agendaCompletaPermitida() {
+      return souSecretaria() || souContaPrincipal() || souAdmin();
+    }
+    // Dono do agendamento = o médico gravado no campo medicoUid do próprio
+    // documento (leitura/escrita de doc já existente).
+    function donoDaAgenda() {
+      return resource.data.get('medicoUid', null) == request.auth.uid;
+    }
+
     // Campos do prontuário que só podem ser alterados por quem registrou a
     // última evolução do paciente (espelha a trava "outro profissional" que
     // já existe na interface — aqui ela vale de verdade, mesmo via API direta).
@@ -64,15 +82,79 @@ service cloud.firestore {
         .hasAny(camposRestritosProntuario());
     }
 
+    // --- Imutabilidade das evoluções já registradas (histórico clínico) ---
+    // Exigência do controle de acesso: um(a) médico(a) pode ver o histórico
+    // completo de um paciente atendido por outro(a) profissional, pode
+    // acrescentar sua própria evolução nova, mas NUNCA pode alterar, apagar
+    // ou reordenar uma evolução já gravada por qualquer autor (inclusive a
+    // própria). Hoje não existe nenhuma função de editar/excluir evolução na
+    // interface — toda evolução é sempre acrescentada ao final do array via
+    // evolucoes.push(...) — então esta regra não quebra nenhum recurso
+    // existente; ela só fecha, no banco, uma falha que já existia (até aqui
+    // qualquer médico(a) podia sobrescrever o array "evolucoes" inteiro,
+    // porque ele não fazia parte de camposRestritosProntuario()).
+    function evolucoesAntesInalteradas() {
+      let antigas = resource.data.get('evolucoes', []);
+      let novas = request.resource.data.get('evolucoes', []);
+      return novas.size() >= antigas.size() && novas[0:antigas.size()] == antigas;
+    }
+    function evolucaoApenasAdicionadaPorMim() {
+      let antigas = resource.data.get('evolucoes', []);
+      let novas = request.resource.data.get('evolucoes', []);
+      return novas.size() == antigas.size() ||
+        (novas.size() == antigas.size() + 1 &&
+          novas[antigas.size()].get('autorUid', null) == request.auth.uid);
+    }
+    function tocaEvolucoes() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasAny(['evolucoes']);
+    }
+
     match /pacientes/{id} {
+      // Qualquer médico(a) pode ver o prontuário completo (histórico de
+      // todos os profissionais) — é exigência clínica explícita do controle
+      // de acesso: reconhecer que é o mesmo paciente e dar contexto clínico
+      // a quem o atende depois. A recepção não lê esta coleção (nem
+      // souMedico() permite).
       allow read: if souMedico();
       allow create: if souMedico();
-      allow update: if souMedico() && (!tocaCamposRestritos() || podeEditarCamposRestritos());
-      allow delete: if souMedico();
+      // Atualizar: só médico(a); campos restritos (alergias, medicação etc.)
+      // só por quem registrou a última evolução; e o array de evoluções só
+      // pode crescer por acréscimo de uma entrada nova com autorUid = quem
+      // está escrevendo agora — nunca alterar/apagar uma entrada já gravada.
+      allow update: if souMedico()
+        && (!tocaCamposRestritos() || podeEditarCamposRestritos())
+        && (!tocaEvolucoes() || (evolucoesAntesInalteradas() && evolucaoApenasAdicionadaPorMim()));
+      // Excluir o PRONTUÁRIO INTEIRO de um paciente é ação administrativa
+      // grave (não existe essa função na interface hoje) — restrita a admin.
+      allow delete: if souAdmin();
     }
 
     match /agenda/{id} {
-      allow read, write: if temPerfil();
+      // Recepção/admin/conta principal veem e gerenciam a agenda de todos;
+      // um médico comum só enxerga (get/list) os próprios agendamentos —
+      // por isso a consulta do app para um médico comum SEMPRE inclui
+      // "where medicoUid == <seu uid>", já que o Firestore rejeita de
+      // imediato uma consulta de lista que a regra não consiga validar por
+      // documento (não filtra resultados em silêncio).
+      allow get: if agendaCompletaPermitida() || donoDaAgenda();
+      // Para "list" o Firestore só aceita esta regra se a CONSULTA em si já
+      // garantir a condição (um .where('medicoUid','==', meuUid) do lado do
+      // app) — uma consulta ampla sem esse filtro é rejeitada de imediato
+      // para quem não tem agendaCompletaPermitida(), nunca filtrada "por trás".
+      allow list: if agendaCompletaPermitida() || resource.data.get('medicoUid', null) == request.auth.uid;
+      // Criar: recepção/admin podem criar para qualquer médico(a); um
+      // médico comum só pode criar um agendamento já atribuído a si mesmo —
+      // não pode, nem manipulando a chamada diretamente, agendar "em nome"
+      // de outro profissional.
+      allow create: if agendaCompletaPermitida() ||
+        (temPerfil() && request.resource.data.get('medicoUid', null) == request.auth.uid);
+      // Atualizar/excluir: recepção/admin/conta principal podem mexer em
+      // qualquer agendamento (correções, reagendamentos, cancelamentos); o
+      // próprio médico(a) só pode mexer nos SEUS agendamentos, e não pode
+      // reatribuir um agendamento para outro medicoUid.
+      allow update: if agendaCompletaPermitida() ||
+        (donoDaAgenda() && request.resource.data.get('medicoUid', null) == resource.data.get('medicoUid', null));
+      allow delete: if agendaCompletaPermitida() || donoDaAgenda();
     }
 
     // 'admin' e 'perfil' são campos de privilégio: ninguém pode se auto-conceder

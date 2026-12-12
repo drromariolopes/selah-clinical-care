@@ -410,7 +410,7 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
     <div class="card">
       <div class="row">
         <div class="field"><label data-i18n>Paciente</label><input id="ag-paciente"></div>
-        <div class="field"><label data-i18n>Médico(a)</label><input id="ag-medico"></div>
+        <div class="field"><label data-i18n>Médico(a)</label><select id="ag-medico"></select></div>
       </div>
       <div class="row">
         <div class="field"><label data-i18n>Data</label><input type="date" id="ag-data"></div>
@@ -959,6 +959,20 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
       <h3 style="font-size:.95rem;margin:0 0 10px;" data-i18n>Acessos cadastrados</h3>
       <div id="usuarios-list"></div>
     </div>
+    <div class="card" id="mig-agenda-card" style="display:none;">
+      <h3 style="font-size:.95rem;margin:0 0 10px;" data-i18n>Migração: vincular agendamentos antigos a um médico(a) cadastrado(a)</h3>
+      <div class="perfil-aviso" style="margin-bottom:10px;">
+        Agendamentos criados antes desta atualização guardam o nome do(a) médico(a) como texto livre, sem vínculo com o cadastro de acesso.
+        Para que a nova restrição "cada médico(a) só vê sua própria agenda" funcione corretamente para eles, é preciso revisar e confirmar
+        o vínculo de cada um aqui, uma única vez. Agendamentos novos já são criados com esse vínculo automaticamente.
+        <b>Enquanto essa migração não for concluída, não publique a nova versão do firestore.rules restringindo a coleção "agenda"</b> —
+        agendamentos antigos sem vínculo ficariam temporariamente invisíveis para o médico(a) responsável.
+      </div>
+      <div id="mig-agenda-status" class="meta" style="margin-bottom:10px;"></div>
+      <div id="mig-agenda-lista"></div>
+      <button type="button" class="btn small" id="mig-agenda-aplicar-btn" onclick="aplicarMigracaoAgenda()" style="margin-top:10px;display:none;">Aplicar vínculos confirmados</button>
+      <div id="mig-agenda-resultado" class="meta" style="color:var(--primary);margin-top:8px;display:none;"></div>
+    </div>
     <div class="card">
       <h3 style="font-size:.95rem;margin:0 0 10px;" data-i18n>Modelos de documento e assinatura</h3>
       <div class="field"><label data-i18n>Texto de rodapé adicional (aparece em todos os documentos)</label><textarea id="cfg-rodape" placeholder="Ex: Consultório — Rua X, 123 — Tel: (xx) xxxx-xxxx" data-i18n-ph></textarea></div>
@@ -1146,6 +1160,7 @@ const DICIONARIO_ES = {
   "Número de registro profissional": "Número de registro profesional",
   "Preencha \"Seu nome\" no topo da página para ver o seu financeiro.": "Complete \"Su nombre\" en la parte superior de la página para ver su información financiera.",
   "Somente a conta drromariolopes@gmail.com pode cadastrar novos acessos. Se precisar de um acesso novo, peça ao administrador principal.": "Solo la cuenta drromariolopes@gmail.com puede crear nuevos accesos. Si necesita un acceso nuevo, pida al administrador principal.",
+  "Migração: vincular agendamentos antigos a um médico(a) cadastrado(a)": "Migración: vincular citas antiguas a un médico(a) registrado(a)",
   "Senha provisória": "Contraseña provisoria",
   "Usuários": "Usuarios",
   "Cancelar edição": "Cancelar edición",
@@ -1522,7 +1537,12 @@ if(auth) auth.onAuthStateChanged(async (fbUser)=>{
   if(fbUser){
     db = firebase.firestore();
     try{ storage = firebase.storage(); }catch(e){ console.error('Storage indisponível', e); }
-    watchAgenda();
+    // watchAgenda() NÃO é chamado aqui: ele precisa saber o perfil (médico vs
+    // recepcionista) e o uid do usuário para montar a consulta certa (agenda
+    // completa para recepcionista/admin, ou filtrada por medicoUid para um
+    // médico comum — exigido pelas regras do Firestore). Por isso só é
+    // chamado dentro de entrarComoUsuario(), mais abaixo, quando o perfil já
+    // é conhecido.
     // watchPacientes() (prontuários) é chamado só depois de confirmar que o
     // perfil é "medico" — recepcionista não deve nem baixar esses dados do
     // Firestore para o navegador, não só deixar de vê-los na tela.
@@ -2111,6 +2131,13 @@ carregarNoticias();
 aplicarRotaPublica();
 
 function souAdminLocal(){ return localStorage.getItem('meuAdmin')==='1'; }
+// Quem pode ver/gerenciar a agenda de TODOS os profissionais (não só a sua):
+// recepcionista (perfil fixo para isso), a conta principal, ou quem tem o
+// flag "admin" do Firestore. Espelha podeVerAgendaCompleta() nas regras do
+// Firestore (lá chamada agendaCompletaPermitida()).
+function podeVerAgendaCompleta(){
+  return (localStorage.getItem('meuPerfil')||'')==='recepcionista' || souContaPrincipalLocal() || souAdminLocal();
+}
 function aplicarVisibilidadeAdmin(){
   const sou = souAdminLocal();
   const admWrap = document.getElementById('ger-admin-wrap');
@@ -2118,6 +2145,7 @@ function aplicarVisibilidadeAdmin(){
   renderUsuariosList();
   atualizarBotaoGerSalvar();
   aplicarVisibilidadeCriarAcesso();
+  atualizarCardMigracaoAgenda();
 }
 // Esconde por completo o cartão de "Criar novo acesso" (inclusive o formulário)
 // de quem não é a conta principal — ela some da tela, não só o botão fica
@@ -2144,6 +2172,11 @@ function entrarComoUsuario(dados){
   atualizarNomeNosImpressos(dados.nome);
   aplicarPerfil();
   aplicarVisibilidadeAdmin();
+  // Só agora o perfil (e o uid, via auth.currentUser) são conhecidos, então
+  // é aqui — não no onAuthStateChanged — que a agenda é carregada, já com a
+  // consulta certa (completa ou filtrada por medicoUid).
+  watchAgenda();
+  atualizarSelectMedicoAgenda();
   document.getElementById('login-overlay').style.display='none';
   document.getElementById('app-wrap').style.display='block';
 }
@@ -2200,17 +2233,118 @@ async function logout(){
 
 // ---------- AGENDA ----------
 let agendaTodos=[];
+let agendaUnsubscribe=null;
 // Guarda qual agendamento está sendo atendido no momento, para que o botão
 // "Encerrar atendimento" (aba Documentos) saiba qual marcar como concluído.
 let agendaIdEmAtendimento=null;
+// Chamado só depois que o perfil/uid do usuário logado já são conhecidos
+// (de dentro de entrarComoUsuario()). Um médico comum só recebe os próprios
+// agendamentos (filtro medicoUid na própria consulta, exigido pelas regras
+// do Firestore — uma consulta sem esse filtro seria rejeitada); recepcionista
+// e administração recebem a agenda completa, como antes.
 function watchAgenda(){
-  db.collection('agenda').orderBy('data','asc').onSnapshot(snap=>{
+  if(!db) return;
+  if(agendaUnsubscribe){ agendaUnsubscribe(); agendaUnsubscribe=null; }
+  let query = db.collection('agenda');
+  if(podeVerAgendaCompleta()){
+    query = query.orderBy('data','asc');
+  } else {
+    const meuUidAtual = auth && auth.currentUser ? auth.currentUser.uid : null;
+    if(!meuUidAtual){ agendaTodos=[]; renderCalendario(); renderAgendadosList(); return; }
+    // Nota de implantação: esta consulta (where medicoUid + orderBy data) exige
+    // um índice composto no Firestore. Se ainda não existir, o próprio
+    // Firebase mostra, no console do navegador, um link para criá-lo com um
+    // clique na primeira vez que um médico comum fizer login.
+    query = query.where('medicoUid','==', meuUidAtual).orderBy('data','asc');
+  }
+  agendaUnsubscribe = query.onSnapshot(snap=>{
     agendaTodos = snap.docs.map(d=>Object.assign({id:d.id}, d.data()));
     renderCalendario();
     renderAgendadosList();
+    atualizarSelectMedicoAgenda();
+    atualizarCardMigracaoAgenda();
     if(document.getElementById('panel-inicio') && document.getElementById('panel-inicio').style.display!=='none') renderDashboard();
     if(document.getElementById('panel-financeiro') && document.getElementById('panel-financeiro').style.display!=='none') renderFinanceiro();
-  }, e=>{ console.error(e); });
+  }, e=>{ console.error('watchAgenda', e); });
+}
+// Agendamentos antigos ainda sem medicoUid (criados antes desta atualização).
+function agendaSemMedicoUid(){
+  return agendaTodos.filter(a=> !a.medicoUid && a.medico);
+}
+// Tenta casar o nome livre gravado no agendamento (ex.: "DR Romario",
+// "DRA LUCIANA") com o nome cadastrado de um médico (ex.: "Dr Romario Lopes").
+// Nunca aplica automaticamente — é só uma sugestão pré-selecionada que o
+// administrador confirma ou troca antes de aplicar a migração.
+function melhorPalpiteMedico(nomeAgendado){
+  const alvo = (nomeAgendado||'').trim().toLowerCase();
+  if(!alvo) return null;
+  const medicos = medicosParaAgenda();
+  let m = medicos.find(x=>(x.nome||'').trim().toLowerCase()===alvo);
+  if(m) return m;
+  m = medicos.find(x=>{
+    const n=(x.nome||'').trim().toLowerCase();
+    return n && (n.includes(alvo) || alvo.includes(n));
+  });
+  if(m) return m;
+  const palavrasAlvo = alvo.split(/\s+/).filter(w=>w.length>2);
+  m = medicos.find(x=>{
+    const n=(x.nome||'').trim().toLowerCase();
+    return palavrasAlvo.length && palavrasAlvo.every(w=>n.includes(w));
+  });
+  return m || null;
+}
+// Mostra, só para quem pode cadastrar/gerenciar acessos, a ferramenta de
+// migração dos agendamentos antigos (sem medicoUid) para o novo modelo.
+function atualizarCardMigracaoAgenda(){
+  const card = document.getElementById('mig-agenda-card');
+  if(!card) return;
+  const podeGerenciar = souContaPrincipalLocal() || souAdminLocal();
+  if(!podeGerenciar){ card.style.display='none'; return; }
+  const pendentes = agendaSemMedicoUid();
+  const statusEl = document.getElementById('mig-agenda-status');
+  const listaEl = document.getElementById('mig-agenda-lista');
+  const btnEl = document.getElementById('mig-agenda-aplicar-btn');
+  card.style.display='block';
+  if(!pendentes.length){
+    statusEl.textContent = 'Nenhum agendamento pendente de migração — todos já têm um médico(a) vinculado.';
+    listaEl.innerHTML=''; btnEl.style.display='none';
+    return;
+  }
+  statusEl.textContent = `${pendentes.length} agendamento(s) ainda sem vínculo. Confira a sugestão de cada um e ajuste se necessário antes de aplicar.`;
+  const porNome={};
+  pendentes.forEach(a=>{ const k=(a.medico||'').trim(); (porNome[k]=porNome[k]||[]).push(a); });
+  listaEl.innerHTML = Object.keys(porNome).sort().map(nome=>{
+    const grupo = porNome[nome];
+    const palpite = melhorPalpiteMedico(nome);
+    return `<div class="row" style="align-items:center;margin-bottom:8px;" data-nome="${esc(nome)}">
+      <div style="flex:1;"><b>${esc(nome)}</b><div class="meta">${grupo.length} agendamento(s)</div></div>
+      <select class="mig-agenda-select" style="flex:1;">
+        <option value="">— não vincular agora —</option>
+        ${medicosParaAgenda().map(m=>`<option value="${esc(m.id)}" ${palpite&&palpite.id===m.id?'selected':''}>${esc(m.nome)}</option>`).join('')}
+      </select>
+    </div>`;
+  }).join('');
+  btnEl.style.display = 'inline-block';
+}
+async function aplicarMigracaoAgenda(){
+  const linhas = document.querySelectorAll('#mig-agenda-lista [data-nome]');
+  const resEl = document.getElementById('mig-agenda-resultado');
+  let totalDocs=0, totalGrupos=0;
+  for(const linha of linhas){
+    const nome = linha.dataset.nome;
+    const sel = linha.querySelector('.mig-agenda-select');
+    const uid = sel.value;
+    if(!uid) continue;
+    const docs = agendaSemMedicoUid().filter(a=>(a.medico||'').trim()===nome);
+    for(const a of docs){
+      await db.doc('agenda/'+a.id).update({ medicoUid: uid });
+      totalDocs++;
+    }
+    totalGrupos++;
+  }
+  registrarAuditoria('agenda', `Migração: vinculado medicoUid em ${totalDocs} agendamento(s) de ${totalGrupos} nome(s) distinto(s).`);
+  resEl.style.display='block';
+  resEl.textContent = totalDocs ? `Pronto! ${totalDocs} agendamento(s) atualizado(s).` : 'Nenhuma seleção foi feita — nada foi alterado.';
 }
 
 // ---------- AGENDADOS (calendário + edição) ----------
@@ -2246,7 +2380,9 @@ function editarAgendado(id){ agendadoEditando=id; renderAgendadosList(); }
 function cancelarEdicaoAgendado(){ agendadoEditando=null; renderAgendadosList(); }
 async function salvarEdicaoAgendado(id, container){
   const paciente=container.querySelector('.edit-paciente').value.trim();
-  const medico=container.querySelector('.edit-medico').value.trim();
+  const medicoSelEl=container.querySelector('.edit-medico');
+  const medico=(medicoSelEl.value||'').trim();
+  const medicoUid=(medicoSelEl.selectedOptions[0] && medicoSelEl.selectedOptions[0].dataset.uid) || '';
   const data=container.querySelector('.edit-data').value;
   const hora=container.querySelector('.edit-hora').value;
   const motivo=container.querySelector('.edit-motivo').value.trim();
@@ -2260,7 +2396,7 @@ async function salvarEdicaoAgendado(id, container){
   if(existeConflito(medico, data, hora, id)){
     if(!confirm('Já existe um agendamento para este(a) médico(a) nesta data e hora. Deseja salvar mesmo assim?')) return;
   }
-  const dados = { paciente, medico, data, hora, motivo, email, whatsapp, status };
+  const dados = { paciente, medico, medicoUid: medicoUid || null, data, hora, motivo, email, whatsapp, status };
   if(valorEl) dados.valor = valorEl.value ? Number(valorEl.value) : null;
   if(pagamentoEl) dados.pagamento = pagamentoEl.value || null;
   if(pagoEl) dados.pago = !!pagoEl.checked;
@@ -2284,7 +2420,7 @@ function renderAgendadosList(){
   el.innerHTML = lista.map(a=>{
     if(a.id===agendadoEditando){
       return `<div class="list-item edit-row" data-id="${a.id}">
-        <div class="row"><input class="edit-paciente" value="${esc(a.paciente||'')}" placeholder="Paciente"><input class="edit-medico" value="${esc(a.medico||'')}" placeholder="Médico(a)"></div>
+        <div class="row"><input class="edit-paciente" value="${esc(a.paciente||'')}" placeholder="Paciente"><select class="edit-medico" ${((localStorage.getItem('meuPerfil')||'')==='medico' && !podeVerAgendaCompleta())?'disabled':''}>${opcoesMedicoSelect(a.medico||'', a.medicoUid||null)}</select></div>
         <div class="row"><input type="date" class="edit-data" value="${esc(a.data||'')}"><input type="time" class="edit-hora" value="${esc(a.hora||'')}"></div>
         <input class="edit-motivo" value="${esc(a.motivo||'')}" placeholder="Motivo">
         <div class="row"><input type="email" class="edit-email" value="${esc(a.email||'')}" placeholder="Email do paciente"><input class="edit-whatsapp" value="${esc(a.whatsapp||'')}" placeholder="WhatsApp do paciente"></div>
@@ -2378,7 +2514,9 @@ function somarPeriodo(dataIso, tipo, n){
 }
 async function addAgenda(){
   const paciente=document.getElementById('ag-paciente').value.trim();
-  const medico=document.getElementById('ag-medico').value.trim();
+  const medicoSelEl=document.getElementById('ag-medico');
+  const medico=(medicoSelEl.value||'').trim();
+  const medicoUid=(medicoSelEl.selectedOptions[0] && medicoSelEl.selectedOptions[0].dataset.uid) || '';
   const data=document.getElementById('ag-data').value;
   const hora=document.getElementById('ag-hora').value;
   const email=document.getElementById('ag-email').value.trim();
@@ -2392,7 +2530,7 @@ async function addAgenda(){
     if(!confirm('Já existe um agendamento para este(a) médico(a) nesta data e hora. Deseja agendar mesmo assim?')) return;
   }
   const base = {
-    paciente, medico,
+    paciente, medico, medicoUid: medicoUid || null,
     motivo:document.getElementById('ag-motivo').value.trim(),
     email, whatsapp,
     valor: valor?Number(valor):null, pagamento: pagamento||null, pago:false,
@@ -2404,11 +2542,12 @@ async function addAgenda(){
     await db.collection('agenda').add(Object.assign({}, base, {data:dataOcorrencia, hora}));
   }
   registrarAuditoria('agenda', `Agendamento criado para ${paciente} (${datasRepeticao.length>1?datasRepeticao.length+' datas':data})`);
-  ['ag-paciente','ag-medico','ag-motivo','ag-email','ag-whatsapp','ag-valor'].forEach(id=>document.getElementById(id).value='');
+  ['ag-paciente','ag-motivo','ag-email','ag-whatsapp','ag-valor'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('ag-hora').value='';
   document.getElementById('ag-pagamento').value='';
   document.getElementById('ag-repetir').value='';
   document.getElementById('ag-repetir-vezes-wrap').style.display='none';
+  atualizarSelectMedicoAgenda();
   carregarCadastroComDados(paciente, whatsapp, email);
 }
 function calcularIdadeCadastro(){
@@ -2696,7 +2835,47 @@ function watchUsuarios(){
   db.collection('usuarios').orderBy('nome','asc').onSnapshot(snap=>{
     usuariosTodos = snap.docs.map(d=>Object.assign({id:d.id}, d.data()));
     renderUsuariosList();
+    atualizarSelectMedicoAgenda();
+    atualizarCardMigracaoAgenda();
   }, e=>{ console.error(e); });
+}
+// Médicos cadastrados disponíveis para atribuir um agendamento.
+function medicosParaAgenda(){
+  return usuariosTodos.filter(u=>u.perfil==='medico');
+}
+// Monta as <option> de um <select> de médico(a), marcando a opção atual
+// (por uid quando disponível; por nome, para agendamentos antigos que ainda
+// não têm medicoUid gravado). Se o nome gravado não corresponder a nenhum
+// médico cadastrado hoje (registro antigo/abreviado), mantém uma opção extra
+// com esse nome em vez de descartá-lo silenciosamente.
+function opcoesMedicoSelect(nomeAtual, uidAtual){
+  const medicos = medicosParaAgenda();
+  const bate = (m)=> (uidAtual && m.id===uidAtual) || (!uidAtual && nomeAtual && m.nome && m.nome.trim().toLowerCase()===(nomeAtual||'').trim().toLowerCase());
+  let opts = medicos.map(m=>`<option value="${esc(m.nome)}" data-uid="${esc(m.id)}" ${bate(m)?'selected':''}>${esc(m.nome)}</option>`).join('');
+  const bateuAlgum = medicos.some(bate);
+  if(nomeAtual && !bateuAlgum){
+    opts = `<option value="${esc(nomeAtual)}" data-uid="" selected>${esc(nomeAtual)} (não cadastrado)</option>` + opts;
+  }
+  if(!opts) opts = `<option value="">—</option>`;
+  return opts;
+}
+// Preenche/trava o campo "Médico(a)" do formulário de NOVO agendamento.
+// Um médico comum só pode agendar para si mesmo (campo travado); quem pode
+// ver a agenda completa (recepcionista/admin/conta principal) escolhe entre
+// todos os médicos cadastrados.
+function atualizarSelectMedicoAgenda(){
+  const sel = document.getElementById('ag-medico');
+  if(!sel) return;
+  if((localStorage.getItem('meuPerfil')||'')==='medico' && !podeVerAgendaCompleta()){
+    const meuNomeAtual = document.getElementById('meuNome').value || localStorage.getItem('meuNome') || '';
+    const meuUidAtual = auth && auth.currentUser ? auth.currentUser.uid : '';
+    sel.innerHTML = `<option value="${esc(meuNomeAtual)}" data-uid="${esc(meuUidAtual)}" selected>${esc(meuNomeAtual)}</option>`;
+    sel.disabled = true;
+  } else {
+    const valorAtual = sel.value;
+    sel.disabled = false;
+    sel.innerHTML = opcoesMedicoSelect(valorAtual, null);
+  }
 }
 
 // ---------- AUDITORIA (log básico de atividade) ----------
