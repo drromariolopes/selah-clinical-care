@@ -1162,6 +1162,41 @@ let usuarioEditando=null;
 let auth=null;
 let storage=null;
 let functionsSvc=null;
+// "Meu Backup Médico" (camada 3, backup pessoal, por profissional): precisa
+// estar declarado bem cedo porque aplicarPerfil() -> atualizarVisibilidadeMeuBackup()
+// lê CONFIG_OAUTH logo na primeira execução do script (mesmo motivo do
+// functionsSvc acima — ver "Meu Backup Médico" mais abaixo para a config
+// completa com instruções de como obter cada credencial).
+// Preencha estes três campos com as credenciais que VOCÊ (administrador) criar
+// nos consoles de cada provedor — não são segredos: são identificadores
+// públicos de aplicativo, de uso normal dentro do código de um frontend.
+//   - Google Drive: console.cloud.google.com → APIs e serviços → Credenciais
+//     → "ID do cliente OAuth" tipo "Aplicativo da Web", com
+//     https://selahclinical.com.br nas origens JavaScript autorizadas.
+//     Escopo usado: drive.file — só os arquivos que o próprio SELAH criar,
+//     nunca o Google Drive inteiro do médico.
+//   - OneDrive: entra.microsoft.com (Azure AD) → Registros de aplicativo →
+//     Novo registro → tipo "SPA" (Single-page application), Redirect URI =
+//     o endereço do SELAH. Escopo usado: Files.ReadWrite.AppFolder — só a
+//     pasta própria do app, não o OneDrive inteiro.
+//   - Dropbox: dropbox.com/developers/apps → Create app → acesso "App
+//     folder" (não "Full Dropbox").
+// Enquanto um campo ficar vazio, o botão correspondente aparece desabilitado
+// com uma explicação — nada quebra, só aquela opção fica indisponível.
+// NOTA DE HONESTIDADE: este fluxo foi escrito a partir da documentação
+// oficial de cada SDK, mas não pôde ser testado ponta a ponta neste ambiente
+// (sem rede liberada para accounts.google.com/login.microsoftonline.com/
+// dropbox.com e sem nenhuma credencial OAuth real configurada). Teste com
+// cuidado antes de divulgar aos médicos.
+const CONFIG_OAUTH = {
+  googleDriveClientId: '',
+  oneDriveClientId: '',
+  dropboxAppKey: ''
+};
+let tokenGoogleDrive = null; // só em memória (nunca localStorage) — expira ao recarregar a página
+let contaOneDrive = null;
+let tokenDropbox = null;
+let provedorBackupAtivo = null; // 'drive' | 'onedrive' | 'dropbox'
 // Conta principal: só esta pode cadastrar NOVO acesso (além de ter os poderes
 // normais de admin). É uma trava fixa por email, separada do campo "admin" do
 // Firestore — assim, mesmo quem for marcado como admin não consegue criar
@@ -3335,37 +3370,8 @@ async function confirmarRestauracao(){
 }
 
 // ---------- MEU BACKUP MÉDICO (camada 3 — backup pessoal, por profissional) ----------
-// Preencha estes três campos com as credenciais que VOCÊ (administrador) criar
-// nos consoles de cada provedor — não são segredos: são identificadores
-// públicos de aplicativo, de uso normal dentro do código de um frontend.
-//   - Google Drive: console.cloud.google.com → APIs e serviços → Credenciais
-//     → "ID do cliente OAuth" tipo "Aplicativo da Web", com
-//     https://selahclinical.com.br nas origens JavaScript autorizadas.
-//     Escopo usado: drive.file — só os arquivos que o próprio SELAH criar,
-//     nunca o Google Drive inteiro do médico.
-//   - OneDrive: entra.microsoft.com (Azure AD) → Registros de aplicativo →
-//     Novo registro → tipo "SPA" (Single-page application), Redirect URI =
-//     o endereço do SELAH. Escopo usado: Files.ReadWrite.AppFolder — só a
-//     pasta própria do app, não o OneDrive inteiro.
-//   - Dropbox: dropbox.com/developers/apps → Create app → acesso "App
-//     folder" (não "Full Dropbox").
-// Enquanto um campo ficar vazio, o botão correspondente aparece desabilitado
-// com uma explicação — nada quebra, só aquela opção fica indisponível.
-// NOTA DE HONESTIDADE: este fluxo foi escrito a partir da documentação
-// oficial de cada SDK, mas não pôde ser testado ponta a ponta neste ambiente
-// (sem rede liberada para accounts.google.com/login.microsoftonline.com/
-// dropbox.com e sem nenhuma credencial OAuth real configurada). Teste com
-// cuidado antes de divulgar aos médicos.
-const CONFIG_OAUTH = {
-  googleDriveClientId: '',
-  oneDriveClientId: '',
-  dropboxAppKey: ''
-};
-let tokenGoogleDrive = null; // só em memória (nunca localStorage) — expira ao recarregar a página
-let contaOneDrive = null;
-let tokenDropbox = null;
-let provedorBackupAtivo = null; // 'drive' | 'onedrive' | 'dropbox'
-
+// Configuração e estado de conexão: ver declaração de CONFIG_OAUTH perto do
+// topo do arquivo (precisa ser inicializada antes do primeiro aplicarPerfil()).
 function atualizarVisibilidadeMeuBackup(){
   const card = document.getElementById('meu-backup-card');
   if(!card) return;
