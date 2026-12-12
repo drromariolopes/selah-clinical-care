@@ -492,6 +492,7 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
       <div class="row" style="align-items:center;">
         <label data-i18n style="margin:0;flex:2;" id="cal-dia-label">Todos os agendamentos</label>
         <button type="button" class="btn small secondary" data-i18n style="flex:0 0 auto;" onclick="limparFiltroDia()">Ver todos</button>
+        <button type="button" class="btn small secondary" data-i18n style="flex:0 0 auto;" onclick="alternarLixeiraAgenda()" id="btn-lixeira-agenda">Lixeira</button>
       </div>
       <div id="agendados-list" style="margin-top:10px;"></div>
     </div>
@@ -916,6 +917,25 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
       <div id="minha-senha-erro" class="meta" style="color:var(--danger);margin-top:8px;display:none;"></div>
       <div id="minha-senha-ok" class="meta" style="color:var(--primary);margin-top:8px;display:none;"></div>
     </div>
+    <div class="card" id="meu-backup-card" style="display:none;">
+      <h3 style="font-size:.95rem;margin:0 0 10px;" data-i18n>Meu Backup Médico</h3>
+      <div class="perfil-aviso" style="margin-bottom:10px;">
+        Backup pessoal, complementar ao institucional: gera um PDF do prontuário completo de cada paciente em que você é
+        o(a) profissional responsável (mesmo formato do "Histórico de consultas" do app — pronto para abrir ou imprimir)
+        e envia para uma nuvem pessoal de sua escolha. O SELAH nunca guarda sua senha dessas contas — a autorização é
+        feita diretamente com o Google/Microsoft/Dropbox (OAuth), e o app só recebe permissão para gravar arquivos numa
+        pasta própria do aplicativo, nunca acesso ao restante da sua conta.
+      </div>
+      <div id="meu-backup-indisponivel" class="meta" style="display:none;margin-bottom:10px;"></div>
+      <div class="row" style="flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn small secondary" id="btn-conectar-drive" onclick="conectarGoogleDrive()">Conectar Google Drive</button>
+        <button type="button" class="btn small secondary" id="btn-conectar-onedrive" onclick="conectarOneDrive()">Conectar OneDrive</button>
+        <button type="button" class="btn small secondary" id="btn-conectar-dropbox" onclick="conectarDropbox()">Conectar Dropbox</button>
+      </div>
+      <div id="meu-backup-status" class="meta" style="margin-top:10px;"></div>
+      <button type="button" class="btn small" id="btn-exportar-meu-backup" style="display:none;margin-top:8px;" onclick="exportarMeuBackupPessoal()">Enviar meu backup agora</button>
+      <div id="meu-backup-resultado" class="meta" style="margin-top:8px;display:none;"></div>
+    </div>
     <div class="card" id="ger-card-restrito" style="display:none;">
       <h3 style="font-size:.95rem;margin:0 0 10px;" data-i18n>Criar novo acesso</h3>
       <div class="perfil-aviso" data-i18n style="margin-bottom:0;">Somente a conta drromariolopes@gmail.com pode cadastrar novos acessos. Se precisar de um acesso novo, peça ao administrador principal.</div>
@@ -1010,14 +1030,41 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
       <div id="cfg-erro" class="meta" style="color:var(--danger);margin-top:8px;display:none;"></div>
     </div>
     <div class="card">
-      <h3 style="font-size:.95rem;margin:0 0 10px;" data-i18n>Backup dos dados</h3>
-      <div class="perfil-aviso" data-i18n style="margin-bottom:10px;">Baixa uma cópia de todos os pacientes, agendamentos e acessos em um arquivo JSON. Faça isso periodicamente e guarde em local seguro.</div>
+      <h3 style="font-size:.95rem;margin:0 0 10px;" data-i18n>Backup dos dados (manual, local)</h3>
+      <div class="perfil-aviso" data-i18n style="margin-bottom:10px;">Baixa agora, para o seu computador, uma cópia de todos os pacientes, agendamentos e acessos em um arquivo JSON. Complementa — não substitui — o backup institucional automático abaixo.</div>
       <button class="btn small secondary" data-i18n onclick="exportarBackupJSON()">Baixar backup agora</button>
-      <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:14px;">
-        <label data-i18n style="font-weight:600;">Backups automáticos na nuvem</label>
-        <div class="meta" data-i18n style="margin:4px 0 8px;">Gerados automaticamente todos os dias por uma função agendada no Firebase. Ficam guardados por 30 dias.</div>
-        <button type="button" class="btn small secondary" data-i18n onclick="listarBackupsNuvem()">Atualizar lista</button>
-        <div id="backups-nuvem-list" style="margin-top:8px;"></div>
+    </div>
+    <div class="card" id="backup-central-card" style="display:none;">
+      <h3 style="font-size:.95rem;margin:0 0 10px;" data-i18n>Central de Backup e Recuperação</h3>
+      <div class="perfil-aviso" style="margin-bottom:10px;">
+        Backup institucional automático, gerado todos os dias às 3h (horário de Brasília) por uma função agendada no Firebase —
+        não depende do navegador nem do computador de ninguém. Guardado num bucket separado do banco de dados em uso, com
+        verificação de integridade (checksum) depois de cada envio.
+      </div>
+      <div id="backup-status" class="meta" style="margin-bottom:10px;">Carregando status…</div>
+      <div class="actions" style="margin-bottom:10px;">
+        <button type="button" class="btn small" onclick="dispararBackupManual()" id="backup-manual-btn" data-i18n>Fazer backup agora</button>
+        <button type="button" class="btn small secondary" onclick="listarBackupsNuvem()" data-i18n>Atualizar lista</button>
+      </div>
+      <div id="backups-nuvem-list" style="margin-bottom:14px;"></div>
+
+      <div style="border-top:1px solid var(--border);padding-top:14px;">
+        <h4 style="font-size:.88rem;margin:0 0 8px;" data-i18n>Restaurar um documento específico</h4>
+        <div class="meta" style="margin-bottom:8px;" data-i18n>Por segurança, a restauração é feita documento por documento — você revisa a diferença antes de confirmar. Não existe um botão de "restaurar tudo de uma vez", para evitar sobrescrever por engano atendimentos mais recentes.</div>
+        <div class="row">
+          <div class="field"><label data-i18n>Backup (data)</label><select id="restore-backup-select"></select></div>
+          <div class="field"><label data-i18n>Coleção</label>
+            <select id="restore-colecao">
+              <option value="pacientes">pacientes</option>
+              <option value="agenda">agenda</option>
+              <option value="usuarios">usuarios</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label data-i18n>ID do documento</label><input id="restore-doc-id" placeholder="copie o ID de dentro do arquivo de backup" data-i18n-ph></div>
+        <button type="button" class="btn small secondary" onclick="compararRestauracao()" data-i18n>Comparar com a produção</button>
+        <div id="restore-preview" style="margin-top:10px;"></div>
+        <button type="button" class="btn small" id="restore-confirm-btn" style="display:none;margin-top:8px;background:var(--danger);" onclick="confirmarRestauracao()" data-i18n>Confirmar e sobrescrever este documento</button>
       </div>
     </div>
     <div class="card">
@@ -1060,6 +1107,15 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-functions-compat.js"></script>
+<!-- "Meu Backup Médico" (backup pessoal, opcional, por médico): SDKs oficiais
+     de cada provedor, carregados sempre, mas só usados se o administrador
+     preencher o respectivo Client ID/App Key em CONFIG_OAUTH (ver <script> abaixo).
+     Nenhum destes SDKs envia dado nenhum sozinho — só são chamados quando o
+     próprio médico clica em "Conectar" e "Enviar meu backup agora". -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://alcdn.msauth.net/browser/3.14.0/js/msal-browser.min.js"></script>
+<script src="https://unpkg.com/dropbox@10.34.0/dist/Dropbox-sdk.min.js"></script>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyDhO6oLa0YoF3hnsb067Z9oeyHQqiTMG9g",
@@ -1105,6 +1161,7 @@ let usuariosTodos=[];
 let usuarioEditando=null;
 let auth=null;
 let storage=null;
+let functionsSvc=null;
 // Conta principal: só esta pode cadastrar NOVO acesso (além de ter os poderes
 // normais de admin). É uma trava fixa por email, separada do campo "admin" do
 // Firestore — assim, mesmo quem for marcado como admin não consegue criar
@@ -1145,6 +1202,18 @@ document.getElementById('meuPerfil').addEventListener('change', e=>{
 
 // ===== Idioma do app (Português / Español) =====
 const DICIONARIO_ES = {
+  "Lixeira": "Papelera",
+  "Voltar": "Volver",
+  "A lixeira está vazia.": "La papelera está vacía.",
+  "Restaurar": "Restaurar",
+  "Excluir definitivamente": "Eliminar definitivamente",
+  "Lixeira — agendamentos excluídos": "Papelera — citas eliminadas",
+  "Meu Backup Médico": "Mi Backup Médico",
+  "Backup pessoal, complementar ao institucional: gera um PDF do prontuário completo de cada paciente em que você é o(a) profissional responsável (mesmo formato do \"Histórico de consultas\" do app — pronto para abrir ou imprimir) e envia para uma nuvem pessoal de sua escolha. O SELAH nunca guarda sua senha dessas contas — a autorização é feita diretamente com o Google/Microsoft/Dropbox (OAuth), e o app só recebe permissão para gravar arquivos numa pasta própria do aplicativo, nunca acesso ao restante da sua conta.": "Backup personal, complementario al institucional: genera un PDF de la historia clínica completa de cada paciente del que usted es el/la profesional responsable (mismo formato del \"Historial de consultas\" de la app — listo para abrir o imprimir) y lo envía a una nube personal de su elección. SELAH nunca guarda su contraseña de esas cuentas — la autorización se hace directamente con Google/Microsoft/Dropbox (OAuth), y la app solo recibe permiso para grabar archivos en una carpeta propia de la aplicación, nunca acceso al resto de su cuenta.",
+  "Conectar Google Drive": "Conectar Google Drive",
+  "Conectar OneDrive": "Conectar OneDrive",
+  "Conectar Dropbox": "Conectar Dropbox",
+  "Enviar meu backup agora": "Enviar mi backup ahora",
   "(salva automaticamente)": "(se guarda automáticamente)",
   "Trocar minha senha": "Cambiar mi contraseña",
   "Escalas clínicas": "Escalas clínicas",
@@ -1198,6 +1267,16 @@ const DICIONARIO_ES = {
   "Minhas Referências Médicas — configuração": "Mis referencias médicas — configuración",
   "Acesso rápido às principais plataformas de consulta e pesquisa médica. Cada link abre o site oficial da plataforma em uma nova aba — o SELAH não armazena login, senha nem dados do paciente nessas plataformas.": "Acceso rápido a las principales plataformas de consulta e investigación médica. Cada enlace abre el sitio oficial de la plataforma en una nueva pestaña — SELAH no almacena usuario, contraseña ni datos del paciente en esas plataformas.",
   "Módulo habilitado para os médicos": "Módulo habilitado para los médicos",
+  "Central de Backup e Recuperação": "Central de respaldo y recuperación",
+  "Backup dos dados (manual, local)": "Respaldo de datos (manual, local)",
+  "Fazer backup agora": "Hacer respaldo ahora",
+  "Atualizar lista": "Actualizar lista",
+  "Restaurar um documento específico": "Restaurar un documento específico",
+  "Backup (data)": "Respaldo (fecha)",
+  "Coleção": "Colección",
+  "ID do documento": "ID del documento",
+  "Comparar com a produção": "Comparar con producción",
+  "Confirmar e sobrescrever este documento": "Confirmar y sobrescribir este documento",
   "Senha provisória": "Contraseña provisoria",
   "Usuários": "Usuarios",
   "Cancelar edição": "Cancelar edición",
@@ -1531,6 +1610,7 @@ function aplicarPerfil(){
   if(activeTab && !ehDraCraveiro() && activeTab.classList.contains('craveiro-only')) irParaAba('agenda');
   if(selectedPacId && patients[selectedPacId]) renderPacDetail();
   atualizarVisibilidadeReferencias();
+  atualizarVisibilidadeMeuBackup();
 }
 aplicarPerfil();
 toggleAreaAtuacaoWrap();
@@ -1575,6 +1655,7 @@ if(auth) auth.onAuthStateChanged(async (fbUser)=>{
   if(fbUser){
     db = firebase.firestore();
     try{ storage = firebase.storage(); }catch(e){ console.error('Storage indisponível', e); }
+    try{ functionsSvc = firebase.functions(); }catch(e){ console.error('Cloud Functions indisponível', e); }
     // watchAgenda() NÃO é chamado aqui: ele precisa saber o perfil (médico vs
     // recepcionista) e o uid do usuário para montar a consulta certa (agenda
     // completa para recepcionista/admin, ou filtrada por medicoUid para um
@@ -2186,6 +2267,7 @@ function aplicarVisibilidadeAdmin(){
   aplicarVisibilidadeCriarAcesso();
   atualizarCardMigracaoAgenda();
   preencherFormReferenciasAdmin();
+  atualizarVisibilidadeBackupCentral();
 }
 // Esconde por completo o cartão de "Criar novo acesso" (inclusive o formulário)
 // de quem não é a conta principal — ela some da tela, não só o botão fica
@@ -2309,7 +2391,7 @@ function watchAgenda(){
 }
 // Agendamentos antigos ainda sem medicoUid (criados antes desta atualização).
 function agendaSemMedicoUid(){
-  return agendaTodos.filter(a=> !a.medicoUid && a.medico);
+  return agendaAtivos().filter(a=> !a.medicoUid && a.medico);
 }
 // Tenta casar o nome livre gravado no agendamento (ex.: "DR Romario",
 // "DRA LUCIANA") com o nome cadastrado de um médico (ex.: "Dr Romario Lopes").
@@ -2397,7 +2479,7 @@ function renderCalendario(){
   const meses=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
   titEl.textContent = `${meses[calMesAtual.getMonth()]} ${calMesAtual.getFullYear()}`;
   const contagem={};
-  agendaTodos.forEach(a=>{ if(a.data) contagem[a.data]=(contagem[a.data]||0)+1; });
+  agendaAtivos().forEach(a=>{ if(a.data) contagem[a.data]=(contagem[a.data]||0)+1; });
   const primeiroDiaSemana = new Date(calMesAtual.getFullYear(), calMesAtual.getMonth(), 1).getDay();
   const diasNoMes = new Date(calMesAtual.getFullYear(), calMesAtual.getMonth()+1, 0).getDate();
   let html = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d=>`<div class="cal-head">${d}</div>`).join('');
@@ -2448,7 +2530,30 @@ function renderAgendadosList(){
   const label=document.getElementById('cal-dia-label');
   const el=document.getElementById('agendados-list');
   if(!el) return;
-  let lista = agendaTodos.slice();
+  if(mostrarLixeiraAgenda){
+    const podePurgar = souContaPrincipalLocal() || souAdminLocal();
+    label.textContent = 'Lixeira — agendamentos excluídos';
+    const lixo = agendaLixeira().sort((a,b)=> (b.excluidoEm||'').localeCompare(a.excluidoEm||''));
+    el.innerHTML = lixo.length ? lixo.map(a=>`<div class="list-item" data-id="${a.id}">
+        <b>${esc(a.paciente||'—')}</b>
+        <div class="meta"><b>Médico(a):</b> ${esc(a.medico||'—')}</div>
+        <div class="meta">${esc(a.data?a.data.split('-').reverse().join('/'):'')} ${esc(a.hora||'')}</div>
+        <div class="meta">Excluído por ${esc(a.excluidoPor||'—')} em ${a.excluidoEm?esc(new Date(a.excluidoEm).toLocaleString()):'—'}</div>
+        <div class="actions">
+          <button type="button" class="btn small" data-act="restaurar" data-id="${a.id}">Restaurar</button>
+          ${podePurgar?`<button type="button" class="btn small secondary" data-act="purgar" data-id="${a.id}" style="color:var(--danger);">Excluir definitivamente</button>`:''}
+        </div>
+      </div>`).join('') : '<div class="empty">A lixeira está vazia.</div>';
+    el.querySelectorAll('[data-act]').forEach(btn=>{
+      const id=btn.dataset.id;
+      btn.addEventListener('click', ()=>{
+        if(btn.dataset.act==='restaurar') restaurarAgenda(id);
+        else if(btn.dataset.act==='purgar') cliqueConfirmar(btn,'Confirmar exclusão definitiva?',function(){ excluirAgendaDefinitivo(id); });
+      });
+    });
+    return;
+  }
+  let lista = agendaAtivos();
   if(calDiaSelecionado){
     label.textContent = 'Agendamentos em ' + calDiaSelecionado.split('-').reverse().join('/');
     lista = lista.filter(a=>a.data===calDiaSelecionado);
@@ -2542,7 +2647,7 @@ function renderAgendadosList(){
 }
 function existeConflito(medico, data, hora, ignorarId){
   if(!medico || !data || !hora) return false;
-  return agendaTodos.some(a=> a.id!==ignorarId && a.status!=='cancelado' &&
+  return agendaAtivos().some(a=> a.id!==ignorarId && a.status!=='cancelado' &&
     (a.medico||'').trim().toLowerCase()===medico.trim().toLowerCase() &&
     a.data===data && a.hora===hora);
 }
@@ -2849,7 +2954,36 @@ function encerrarAtendimento(){
   }
   irParaAba('agendados');
 }
-function delAgenda(id){ db.doc('agenda/'+id).delete(); }
+// Exclusão de agendamento é SUAVE (vai para a Lixeira), não apaga o
+// documento de verdade — protege contra exclusão acidental (camada 1 do
+// pedido de backup/recuperação). Só um admin pode apagar definitivamente,
+// de dentro da própria Lixeira (ver excluirAgendaDefinitivo).
+function delAgenda(id){
+  const meuNomeAtual = document.getElementById('meuNome').value || localStorage.getItem('meuNome') || '—';
+  db.doc('agenda/'+id).update({ excluidoEm: new Date().toISOString(), excluidoPor: meuNomeAtual });
+  registrarAuditoria('agenda', `Moveu o agendamento ${id} para a lixeira.`);
+}
+function restaurarAgenda(id){
+  db.doc('agenda/'+id).update({
+    excluidoEm: firebase.firestore.FieldValue.delete(),
+    excluidoPor: firebase.firestore.FieldValue.delete()
+  });
+  registrarAuditoria('agenda', `Restaurou o agendamento ${id} da lixeira.`);
+}
+function excluirAgendaDefinitivo(id){
+  if(!(souContaPrincipalLocal() || souAdminLocal())) return;
+  db.doc('agenda/'+id).delete();
+  registrarAuditoria('agenda', `Excluiu definitivamente o agendamento ${id} da lixeira.`);
+}
+function agendaAtivos(){ return agendaTodos.filter(a=>!a.excluidoEm); }
+function agendaLixeira(){ return agendaTodos.filter(a=>a.excluidoEm); }
+let mostrarLixeiraAgenda = false;
+function alternarLixeiraAgenda(){
+  mostrarLixeiraAgenda = !mostrarLixeiraAgenda;
+  const btn = document.getElementById('btn-lixeira-agenda');
+  if(btn) btn.textContent = mostrarLixeiraAgenda ? 'Voltar' : 'Lixeira';
+  renderAgendadosList();
+}
 // Confirmação de exclusão sem depender de window.confirm (bloqueado no sandbox do artifact):
 // primeiro clique "arma" o elemento (muda o texto por alguns segundos), segundo clique dentro
 // desse intervalo executa a ação. Evita exclusões acidentais com um único clique.
@@ -2947,9 +3081,9 @@ function renderDashboard(){
   if(!painel) return;
   const hojeISO = new Date().toISOString().slice(0,10);
   const mesAtualNum = hojeISO.slice(5,7);
-  const agendadosHoje = agendaTodos.filter(a=> a.data===hojeISO && a.status!=='cancelado');
+  const agendadosHoje = agendaAtivos().filter(a=> a.data===hojeISO && a.status!=='cancelado');
   const mesAtual = hojeISO.slice(0,7);
-  const comValorMes = agendaTodos.filter(a=> a.data && a.data.slice(0,7)===mesAtual && a.status!=='cancelado' && a.valor!=null);
+  const comValorMes = agendaAtivos().filter(a=> a.data && a.data.slice(0,7)===mesAtual && a.status!=='cancelado' && a.valor!=null);
   const pendentesMes = comValorMes.filter(a=>!a.pago);
   const totalPendente = pendentesMes.reduce((s,a)=>s+Number(a.valor||0),0);
   const fmt = n => 'G$ ' + Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -2990,7 +3124,7 @@ function renderFinanceiro(){
     document.getElementById('fin-lista').innerHTML = '';
     return;
   }
-  const doMes = agendaTodos.filter(a=> a.data && a.data.slice(0,7)===mes && a.status!=='cancelado'
+  const doMes = agendaAtivos().filter(a=> a.data && a.data.slice(0,7)===mes && a.status!=='cancelado'
     && (a.medico||'').trim().toLowerCase()===meuNomeFin);
   const comValor = doMes.filter(a=> a.valor!=null);
   const totalGeral = comValor.reduce((s,a)=>s+Number(a.valor||0),0);
@@ -3042,24 +3176,361 @@ async function exportarBackupJSON(){
 }
 
 // ---------- BACKUPS AUTOMÁTICOS NA NUVEM (gerados pela Cloud Function agendada) ----------
+// ---------- CENTRAL DE BACKUP E RECUPERAÇÃO (camada 2 — institucional) ----------
+let backupLogsTodos = [];
+let backupLogsOuvindo = false;
+function watchBackupLogs(){
+  if(!db || backupLogsOuvindo) return;
+  backupLogsOuvindo = true;
+  db.collection('backupLogs').orderBy('iniciadoEm','desc').limit(60).onSnapshot(snap=>{
+    backupLogsTodos = snap.docs.map(d=>Object.assign({id:d.id}, d.data()));
+    renderBackupStatus();
+    popularSelectBackups();
+  }, e=>{ console.error('watchBackupLogs', e); });
+}
+// Visível só para admin/conta principal — um backup reúne o prontuário de
+// TODOS os pacientes de TODOS os médicos, então é tratado com o mesmo
+// cuidado que a visão completa da agenda/prontuário.
+function atualizarVisibilidadeBackupCentral(){
+  const card = document.getElementById('backup-central-card');
+  if(!card) return;
+  const pode = souContaPrincipalLocal() || souAdminLocal();
+  card.style.display = pode ? 'block' : 'none';
+  if(pode) watchBackupLogs();
+}
+function renderBackupStatus(){
+  const el = document.getElementById('backup-status');
+  if(!el) return;
+  if(!backupLogsTodos.length){
+    el.innerHTML = '<span style="color:var(--danger);font-weight:600;">⚠ Nenhum backup institucional registrado ainda. Publique a Cloud Function (pasta functions/) pelo Firebase CLI, ou clique em "Fazer backup agora" depois de publicá-la.</span>';
+    return;
+  }
+  const ultimo = backupLogsTodos[0];
+  const quando = ultimo.iniciadoEm || ultimo.falhouEm;
+  const idadeHoras = quando ? (Date.now() - new Date(quando).getTime())/3600000 : 999;
+  const falhou = ultimo.status === 'erro';
+  const atrasado = !falhou && idadeHoras > 26; // esperado 1x/dia às 3h; 26h de folga
+  const situacaoTxt = falhou ? 'FALHOU' : atrasado ? 'ATRASADO' : 'OK';
+  const cor = (falhou||atrasado) ? 'var(--danger)' : 'var(--primary)';
+  el.innerHTML = `
+    <div><b>Situação:</b> <span style="color:${cor};font-weight:700;">${situacaoTxt}</span></div>
+    <div><b>Último backup:</b> ${quando?esc(new Date(quando).toLocaleString()):'—'}</div>
+    ${ultimo.tamanhoBytes!=null?`<div><b>Tamanho:</b> ${(ultimo.tamanhoBytes/1024).toFixed(1)} KB</div>`:''}
+    ${ultimo.checksumSha256?`<div><b>Checksum verificado:</b> ${ultimo.integridadeVerificada?'✅ sim':'—'} <code style="font-size:.72rem;opacity:.7;">${esc(ultimo.checksumSha256.slice(0,20))}…</code></div>`:''}
+    ${ultimo.contagens?`<div><b>Registros no backup:</b> ${Object.entries(ultimo.contagens).map(([k,v])=>`${esc(k)}: ${v}`).join(' · ')}</div>`:''}
+    ${falhou?`<div style="color:var(--danger);"><b>Erro:</b> ${esc(ultimo.erro||'—')}</div>`:''}
+  `;
+}
+async function dispararBackupManual(){
+  const btn = document.getElementById('backup-manual-btn');
+  if(!functionsSvc){ alert('Cloud Functions não está disponível neste navegador/sessão. Confirme se a function já foi publicada.'); return; }
+  const textoOriginal = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Gerando backup…';
+  try{
+    await functionsSvc.httpsCallable('backupManualSelah')();
+    registrarAuditoria('backup', 'Disparou um backup institucional manual.');
+    alert('Backup gerado e verificado com sucesso.');
+  }catch(e){
+    console.error(e);
+    alert('Não foi possível gerar o backup agora: ' + (e.message||e));
+  }finally{
+    btn.disabled = false; btn.textContent = textoOriginal;
+  }
+}
+function popularSelectBackups(){
+  const sel = document.getElementById('restore-backup-select');
+  if(!sel) return;
+  const valorAtual = sel.value;
+  const sucesso = backupLogsTodos.filter(b=>b.status==='sucesso');
+  sel.innerHTML = sucesso.length
+    ? sucesso.map(b=>`<option value="${esc(b.id)}" ${b.id===valorAtual?'selected':''}>${esc(b.id)}</option>`).join('')
+    : '<option value="">— nenhum backup disponível —</option>';
+}
 async function listarBackupsNuvem(){
   const el=document.getElementById('backups-nuvem-list');
   if(!el) return;
-  if(!storage){ el.innerHTML='<div class="empty">Firebase Storage não está disponível.</div>'; return; }
-  el.innerHTML='<div class="meta">Carregando...</div>';
+  if(!backupLogsTodos.length){ el.innerHTML='<div class="empty">Nenhum backup institucional encontrado ainda.</div>'; return; }
+  el.innerHTML = '<div class="meta">Carregando…</div>';
   try{
-    const res = await storage.ref('backups').listAll();
-    if(!res.items.length){ el.innerHTML='<div class="empty">Nenhum backup automático encontrado ainda.</div>'; return; }
-    const itens = await Promise.all(res.items.map(async item=>{
-      const [url, meta] = await Promise.all([item.getDownloadURL(), item.getMetadata()]);
-      return { nome:item.name, url, criado: meta.timeCreated };
+    const linhas = await Promise.all(backupLogsTodos.map(async b=>{
+      let url = '';
+      if(storage && b.caminhoStorage){
+        try{ url = await storage.ref(b.caminhoStorage).getDownloadURL(); }catch(e){ /* removido pela retenção, provavelmente */ }
+      }
+      const statusTxt = b.status==='sucesso' ? '✅ sucesso' : '❌ erro';
+      return `<div class="list-item">
+        <b>${esc(b.id)}</b> — ${statusTxt}
+        <div class="meta">${b.tamanhoBytes!=null?(b.tamanhoBytes/1024).toFixed(1)+' KB':''}${b.contagens?(' · '+Object.entries(b.contagens).map(([k,v])=>`${esc(k)}: ${v}`).join(', ')):''}</div>
+        ${b.erro?`<div class="meta" style="color:var(--danger);">${esc(b.erro)}</div>`:''}
+        <div class="actions">${url?`<a class="btn small secondary" href="${esc(url)}" target="_blank" rel="noopener">Baixar (.gz)</a>`:'<span class="meta">Arquivo indisponível (pode ter sido removido pela retenção)</span>'}</div>
+      </div>`;
     }));
-    itens.sort((a,b)=> new Date(b.criado) - new Date(a.criado));
-    el.innerHTML = itens.map(it=>`<div class="list-item"><b>${esc(it.nome)}</b><div class="meta">${esc(new Date(it.criado).toLocaleString())}</div><div class="actions"><a class="btn small secondary" href="${esc(it.url)}" target="_blank" rel="noopener" data-i18n>Baixar</a></div></div>`).join('');
+    el.innerHTML = linhas.join('');
   }catch(e){
     console.error(e);
-    el.innerHTML='<div class="empty">Não foi possível carregar os backups agora. Confira se a Cloud Function já foi configurada.</div>';
+    el.innerHTML = '<div class="empty">Não foi possível carregar a lista agora.</div>';
   }
+}
+// Baixa o .gz de um backup e descompacta DIRETO NO NAVEGADOR (API nativa
+// DecompressionStream — sem precisar de biblioteca extra nem de servidor).
+async function baixarEDescomprimirBackup(backupId){
+  const log = backupLogsTodos.find(b=>b.id===backupId);
+  if(!log || !log.caminhoStorage) throw new Error('Backup não encontrado.');
+  if(!storage) throw new Error('Storage indisponível.');
+  const url = await storage.ref(log.caminhoStorage).getDownloadURL();
+  const resp = await fetch(url);
+  if(!resp.ok) throw new Error('Falha ao baixar o arquivo de backup.');
+  if(typeof DecompressionStream === 'undefined'){
+    throw new Error('Este navegador não suporta descompactação automática. Baixe o arquivo .gz pela lista acima e descompacte manualmente.');
+  }
+  const stream = resp.body.pipeThrough(new DecompressionStream('gzip'));
+  const texto = await new Response(stream).text();
+  return JSON.parse(texto);
+}
+let ultimaComparacaoRestauracao = null;
+async function compararRestauracao(){
+  const previewEl = document.getElementById('restore-preview');
+  const confirmBtn = document.getElementById('restore-confirm-btn');
+  confirmBtn.style.display='none';
+  ultimaComparacaoRestauracao = null;
+  const backupId = document.getElementById('restore-backup-select').value;
+  const colecao = document.getElementById('restore-colecao').value;
+  const docId = document.getElementById('restore-doc-id').value.trim();
+  if(!backupId || !docId){ previewEl.innerHTML = '<div class="meta" style="color:var(--danger);">Escolha um backup e informe o ID do documento.</div>'; return; }
+  previewEl.innerHTML = '<div class="meta">Baixando e comparando…</div>';
+  try{
+    const dados = await baixarEDescomprimirBackup(backupId);
+    const listaColecao = (dados.colecoes && dados.colecoes[colecao]) || [];
+    const versaoBackup = listaColecao.find(d=>d.id===docId);
+    if(!versaoBackup){ previewEl.innerHTML = `<div class="meta" style="color:var(--danger);">Esse ID não foi encontrado na coleção "${esc(colecao)}" deste backup.</div>`; return; }
+    const snapAtual = await db.doc(colecao+'/'+docId).get();
+    const versaoAtual = (snapAtual && snapAtual.exists) ? Object.assign({id:snapAtual.id}, snapAtual.data()) : null;
+    ultimaComparacaoRestauracao = { colecao, docId, versaoBackup };
+    previewEl.innerHTML = `
+      <div class="row">
+        <div style="flex:1;min-width:0;"><b>Versão no backup (${esc(backupId)})</b><pre style="white-space:pre-wrap;font-size:.72rem;max-height:240px;overflow:auto;background:rgba(127,127,127,.12);padding:8px;border-radius:6px;">${esc(JSON.stringify(versaoBackup, null, 2))}</pre></div>
+        <div style="flex:1;min-width:0;"><b>Versão atual na produção</b><pre style="white-space:pre-wrap;font-size:.72rem;max-height:240px;overflow:auto;background:rgba(127,127,127,.12);padding:8px;border-radius:6px;">${versaoAtual?esc(JSON.stringify(versaoAtual, null, 2)):'(documento não existe mais na produção)'}</pre></div>
+      </div>`;
+    confirmBtn.style.display = 'inline-block';
+  }catch(e){
+    console.error(e);
+    previewEl.innerHTML = `<div class="meta" style="color:var(--danger);">${esc(e.message||String(e))}</div>`;
+  }
+}
+async function confirmarRestauracao(){
+  if(!ultimaComparacaoRestauracao) return;
+  const { colecao, docId, versaoBackup } = ultimaComparacaoRestauracao;
+  if(!confirm(`Confirma SOBRESCREVER o documento "${docId}" em "${colecao}" com a versão do backup? A versão atual será perdida, a menos que já esteja guardada em outro backup.`)) return;
+  const dadosRestaurar = Object.assign({}, versaoBackup);
+  delete dadosRestaurar.id;
+  try{
+    await db.doc(colecao+'/'+docId).set(dadosRestaurar);
+    registrarAuditoria('backup', `Restaurou o documento ${docId} de "${colecao}" a partir de um backup institucional.`);
+    alert('Documento restaurado com sucesso.');
+    document.getElementById('restore-confirm-btn').style.display='none';
+  }catch(e){
+    console.error(e);
+    alert('Não foi possível restaurar: ' + (e.message||e));
+  }
+}
+
+// ---------- MEU BACKUP MÉDICO (camada 3 — backup pessoal, por profissional) ----------
+// Preencha estes três campos com as credenciais que VOCÊ (administrador) criar
+// nos consoles de cada provedor — não são segredos: são identificadores
+// públicos de aplicativo, de uso normal dentro do código de um frontend.
+//   - Google Drive: console.cloud.google.com → APIs e serviços → Credenciais
+//     → "ID do cliente OAuth" tipo "Aplicativo da Web", com
+//     https://selahclinical.com.br nas origens JavaScript autorizadas.
+//     Escopo usado: drive.file — só os arquivos que o próprio SELAH criar,
+//     nunca o Google Drive inteiro do médico.
+//   - OneDrive: entra.microsoft.com (Azure AD) → Registros de aplicativo →
+//     Novo registro → tipo "SPA" (Single-page application), Redirect URI =
+//     o endereço do SELAH. Escopo usado: Files.ReadWrite.AppFolder — só a
+//     pasta própria do app, não o OneDrive inteiro.
+//   - Dropbox: dropbox.com/developers/apps → Create app → acesso "App
+//     folder" (não "Full Dropbox").
+// Enquanto um campo ficar vazio, o botão correspondente aparece desabilitado
+// com uma explicação — nada quebra, só aquela opção fica indisponível.
+// NOTA DE HONESTIDADE: este fluxo foi escrito a partir da documentação
+// oficial de cada SDK, mas não pôde ser testado ponta a ponta neste ambiente
+// (sem rede liberada para accounts.google.com/login.microsoftonline.com/
+// dropbox.com e sem nenhuma credencial OAuth real configurada). Teste com
+// cuidado antes de divulgar aos médicos.
+const CONFIG_OAUTH = {
+  googleDriveClientId: '',
+  oneDriveClientId: '',
+  dropboxAppKey: ''
+};
+let tokenGoogleDrive = null; // só em memória (nunca localStorage) — expira ao recarregar a página
+let contaOneDrive = null;
+let tokenDropbox = null;
+let provedorBackupAtivo = null; // 'drive' | 'onedrive' | 'dropbox'
+
+function atualizarVisibilidadeMeuBackup(){
+  const card = document.getElementById('meu-backup-card');
+  if(!card) return;
+  const souMedicoAtual = (localStorage.getItem('meuPerfil')||'')==='medico';
+  card.style.display = souMedicoAtual ? 'block' : 'none';
+  if(!souMedicoAtual) return;
+  const faltando = [];
+  if(!CONFIG_OAUTH.googleDriveClientId) faltando.push('Google Drive');
+  if(!CONFIG_OAUTH.oneDriveClientId) faltando.push('OneDrive');
+  if(!CONFIG_OAUTH.dropboxAppKey) faltando.push('Dropbox');
+  document.getElementById('btn-conectar-drive').disabled = !CONFIG_OAUTH.googleDriveClientId;
+  document.getElementById('btn-conectar-onedrive').disabled = !CONFIG_OAUTH.oneDriveClientId;
+  document.getElementById('btn-conectar-dropbox').disabled = !CONFIG_OAUTH.dropboxAppKey;
+  const avisoEl = document.getElementById('meu-backup-indisponivel');
+  if(faltando.length){
+    avisoEl.style.display = 'block';
+    avisoEl.textContent = `Integração ainda não configurada pelo administrador: ${faltando.join(', ')}.`;
+  } else {
+    avisoEl.style.display = 'none';
+  }
+}
+function conectarGoogleDrive(){
+  if(!CONFIG_OAUTH.googleDriveClientId) return;
+  if(typeof google === 'undefined' || !google.accounts){ alert('O SDK do Google ainda está carregando — tente novamente em alguns segundos.'); return; }
+  const client = google.accounts.oauth2.initTokenClient({
+    client_id: CONFIG_OAUTH.googleDriveClientId,
+    scope: 'https://www.googleapis.com/auth/drive.file',
+    callback: (resp)=>{
+      if(resp.error){ alert('Não foi possível conectar ao Google Drive: ' + resp.error); return; }
+      tokenGoogleDrive = resp.access_token;
+      provedorBackupAtivo = 'drive';
+      document.getElementById('meu-backup-status').textContent = 'Conectado ao Google Drive.';
+      document.getElementById('btn-exportar-meu-backup').style.display = 'inline-block';
+      registrarAuditoria('backup', 'Conectou o backup pessoal ao Google Drive.');
+    }
+  });
+  client.requestAccessToken();
+}
+function conectarOneDrive(){
+  if(!CONFIG_OAUTH.oneDriveClientId) return;
+  if(typeof msal === 'undefined'){ alert('O SDK da Microsoft ainda está carregando — tente novamente em alguns segundos.'); return; }
+  const msalApp = new msal.PublicClientApplication({
+    auth: { clientId: CONFIG_OAUTH.oneDriveClientId, redirectUri: window.location.origin + window.location.pathname }
+  });
+  msalApp.loginPopup({ scopes: ['Files.ReadWrite.AppFolder'] }).then((res)=>{
+    contaOneDrive = { msalApp, account: res.account };
+    provedorBackupAtivo = 'onedrive';
+    document.getElementById('meu-backup-status').textContent = 'Conectado ao OneDrive.';
+    document.getElementById('btn-exportar-meu-backup').style.display = 'inline-block';
+    registrarAuditoria('backup', 'Conectou o backup pessoal ao OneDrive.');
+  }).catch((e)=>{ console.error(e); alert('Não foi possível conectar ao OneDrive: ' + e.message); });
+}
+function conectarDropbox(){
+  if(!CONFIG_OAUTH.dropboxAppKey) return;
+  if(typeof Dropbox === 'undefined'){ alert('O SDK do Dropbox ainda está carregando — tente novamente em alguns segundos.'); return; }
+  const dbxAuth = new Dropbox.DropboxAuth({ clientId: CONFIG_OAUTH.dropboxAppKey });
+  const redirectUri = window.location.origin + window.location.pathname;
+  const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  if(hashParams.get('access_token')){
+    tokenDropbox = hashParams.get('access_token');
+    provedorBackupAtivo = 'dropbox';
+    document.getElementById('meu-backup-status').textContent = 'Conectado ao Dropbox.';
+    document.getElementById('btn-exportar-meu-backup').style.display = 'inline-block';
+    registrarAuditoria('backup', 'Conectou o backup pessoal ao Dropbox.');
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+    return;
+  }
+  dbxAuth.getAuthenticationUrl(redirectUri, undefined, 'token').then((url)=>{ window.location.href = url; });
+}
+// Monta só os dados do PRÓPRIO médico logado: pacientes em que ele tem ao
+// menos uma evolução registrada, e seus próprios agendamentos — nunca o
+// prontuário de outro profissional (isolamento por profissional).
+function montarMeuBackupPessoal(){
+  const meuNomeAtual = document.getElementById('meuNome').value || localStorage.getItem('meuNome') || '';
+  const meuUidAtual = auth && auth.currentUser ? auth.currentUser.uid : null;
+  // patients[id] não traz o próprio id dentro do objeto — anexamos aqui
+  // (numa cópia rasa, sem alterar o objeto original usado pelo resto do
+  // app) para poder gerar o número de prontuário e o nome do arquivo.
+  const meusPacientes = Object.entries(patients)
+    .filter(([id,p])=> Array.isArray(p.evolucoes) && p.evolucoes.some(ev=> ev.autorUid===meuUidAtual || ev.autor===meuNomeAtual))
+    .map(([id,p])=> Object.assign({id}, p));
+  const minhaAgenda = agendaAtivos().filter(a=> a.medicoUid===meuUidAtual || (a.medico||'').trim().toLowerCase()===meuNomeAtual.trim().toLowerCase());
+  return { geradoEm: new Date().toISOString(), profissional: meuNomeAtual, pacientes: meusPacientes, agenda: minhaAgenda };
+}
+// Gera um PDF por paciente (prontuário completo, mesmo formato do "Histórico
+// de consultas" já usado no app) e envia cada um ao provedor conectado — o
+// médico recebe arquivos legíveis e imprimíveis na própria nuvem pessoal,
+// não um JSON técnico.
+async function exportarMeuBackupPessoal(){
+  const resEl = document.getElementById('meu-backup-resultado');
+  resEl.style.display='block';
+  if(!provedorBackupAtivo){ resEl.textContent = 'Conecte uma conta primeiro.'; return; }
+  if(typeof window.jspdf==='undefined'){ resEl.textContent = 'Não foi possível carregar o gerador de PDF. Verifique sua conexão e tente novamente.'; return; }
+  const dados = montarMeuBackupPessoal();
+  if(!dados.pacientes.length){ resEl.textContent = 'Nenhum prontuário seu foi encontrado para backup.'; return; }
+  let enviados = 0, falhas = 0;
+  for(const p of dados.pacientes){
+    resEl.textContent = `Gerando e enviando prontuários em PDF… (${enviados+falhas+1}/${dados.pacientes.length})`;
+    try{
+      const evosOrd = (p.evolucoes||[]).slice().reverse();
+      const texto = montarTextoHistorico(p, evosOrd);
+      const blobPdf = await montarPdfDoc({ texto, assinaturaTexto:'' });
+      // Nome completo do paciente no arquivo (fácil localização) + número de
+      // prontuário (identificador único e estável, útil para evitar conflito
+      // entre pacientes de nome parecido ou repetido).
+      const nomeArquivo = `prontuario_${numeroProntuario(p)}_${sanitizeNomeArquivo(p.nome||'paciente')}_${new Date().toISOString().slice(0,10)}.pdf`;
+      if(provedorBackupAtivo==='drive') await enviarParaGoogleDrive(nomeArquivo, blobPdf, 'application/pdf');
+      else if(provedorBackupAtivo==='onedrive') await enviarParaOneDrive(nomeArquivo, blobPdf, 'application/pdf');
+      else if(provedorBackupAtivo==='dropbox') await enviarParaDropbox(nomeArquivo, blobPdf, 'application/pdf');
+      enviados++;
+    }catch(e){
+      console.error('Falha ao enviar o prontuário de', p.nome, e);
+      falhas++;
+    }
+  }
+  if(falhas===0){
+    resEl.textContent = `Backup concluído: ${enviados} prontuário(s) em PDF enviado(s) com sucesso em ${new Date().toLocaleString()}.`;
+  } else {
+    resEl.textContent = `Backup parcial: ${enviados} prontuário(s) enviado(s), ${falhas} falharam. Veja o console do navegador para detalhes.`;
+  }
+  registrarAuditoria('backup', `Enviou backup pessoal em PDF (${enviados} prontuário(s), ${falhas} falha(s)) para ${provedorBackupAtivo}.`);
+}
+async function enviarParaGoogleDrive(nomeArquivo, conteudo, mimeType){
+  if(!tokenGoogleDrive) throw new Error('Não conectado ao Google Drive.');
+  mimeType = mimeType || 'application/json';
+  const metadata = { name: nomeArquivo, mimeType };
+  const boundary = 'selah-' + Math.random().toString(36).slice(2);
+  // Blob (não string) permite combinar texto + bytes binários (o PDF) num
+  // único corpo multipart, sem corromper o conteúdo do arquivo.
+  const corpo = new Blob([
+    `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n`,
+    `--${boundary}\r\nContent-Type: ${mimeType}\r\n\r\n`,
+    conteudo,
+    `\r\n--${boundary}--`
+  ]);
+  const resp = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + tokenGoogleDrive, 'Content-Type': 'multipart/related; boundary=' + boundary },
+    body: corpo
+  });
+  if(!resp.ok) throw new Error('Google Drive recusou o upload (HTTP ' + resp.status + ').');
+}
+async function enviarParaOneDrive(nomeArquivo, conteudo, mimeType){
+  if(!contaOneDrive) throw new Error('Não conectado ao OneDrive.');
+  mimeType = mimeType || 'application/json';
+  const tokenResp = await contaOneDrive.msalApp.acquireTokenSilent({ scopes:['Files.ReadWrite.AppFolder'], account: contaOneDrive.account });
+  const resp = await fetch(`https://graph.microsoft.com/v1.0/me/drive/special/approot:/${encodeURIComponent(nomeArquivo)}:/content`, {
+    method: 'PUT',
+    headers: { 'Authorization': 'Bearer ' + tokenResp.accessToken, 'Content-Type': mimeType },
+    body: conteudo
+  });
+  if(!resp.ok) throw new Error('OneDrive recusou o upload (HTTP ' + resp.status + ').');
+}
+async function enviarParaDropbox(nomeArquivo, conteudo, mimeType){
+  if(!tokenDropbox) throw new Error('Não conectado ao Dropbox.');
+  const resp = await fetch('https://content.dropboxapi.com/2/files/upload', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer ' + tokenDropbox,
+      'Content-Type': 'application/octet-stream',
+      'Dropbox-API-Arg': JSON.stringify({ path: '/' + nomeArquivo, mode: 'overwrite', mute: true })
+    },
+    body: conteudo
+  });
+  if(!resp.ok) throw new Error('Dropbox recusou o upload (HTTP ' + resp.status + ').');
 }
 
 // ---------- CONFIGURAÇÕES DE DOCUMENTO (rodapé e assinatura) ----------
@@ -5133,7 +5604,21 @@ function wrapLinesPdf(doc, texto, maxWidth){
   });
   return out;
 }
-function sanitizeNomeArquivo(s){ return (s||'').replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,60); }
+function sanitizeNomeArquivo(s){
+  // Normaliza acentos (José -> Jose, Careção -> Carecao) antes de remover o
+  // que sobrar, para que o nome do paciente continue legível no arquivo em
+  // vez de virar uma sequência de "_".
+  const semAcento = (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'');
+  return semAcento.replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,60);
+}
+// Número de prontuário estável do paciente: derivado do próprio ID do
+// documento no Firestore (já único e definitivo), não um contador separado —
+// evita condição de corrida entre cadastros simultâneos e não exige migração
+// de dados antigos, pois funciona para qualquer paciente já existente.
+function numeroProntuario(p){
+  const base = ((p&&p.id)||'').replace(/[^a-zA-Z0-9]/g,'').toUpperCase();
+  return 'PRONT-' + (base ? base.slice(0,8) : '00000000');
+}
 async function montarPdfDoc(doc){
   const { jsPDF } = window.jspdf;
   const pdf = new jsPDF({ unit:'mm', format:'a4' });
@@ -5209,6 +5694,7 @@ function montarTextoHistorico(p, evosOrd){
   linhas.push(nomeProfissionalAtual()+' — Hernandarias, Paraguai');
   linhas.push('');
   linhas.push('Paciente: '+(p.nome||'—')+(p.idade?' · Idade: '+p.idade+' anos':''));
+  linhas.push('Nº Prontuário: '+numeroProntuario(p));
   linhas.push('C.I./CPF: '+(p.ci||p.cpf||'—')+'   Nascimento: '+(p.nascimento||'—'));
   if((p.alergias||[]).length){
     linhas.push('ALERGIAS: '+p.alergias.map(a=>a.substancia+(a.reacao?' — '+a.reacao:'')+(a.gravidade?' ('+a.gravidade+')':'')).join('; '));
@@ -5241,8 +5727,9 @@ function montarTextoHistorico(p, evosOrd){
 }
 let ultimoHistoricoDoc=null;
 function gerarHistoricoPDF(){
-  const p=patients[selectedPacId];
-  if(!p) return;
+  const pBase=patients[selectedPacId];
+  if(!pBase) return;
+  const p=Object.assign({id:selectedPacId}, pBase);
   const evosOrd=(p.evolucoes||[]).slice().reverse();
   const texto=montarTextoHistorico(p, evosOrd);
   ultimoHistoricoDoc={ tipo:'historico', paciente:p.nome, texto, assinaturaTexto:'' };

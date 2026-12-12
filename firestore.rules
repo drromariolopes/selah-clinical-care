@@ -154,7 +154,12 @@ service cloud.firestore {
       // reatribuir um agendamento para outro medicoUid.
       allow update: if agendaCompletaPermitida() ||
         (donoDaAgenda() && request.resource.data.get('medicoUid', null) == resource.data.get('medicoUid', null));
-      allow delete: if agendaCompletaPermitida() || donoDaAgenda();
+      // Excluir de VERDADE (apagar o documento) agora é só admin/conta
+      // principal — o fluxo normal do app usa "soft delete" (update com
+      // excluidoEm/excluidoPor, cai na Lixeira) em vez de apagar, para
+      // proteger contra exclusão acidental. Isto fecha o requisito "impedir
+      // exclusão definitiva não autorizada" do pedido de backup/recuperação.
+      allow delete: if souAdmin() || souContaPrincipal();
     }
 
     // 'admin' e 'perfil' são campos de privilégio: ninguém pode se auto-conceder
@@ -203,6 +208,23 @@ service cloud.firestore {
     match /config/referenciasMedicas {
       allow read: if temPerfil();
       allow write: if souAdmin() || souContaPrincipal();
+    }
+
+    // Configuração do backup institucional (ex.: retencaoDias, webhookAlerta)
+    // — só admin/conta principal mexe. Leitura restrita ao mesmo grupo que
+    // pode ver os backups (não é algo que a equipe em geral precise ler).
+    match /config/backup {
+      allow read: if souAdmin() || souContaPrincipal();
+      allow write: if souAdmin() || souContaPrincipal();
+    }
+
+    // Logs de backup institucional (gravados pela Cloud Function via Admin
+    // SDK, que ignora estas regras — por isso NENHUM client tem permissão de
+    // escrever aqui). Leitura restrita a admin/conta principal: o painel
+    // "Central de Backup e Recuperação" do app lê esta coleção para montar o
+    // status e os alertas mostrados ao administrador.
+    match /backupLogs/{id} {
+      allow read: if souAdmin() || souContaPrincipal();
     }
 
     match /contadores/{id} {

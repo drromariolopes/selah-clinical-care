@@ -17,6 +17,14 @@ service firebase.storage {
       return temPerfil() &&
         firestore.get(/databases/(default)/documents/usuarios/$(request.auth.uid)).data.perfil == 'medico';
     }
+    function souAdmin() {
+      return temPerfil() &&
+        firestore.get(/databases/(default)/documents/usuarios/$(request.auth.uid)).data.get('admin', false) == true;
+    }
+    function souContaPrincipal() {
+      return request.auth != null && request.auth.token.email != null &&
+        request.auth.token.email.lower() == 'drromariolopes@gmail.com';
+    }
 
     match /assinaturas/{arquivo} {
       allow read, write: if temPerfil();
@@ -26,11 +34,17 @@ service firebase.storage {
       allow read, write: if souMedico();
     }
 
-    // Backups automáticos gerados pela Cloud Function agendada (Admin SDK,
-    // ignora estas regras ao escrever). Aqui só liberamos a LEITURA para a
-    // equipe — ninguém escreve aqui pelo app.
-    match /backups/{arquivo} {
-      allow read: if temPerfil();
+    // Backups institucionais gerados pela Cloud Function agendada (Admin SDK,
+    // ignora estas regras ao escrever — por isso NINGUÉM tem permissão de
+    // escrita aqui pelo app/cliente). Leitura restrita a admin/conta
+    // principal: um backup contém o prontuário de TODOS os pacientes de
+    // TODOS os médicos, então liberar para "qualquer um com perfil" (como
+    // antes) deixaria a recepção baixar uma cópia completa do banco de dados
+    // clínico — exatamente o que a restrição de prontuário por perfil médico
+    // existe para evitar. "{arquivo=**}" casa com qualquer profundidade de
+    // pasta (ex.: backups/2026-12-12/backup.json.gz), não só um nível.
+    match /backups/{arquivo=**} {
+      allow read: if souAdmin() || souContaPrincipal();
     }
   }
 }
