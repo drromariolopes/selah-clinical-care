@@ -37,8 +37,23 @@ service firebase.storage {
         firestore.get(/databases/(default)/documents/pacientes/$(pacienteId)).data.get('vinculados', []);
     }
 
-    match /assinaturas/{arquivo} {
-      allow read, write: if temPerfil();
+    // Identidade profissional (logomarca/assinatura) é exclusiva de cada
+    // profissional: só o próprio dono do uid pode enviar/substituir, e só
+    // ele (ou admin/conta principal) pode ler — ninguém usa ou acessa a
+    // identidade visual/assinatura de outro usuário sem autorização.
+    // Caminho antigo e plano (assinaturas/{arquivo}, sem uid) foi substituído
+    // por este, com uid na própria estrutura da pasta; arquivos já enviados
+    // pelo caminho antigo continuam acessíveis por quem já tem a URL com
+    // token de download (ela não depende destas regras), mas não recebem
+    // mais escrita nem leitura "livre" por aqui.
+    match /logomarcas/{uid}/{arquivo} {
+      allow read: if temPerfil() && (request.auth.uid == uid || souAdmin() || souContaPrincipal());
+      allow write: if temPerfil() && request.auth.uid == uid;
+    }
+
+    match /assinaturas/{uid}/{arquivo} {
+      allow read: if temPerfil() && (request.auth.uid == uid || souAdmin() || souContaPrincipal());
+      allow write: if temPerfil() && request.auth.uid == uid;
     }
 
     match /prontuario/{pacienteId}/{arquivo} {

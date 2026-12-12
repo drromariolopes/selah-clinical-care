@@ -284,12 +284,24 @@ service cloud.firestore {
       allow read, write: if temPerfil();
     }
 
+    // IMPORTANTE: no Firestore, quando mais de um bloco "match" casa com o
+    // mesmo caminho, o acesso é liberado se QUALQUER bloco que casar permitir
+    // — não existe "o caminho mais específico vence". Por isso o bloco
+    // genérico abaixo PRECISA excluir explicitamente, na própria condição,
+    // os ids que têm uma regra mais restritiva adiante (referenciasMedicas,
+    // backup, documentos); do contrário, a regra genérica "qualquer um com
+    // perfil pode escrever" continuaria valendo para eles mesmo com uma
+    // regra específica mais restritiva declarada depois (brecha corrigida
+    // nesta revisão: antes, qualquer médico(a) ou recepcionista conseguia
+    // escrever em config/referenciasMedicas, config/backup e
+    // config/documentos através deste bloco genérico, ignorando a
+    // restrição a admin/conta principal pretendida nos blocos específicos).
     match /config/{id} {
-      allow read, write: if temPerfil();
+      allow read: if temPerfil();
+      allow write: if temPerfil() && !(id in ['referenciasMedicas','backup','documentos']);
     }
 
-    // Caminho específico tem prioridade sobre o match genérico /config/{id}
-    // acima: só admin/conta principal pode LIGAR/DESLIGAR o módulo "Minhas
+    // Só admin/conta principal pode LIGAR/DESLIGAR o módulo "Minhas
     // Referências Médicas" ou trocar os endereços — qualquer pessoa com
     // perfil continua podendo LER (precisa, para o app montar os cartões),
     // mas não escrever. Este documento nunca guarda login/senha/token de
@@ -304,6 +316,18 @@ service cloud.firestore {
     // pode ver os backups (não é algo que a equipe em geral precise ler).
     match /config/backup {
       allow read: if souAdmin() || souContaPrincipal();
+      allow write: if souAdmin() || souContaPrincipal();
+    }
+
+    // Rodapé institucional dos documentos (ex.: endereço da clínica) — texto
+    // compartilhado por todos os profissionais, por isso só admin/conta
+    // principal pode alterá-lo; qualquer pessoa com perfil pode ler, pois o
+    // rodapé é usado na geração de documento por qualquer médico(a). A
+    // identidade PESSOAL de cada profissional (logomarca, assinatura,
+    // registro, endereço) não mora mais aqui — vive em /usuarios/{uid}, de
+    // onde só o próprio dono (ou um admin) pode alterá-la.
+    match /config/documentos {
+      allow read: if temPerfil();
       allow write: if souAdmin() || souContaPrincipal();
     }
 

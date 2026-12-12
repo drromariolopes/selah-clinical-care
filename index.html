@@ -992,7 +992,9 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
       </div>
       <div class="row">
         <div class="field"><label data-i18n>Médico(a)</label><input id="doc-medico" placeholder="Dra. Luciana Marília"></div>
-        <div class="field"><label data-i18n>Reg. Prof. N°</label><input id="doc-registro" placeholder="44912"></div>
+        <div class="field"><label data-i18n>Reg. Prof. N°</label><input id="doc-registro" placeholder="Ex: 12345" readonly style="background:var(--surface);cursor:not-allowed;">
+          <div id="doc-registro-aviso" class="meta" style="display:none;color:var(--danger);margin-top:4px;" data-i18n>Registro profissional não cadastrado. Complete em "Usuários → Minha identidade profissional".</div>
+        </div>
       </div>
       <div class="field" id="doc-dias-wrap" style="display:none;"><label data-i18n>Dias de afastamento</label><input type="number" id="doc-dias" value="1"></div>
       <div class="field" id="doc-dx-wrap"><label data-i18n>CID-10 / Diagnóstico</label><input id="doc-dx" placeholder="Preenchido automaticamente ao selecionar o paciente" data-i18n-ph></div>
@@ -1121,6 +1123,22 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
         <label data-i18n>Especifique a área de atuação</label>
         <input id="ger-area-outra" data-i18n-ph placeholder="Ex: Cardiologia pediátrica">
       </div>
+      <div style="border-top:1px solid var(--border);margin:14px 0 10px;padding-top:12px;">
+        <h4 style="font-size:.88rem;margin:0 0 8px;" data-i18n>Minha identidade profissional</h4>
+        <div class="meta" style="margin-bottom:10px;" data-i18n>Usada automaticamente em todos os documentos gerados por esta conta (receitas, atestados, declarações, solicitações de exame, relatórios e avaliações). Cada profissional usa exclusivamente sua própria logomarca e seus próprios dados — nunca os de outra pessoa.</div>
+        <div class="field"><label data-i18n>Endereço profissional</label><input id="ger-endereco" placeholder="Ex: Av. Brasil, 123 — Hernandarias, Paraguai" data-i18n-ph></div>
+        <div class="field"><label data-i18n>Logomarca (imagem — PNG transparente funciona melhor)</label>
+          <input type="file" id="ger-logo-file" accept="image/png,image/jpeg">
+          <div id="ger-logo-preview" style="margin-top:8px;"></div>
+          <button type="button" class="btn small secondary" id="ger-logo-remover-btn" style="display:none;margin-top:6px;" onclick="marcarRemocaoLogo()">Remover logomarca</button>
+        </div>
+        <div class="field"><label data-i18n>Assinatura (imagem — PNG com fundo transparente funciona melhor)</label>
+          <input type="file" id="ger-assinatura-file" accept="image/png,image/jpeg">
+          <div id="ger-assinatura-preview" style="margin-top:8px;"></div>
+          <button type="button" class="btn small secondary" id="ger-assinatura-remover-btn" style="display:none;margin-top:6px;" onclick="marcarRemocaoAssinatura()">Remover assinatura</button>
+        </div>
+        <div class="meta" style="margin-top:4px;">Sem logomarca própria cadastrada, os documentos usam o cabeçalho neutro do SELAH — nunca a logomarca de outro profissional.</div>
+      </div>
       <button class="btn" id="ger-salvar-btn" onclick="salvarUsuarioGerenciar()">Criar acesso</button>
       <button type="button" class="btn secondary" data-i18n id="ger-cancelar-btn" style="display:none;" onclick="cancelarEdicaoUsuario()">Cancelar edição</button>
       <div id="ger-erro" class="meta" style="color:var(--danger);margin-top:8px;display:none;"></div>
@@ -1165,13 +1183,10 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
       <button type="button" class="btn small" onclick="salvarConfigReferencias()">Salvar</button>
       <div id="ref-admin-ok" class="meta" style="color:var(--primary);margin-top:8px;display:none;"></div>
     </div>
-    <div class="card">
-      <h3 style="font-size:.95rem;margin:0 0 10px;" data-i18n>Modelos de documento e assinatura</h3>
-      <div class="field"><label data-i18n>Texto de rodapé adicional (aparece em todos os documentos)</label><textarea id="cfg-rodape" placeholder="Ex: Consultório — Rua X, 123 — Tel: (xx) xxxx-xxxx" data-i18n-ph></textarea></div>
-      <div class="field"><label data-i18n>Assinatura (imagem — PNG com fundo transparente funciona melhor)</label>
-        <input type="file" id="cfg-assinatura-file" accept="image/*">
-        <div id="cfg-assinatura-preview" style="margin-top:8px;"></div>
-      </div>
+    <div class="card" id="cfg-rodape-card" style="display:none;">
+      <h3 style="font-size:.95rem;margin:0 0 10px;" data-i18n>Rodapé institucional dos documentos</h3>
+      <div class="meta" style="margin-bottom:10px;" data-i18n>Texto institucional (ex: endereço da clínica) que aparece no rodapé de todos os documentos gerados por qualquer profissional. Não inclua aqui dados pessoais de um profissional específico — cada um cadastra seus próprios dados em "Minha identidade profissional".</div>
+      <div class="field"><label data-i18n>Texto de rodapé institucional</label><textarea id="cfg-rodape" placeholder="Ex: Policlínica Juan José — Rua X, 123 — Tel: (xx) xxxx-xxxx" data-i18n-ph></textarea></div>
       <button class="btn small" data-i18n onclick="salvarConfigDocumentos()">Salvar configurações</button>
       <div id="cfg-ok" class="meta" style="color:var(--primary);margin-top:8px;display:none;"></div>
       <div id="cfg-erro" class="meta" style="color:var(--danger);margin-top:8px;display:none;"></div>
@@ -1382,8 +1397,16 @@ try{
 }catch(e){
   console.error('Falha ao inicializar o Firebase', e);
 }
+// Cabeçalho/marca d'água NEUTRO do SELAH — usado em todo documento gerado por
+// um profissional que ainda não cadastrou sua própria logomarca (ver "Minha
+// identidade profissional"). Nunca mostra a logomarca de outro profissional.
 let logoDataUrlCache=null;
-loadImageDataURL('logo-lc.png').then(u=>{ logoDataUrlCache=u; }).catch(()=>{});
+loadImageDataURL('logo-selah.png').then(u=>{ logoDataUrlCache=u; }).catch(()=>{});
+// Logomarca retorna aqui a logomarca PRÓPRIA do profissional logado (quando
+// cadastrada): ver watermarkHtml()/montarPdfDoc(), que escolhem entre ela e o
+// cabeçalho neutro acima.
+function watermarkSrc(){ return localStorage.getItem('meuLogomarcaUrl') || 'logo-selah.png'; }
+function watermarkHtml(){ return '<div class="doc-watermark"><img src="'+esc(watermarkSrc())+'"></div>'; }
 
 document.getElementById('meuNome').value = localStorage.getItem('meuNome')||'';
 document.getElementById('meuNome').addEventListener('change', e=>{
@@ -1795,6 +1818,24 @@ function nomeProfissionalAtual(){
 function atualizarNomeNosImpressos(nome){
   const topo=document.getElementById('topo-nome-usuario'); if(topo) topo.textContent = nome || 'SELAH';
   const docMedico=document.getElementById('doc-medico'); if(docMedico) docMedico.value = nome||'';
+}
+// Preenche o número de registro profissional automaticamente a partir do
+// cadastro da própria conta logada — nunca digitado à mão, nunca copiado de
+// outro profissional. Campo somente leitura (ver HTML) por isso mesmo.
+function atualizarRegistroNosImpressos(){
+  const registro = localStorage.getItem('meuRegistroProfissional')||'';
+  const campo=document.getElementById('doc-registro'); if(campo) campo.value = registro;
+  const aviso=document.getElementById('doc-registro-aviso'); if(aviso) aviso.style.display = registro ? 'none' : 'block';
+}
+// Pré-carrega a logomarca PRÓPRIA da conta logada (quando cadastrada) como
+// data URL, para uso no cabeçalho/marca d'água dos documentos (watermark()) e
+// na geração de PDF (montarPdfDoc()). Sem logomarca própria, cai no cabeçalho
+// neutro do SELAH — nunca na logomarca de outro profissional.
+let minhaLogomarcaDataUrlCache = null;
+function atualizarLogomarcaCache(){
+  const url = localStorage.getItem('meuLogomarcaUrl')||'';
+  minhaLogomarcaDataUrlCache = null;
+  if(url){ loadImageDataURL(url).then(u=>{ minhaLogomarcaDataUrlCache=u; }).catch(()=>{ minhaLogomarcaDataUrlCache=null; }); }
 }
 function aplicarPerfil(){
   const perfil=document.getElementById('meuPerfil').value;
@@ -2474,6 +2515,7 @@ function aplicarVisibilidadeAdmin(){
   atualizarCardMigracaoAgenda();
   preencherFormReferenciasAdmin();
   atualizarVisibilidadeBackupCentral();
+  atualizarVisibilidadeRodapeCard();
 }
 // Esconde por completo o cartão de "Criar novo acesso" (inclusive o formulário)
 // de quem não é a conta principal — ela some da tela, não só o botão fica
@@ -2494,11 +2536,20 @@ function entrarComoUsuario(dados){
   localStorage.setItem('meuAdmin', dados.admin ? '1' : '0');
   localStorage.setItem('meuNutrologo', dados.nutrologo ? '1' : '0');
   localStorage.setItem('meuEmail', dados.email || (auth.currentUser ? (auth.currentUser.email||'') : ''));
+  // Identidade profissional própria — usada automaticamente em todos os
+  // documentos gerados por esta conta; nunca a de outro profissional (ver
+  // "Isolamento entre usuários" nas regras do Firestore/Storage).
+  localStorage.setItem('meuRegistroProfissional', dados.registroProfissional||'');
+  localStorage.setItem('meuEnderecoProfissional', dados.enderecoProfissional||'');
+  localStorage.setItem('meuLogomarcaUrl', dados.logomarcaUrl||'');
+  localStorage.setItem('meuAssinaturaUrl', dados.assinaturaUrl||'');
   document.getElementById('meuNome').value = dados.nome;
   document.getElementById('meuNome').disabled = true;
   document.getElementById('meuPerfil').value = dados.perfil;
   document.getElementById('meuPerfil').disabled = true;
   atualizarNomeNosImpressos(dados.nome);
+  atualizarRegistroNosImpressos();
+  atualizarLogomarcaCache();
   aplicarPerfil();
   aplicarVisibilidadeAdmin();
   // Só agora o perfil (e o uid, via auth.currentUser) são conhecidos, então
@@ -2550,8 +2601,14 @@ async function logout(){
   localStorage.removeItem('meuAreaAtuacao');
   localStorage.removeItem('meuAdmin');
   localStorage.removeItem('meuNutrologo');
+  localStorage.removeItem('meuRegistroProfissional');
+  localStorage.removeItem('meuEnderecoProfissional');
+  localStorage.removeItem('meuLogomarcaUrl');
+  localStorage.removeItem('meuAssinaturaUrl');
+  minhaLogomarcaDataUrlCache=null;
   aplicarVisibilidadeAdmin();
   atualizarNomeNosImpressos('');
+  atualizarRegistroNosImpressos();
   document.getElementById('login-email').value='';
   document.getElementById('login-senha').value='';
   selectedPacId=null;
@@ -3713,7 +3770,7 @@ async function enviarParaDropbox(nomeArquivo, conteudo, mimeType){
 }
 
 // ---------- CONFIGURAÇÕES DE DOCUMENTO (rodapé e assinatura) ----------
-let configDocumentos = { rodape:'', assinaturaUrl:'', assinaturaPath:'' };
+let configDocumentos = { rodape:'' };
 // ---------- MINHAS REFERÊNCIAS MÉDICAS (links rápidos para consulta externa) ----------
 // Só vincula para fora (Whitebook, WeMEDS, Manual MSD, PubMed) — nunca
 // incorpora essas páginas por iframe, nunca pede/guarda senha dessas
@@ -3809,33 +3866,29 @@ function watchConfigDocumentos(){
   if(!db) return;
   db.doc('config/documentos').onSnapshot(snap=>{
     if(snap && snap.exists){
-      configDocumentos = Object.assign({ rodape:'', assinaturaUrl:'', assinaturaPath:'' }, snap.data());
+      configDocumentos = Object.assign({ rodape:'' }, snap.data());
       const rodapeEl=document.getElementById('cfg-rodape'); if(rodapeEl) rodapeEl.value = configDocumentos.rodape||'';
-      const prevEl=document.getElementById('cfg-assinatura-preview');
-      if(prevEl) prevEl.innerHTML = configDocumentos.assinaturaUrl ? `<img src="${esc(configDocumentos.assinaturaUrl)}" style="max-height:60px;max-width:200px;">` : '<span class="meta">Nenhuma assinatura cadastrada.</span>';
     }
   }, e=>{ console.error(e); });
+}
+// Rodapé institucional: só admin/conta principal vê e consegue salvar — é um
+// texto compartilhado (ex: endereço da clínica), não identidade pessoal de
+// um profissional específico (isso agora vive em "Minha identidade
+// profissional", dentro do próprio cadastro de cada usuário).
+function atualizarVisibilidadeRodapeCard(){
+  const card = document.getElementById('cfg-rodape-card');
+  if(!card) return;
+  card.style.display = (souContaPrincipalLocal() || souAdminLocal()) ? 'block' : 'none';
 }
 async function salvarConfigDocumentos(){
   const okEl=document.getElementById('cfg-ok'); const erroEl=document.getElementById('cfg-erro');
   okEl.style.display='none'; erroEl.style.display='none';
   const rodape = document.getElementById('cfg-rodape').value.trim();
-  const arquivo = document.getElementById('cfg-assinatura-file').files[0];
-  const dados = { rodape };
   try{
-    if(arquivo){
-      if(!storage){ erroEl.textContent='Armazenamento de arquivos (Firebase Storage) não está disponível. Verifique se foi ativado no Firebase Console.'; erroEl.style.display='block'; return; }
-      const path = 'assinaturas/assinatura_'+Date.now()+'_'+sanitizeNomeArquivo(arquivo.name);
-      const ref = storage.ref().child(path);
-      await ref.put(arquivo);
-      dados.assinaturaUrl = await ref.getDownloadURL();
-      dados.assinaturaPath = path;
-    }
-    await db.doc('config/documentos').set(dados, {merge:true});
-    document.getElementById('cfg-assinatura-file').value='';
+    await db.doc('config/documentos').set({ rodape }, {merge:true});
     okEl.textContent='Configurações salvas com sucesso.';
     okEl.style.display='block';
-    registrarAuditoria('config', 'Configurações de documento atualizadas');
+    registrarAuditoria('config', 'Rodapé institucional dos documentos atualizado');
   }catch(e){
     erroEl.textContent='Não foi possível salvar. Tente novamente.';
     erroEl.style.display='block';
@@ -3866,6 +3919,54 @@ async function excluirUsuario(id){
   if(usuarioEditando===id) cancelarEdicaoUsuario();
   if(auth.currentUser && auth.currentUser.uid===id){ logout(); }
 }
+let usuarioEditandoLogoUrl=null, usuarioEditandoAssinaturaUrl=null;
+let removerLogoPendente=false, removerAssinaturaPendente=false;
+function marcarRemocaoLogo(){
+  removerLogoPendente=true;
+  usuarioEditandoLogoUrl=null;
+  document.getElementById('ger-logo-preview').innerHTML = '<span class="meta">Logomarca será removida ao salvar.</span>';
+  document.getElementById('ger-logo-remover-btn').style.display='none';
+  document.getElementById('ger-logo-file').value='';
+}
+function marcarRemocaoAssinatura(){
+  removerAssinaturaPendente=true;
+  usuarioEditandoAssinaturaUrl=null;
+  document.getElementById('ger-assinatura-preview').innerHTML = '<span class="meta">Assinatura será removida ao salvar.</span>';
+  document.getElementById('ger-assinatura-remover-btn').style.display='none';
+  document.getElementById('ger-assinatura-file').value='';
+}
+// Envia logomarca/assinatura (quando um arquivo novo foi escolhido) para um
+// caminho exclusivo do UID do próprio usuário, ou devolve FieldValue.delete()
+// quando o usuário pediu para remover. Nunca grava nada se nada mudou —
+// assim um update() parcial preserva o valor já salvo.
+async function processarUploadsIdentidade(targetUid){
+  const extra={};
+  const arquivoLogo=document.getElementById('ger-logo-file').files[0];
+  if(arquivoLogo){
+    if(!storage) throw new Error('STORAGE_INDISPONIVEL');
+    const path='logomarcas/'+targetUid+'/logo_'+Date.now()+'_'+sanitizeNomeArquivo(arquivoLogo.name);
+    const ref=storage.ref().child(path);
+    await ref.put(arquivoLogo);
+    extra.logomarcaUrl=await ref.getDownloadURL();
+    extra.logomarcaPath=path;
+  } else if(removerLogoPendente){
+    extra.logomarcaUrl=firebase.firestore.FieldValue.delete();
+    extra.logomarcaPath=firebase.firestore.FieldValue.delete();
+  }
+  const arquivoAssinatura=document.getElementById('ger-assinatura-file').files[0];
+  if(arquivoAssinatura){
+    if(!storage) throw new Error('STORAGE_INDISPONIVEL');
+    const path='assinaturas/'+targetUid+'/assinatura_'+Date.now()+'_'+sanitizeNomeArquivo(arquivoAssinatura.name);
+    const ref=storage.ref().child(path);
+    await ref.put(arquivoAssinatura);
+    extra.assinaturaUrl=await ref.getDownloadURL();
+    extra.assinaturaPath=path;
+  } else if(removerAssinaturaPendente){
+    extra.assinaturaUrl=firebase.firestore.FieldValue.delete();
+    extra.assinaturaPath=firebase.firestore.FieldValue.delete();
+  }
+  return extra;
+}
 function iniciarEdicaoUsuario(id){
   const u = usuariosTodos.find(x=>x.id===id);
   if(!u) return;
@@ -3880,6 +3981,18 @@ function iniciarEdicaoUsuario(id){
   document.getElementById('ger-email').value = u.email||'';
   document.getElementById('ger-telefone').value = u.telefone||'';
   document.getElementById('ger-registro').value = u.registroProfissional||'';
+  document.getElementById('ger-endereco').value = u.enderecoProfissional||'';
+  removerLogoPendente=false; removerAssinaturaPendente=false;
+  usuarioEditandoLogoUrl = u.logomarcaUrl||null;
+  usuarioEditandoAssinaturaUrl = u.assinaturaUrl||null;
+  document.getElementById('ger-logo-file').value='';
+  document.getElementById('ger-assinatura-file').value='';
+  const logoPrevEl=document.getElementById('ger-logo-preview');
+  if(logoPrevEl) logoPrevEl.innerHTML = u.logomarcaUrl ? `<img src="${esc(u.logomarcaUrl)}" style="max-height:60px;max-width:200px;">` : '<span class="meta">Nenhuma logomarca cadastrada — os documentos usarão o cabeçalho neutro do SELAH.</span>';
+  const logoRemBtn=document.getElementById('ger-logo-remover-btn'); if(logoRemBtn) logoRemBtn.style.display = u.logomarcaUrl ? 'inline-block' : 'none';
+  const assPrevEl=document.getElementById('ger-assinatura-preview');
+  if(assPrevEl) assPrevEl.innerHTML = u.assinaturaUrl ? `<img src="${esc(u.assinaturaUrl)}" style="max-height:60px;max-width:200px;">` : '<span class="meta">Nenhuma assinatura cadastrada.</span>';
+  const assRemBtn=document.getElementById('ger-assinatura-remover-btn'); if(assRemBtn) assRemBtn.style.display = u.assinaturaUrl ? 'inline-block' : 'none';
   document.getElementById('ger-perfil').value = u.perfil||'medico';
   const areaConhecida = ['Clínica geral','Psiquiatria e Saúde Mental','Pediatria','Cardiologia','Ginecologia','Emergência'];
   const area = (u.areaAtuacao||'')==='Psiquiatria' ? 'Psiquiatria e Saúde Mental' : (u.areaAtuacao||'');
@@ -3907,11 +4020,19 @@ function cancelarEdicaoUsuario(){
   document.getElementById('ger-cancelar-btn').style.display='none';
   document.getElementById('ger-erro').style.display='none';
   document.getElementById('ger-ok').style.display='none';
-  ['ger-nome','ger-uid','ger-email','ger-telefone','ger-registro','ger-area-outra'].forEach(id=>document.getElementById(id).value='');
+  ['ger-nome','ger-uid','ger-email','ger-telefone','ger-registro','ger-area-outra','ger-endereco'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('ger-perfil').value='medico';
   document.getElementById('ger-area-atuacao').value='';
   const admChk=document.getElementById('ger-admin'); if(admChk) admChk.checked=false;
   const nutroChk=document.getElementById('ger-nutrologo'); if(nutroChk) nutroChk.checked=false;
+  removerLogoPendente=false; removerAssinaturaPendente=false;
+  usuarioEditandoLogoUrl=null; usuarioEditandoAssinaturaUrl=null;
+  document.getElementById('ger-logo-file').value='';
+  document.getElementById('ger-assinatura-file').value='';
+  document.getElementById('ger-logo-preview').innerHTML='';
+  document.getElementById('ger-assinatura-preview').innerHTML='';
+  document.getElementById('ger-logo-remover-btn').style.display='none';
+  document.getElementById('ger-assinatura-remover-btn').style.display='none';
   toggleAreaAtuacaoWrap();
   toggleAreaOutraWrap();
   atualizarBotaoGerSalvar();
@@ -3979,6 +4100,7 @@ async function salvarUsuarioGerenciar(){
   const email=document.getElementById('ger-email').value.trim().toLowerCase();
   const telefone=document.getElementById('ger-telefone').value.trim();
   const registroProfissional=document.getElementById('ger-registro').value.trim();
+  const enderecoProfissional=document.getElementById('ger-endereco').value.trim();
   const perfil=document.getElementById('ger-perfil').value;
   const erroEl=document.getElementById('ger-erro');
   const okEl=document.getElementById('ger-ok');
@@ -3995,13 +4117,26 @@ async function salvarUsuarioGerenciar(){
 
   if(usuarioEditando){
     const souEuMesmo = auth.currentUser && auth.currentUser.uid===usuarioEditando;
+    let extraIdentidade;
+    try{
+      extraIdentidade = await processarUploadsIdentidade(usuarioEditando);
+    }catch(e){
+      console.error('upload identidade profissional', e);
+      erroEl.textContent='Armazenamento de arquivos (Firebase Storage) não está disponível ou a imagem não pôde ser enviada. Tente novamente.';
+      erroEl.style.display='block';
+      return;
+    }
     // campos de privilégio (perfil/admin/nutrólogo) só vão no payload quando
     // quem está editando é admin — evita que uma auto-edição (nome/email/área)
     // acabe mexendo em perfil/admin/nutrólogo e seja barrada pela regra do
-    // Firestore.
-    const dados = souAdm
-      ? { nome, email, telefone, registroProfissional, perfil, areaAtuacao, admin: adminMarcado, nutrologo: nutrologoMarcado }
-      : { nome, email, telefone, registroProfissional, areaAtuacao };
+    // Firestore. Logomarca/assinatura/endereço são dados próprios de cada um,
+    // então vão no payload tanto numa auto-edição quanto numa edição por admin.
+    const dados = Object.assign(
+      souAdm
+        ? { nome, email, telefone, registroProfissional, perfil, areaAtuacao, admin: adminMarcado, nutrologo: nutrologoMarcado, enderecoProfissional }
+        : { nome, email, telefone, registroProfissional, areaAtuacao, enderecoProfissional },
+      extraIdentidade
+    );
     try{
       await db.doc('usuarios/'+usuarioEditando).update(dados);
     }catch(e){
@@ -4015,9 +4150,15 @@ async function salvarUsuarioGerenciar(){
       localStorage.setItem('meuNome', nome);
       if(souAdm){ localStorage.setItem('meuPerfil', perfil); localStorage.setItem('meuAdmin', adminMarcado?'1':'0'); localStorage.setItem('meuNutrologo', nutrologoMarcado?'1':'0'); }
       localStorage.setItem('meuAreaAtuacao', areaAtuacao||'');
+      localStorage.setItem('meuRegistroProfissional', registroProfissional||'');
+      localStorage.setItem('meuEnderecoProfissional', enderecoProfissional||'');
+      if('logomarcaUrl' in extraIdentidade) localStorage.setItem('meuLogomarcaUrl', extraIdentidade.logomarcaUrl instanceof Object ? '' : (extraIdentidade.logomarcaUrl||''));
+      if('assinaturaUrl' in extraIdentidade) localStorage.setItem('meuAssinaturaUrl', extraIdentidade.assinaturaUrl instanceof Object ? '' : (extraIdentidade.assinaturaUrl||''));
       document.getElementById('meuNome').value = nome;
       if(souAdm) document.getElementById('meuPerfil').value = perfil;
       atualizarNomeNosImpressos(nome);
+      atualizarRegistroNosImpressos();
+      atualizarLogomarcaCache();
       aplicarPerfil();
       aplicarVisibilidadeAdmin();
     }
@@ -4030,8 +4171,17 @@ async function salvarUsuarioGerenciar(){
   if(!souContaPrincipalLocal()){ erroEl.textContent='Somente a conta drromariolopes@gmail.com pode cadastrar novo acesso.'; erroEl.style.display='block'; return; }
   const existente = await db.doc('usuarios/'+uid).get();
   if(existente && existente.exists){ erroEl.textContent='Já existe um acesso cadastrado com esse UID.'; erroEl.style.display='block'; return; }
+  let extraIdentidadeNovo;
   try{
-    await db.doc('usuarios/'+uid).set({ nome, email, telefone, registroProfissional, perfil, areaAtuacao, admin: adminMarcado, nutrologo: nutrologoMarcado });
+    extraIdentidadeNovo = await processarUploadsIdentidade(uid);
+  }catch(e){
+    console.error('upload identidade profissional', e);
+    erroEl.textContent='Armazenamento de arquivos (Firebase Storage) não está disponível ou a imagem não pôde ser enviada. Tente novamente.';
+    erroEl.style.display='block';
+    return;
+  }
+  try{
+    await db.doc('usuarios/'+uid).set(Object.assign({ nome, email, telefone, registroProfissional, perfil, areaAtuacao, admin: adminMarcado, nutrologo: nutrologoMarcado, enderecoProfissional }, extraIdentidadeNovo));
   }catch(e){
     erroEl.textContent = (e && e.code==='permission-denied')
       ? 'Você não tem permissão para cadastrar novo acesso.'
@@ -4041,8 +4191,12 @@ async function salvarUsuarioGerenciar(){
   }
   okEl.textContent='Acesso criado com sucesso para "'+nome+'". A pessoa já pode entrar com o email e a senha criados no Firebase Console.';
   okEl.style.display='block';
-  ['ger-nome','ger-uid','ger-email','ger-telefone','ger-registro','ger-area-outra'].forEach(id=>document.getElementById(id).value='');
+  ['ger-nome','ger-uid','ger-email','ger-telefone','ger-registro','ger-area-outra','ger-endereco'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('ger-area-atuacao').value='';
+  document.getElementById('ger-logo-file').value='';
+  document.getElementById('ger-assinatura-file').value='';
+  document.getElementById('ger-logo-preview').innerHTML='';
+  document.getElementById('ger-assinatura-preview').innerHTML='';
   if(admChk) admChk.checked=false;
   toggleAreaOutraWrap();
 }
@@ -6216,10 +6370,14 @@ function gerarDoc(){
     textos.push(`DECLARAÇÃO DE COMPARECIMENTO\n${medico} — Hernandarias, Paraguai\n\nPaciente: ${paciente}${idade?' · Idade: '+idade+' anos':''}\nC.I.: ${ci||'—'}\nData do atendimento: ${dataAtend}\n\nDeclaro para os devidos fins que o(a) paciente acima compareceu a esta unidade em ${dataAtend}.${dx?'\n\nCID-10: '+dx:''}\n\n${conteudo||''}`);
   }
   const numeroFormatado = proximoNumeroDoc(tipo);
-  const assinaturaTexto = `N° ${numeroFormatado}\n_____________________________\n${medico}\nReg. Prof. N° ${registro}\nFecha: ${dataAtend}`;
-  const assinaturaImgHtml = configDocumentos.assinaturaUrl ? `<img src="${esc(configDocumentos.assinaturaUrl)}" style="max-height:40px;max-width:160px;display:block;margin:0 0 4px auto;">` : '';
+  const enderecoAtual = localStorage.getItem('meuEnderecoProfissional')||'';
+  const assinaturaTexto = `N° ${numeroFormatado}\n_____________________________\n${medico}\nReg. Prof. N° ${registro}${enderecoAtual?'\n'+enderecoAtual:''}\nFecha: ${dataAtend}`;
+  // Assinatura e logomarca são sempre as da conta logada no momento, nunca
+  // uma global compartilhada — ver "Minha identidade profissional".
+  const minhaAssinatura = localStorage.getItem('meuAssinaturaUrl')||'';
+  const assinaturaImgHtml = minhaAssinatura ? `<img src="${esc(minhaAssinatura)}" style="max-height:40px;max-width:160px;display:block;margin:0 0 4px auto;">` : '';
   const assinaturaHtml = assinaturaImgHtml + esc(assinaturaTexto).replace(/\n/g,'<br>');
-  const watermark = '<div class="doc-watermark"><img src="logo-lc.png"></div>';
+  const watermark = watermarkHtml();
   if(configDocumentos.rodape){ textos = textos.map(t=> t+'\n\n'+configDocumentos.rodape); }
   ultimosDocs = textos.map(texto=>({ tipo, paciente, texto, assinaturaTexto }));
   const box=document.getElementById('doc-preview-box');
@@ -6240,7 +6398,8 @@ function prepararImpressao(){
   if(!ultimosDocs.length){ gerarDoc(); }
   if(!ultimosDocs.length){ return false; }
   let conteudo = document.getElementById('doc-print').innerHTML;
-  conteudo = conteudo.split('src="logo-lc.png"').join('src="'+(logoDataUrlCache||'')+'"');
+  const watermarkDataUrl = minhaLogomarcaDataUrlCache || logoDataUrlCache || '';
+  conteudo = conteudo.split('src="'+esc(watermarkSrc())+'"').join('src="'+watermarkDataUrl+'"');
   const htmlImpressao = `<!doctype html><html><head><meta charset="utf-8"><title>Impressão</title><style>
 @page{ size: A4; margin: 12mm; }
 body{margin:0;padding:30px;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:#000;background:#fff;}
@@ -6303,7 +6462,7 @@ async function montarPdfDoc(doc){
   const pdf = new jsPDF({ unit:'mm', format:'a4' });
   const margin=20, pageW=210, pageH=297, maxWidth=pageW-margin*2;
   try{
-    const imgData = await loadImageDataURL('logo-lc.png');
+    const imgData = await loadImageDataURL(watermarkSrc());
     pdf.saveGraphicsState();
     pdf.setGState(new pdf.GState({opacity:0.08}));
     const w=110,h=110;
@@ -6320,9 +6479,10 @@ async function montarPdfDoc(doc){
   const linhasAssin = doc.assinaturaTexto.split('\n');
   pdf.setFontSize(10);
   let yAssin = pageH-margin-6*linhasAssin.length;
-  if(configDocumentos.assinaturaUrl){
+  const minhaAssinaturaPdf = localStorage.getItem('meuAssinaturaUrl')||'';
+  if(minhaAssinaturaPdf){
     try{
-      const imgAssin = await loadImageDataURL(configDocumentos.assinaturaUrl);
+      const imgAssin = await loadImageDataURL(minhaAssinaturaPdf);
       const imgW=40, imgH=14;
       pdf.addImage(imgAssin,'PNG', pageW-margin-imgW, yAssin-imgH-2, imgW, imgH);
     }catch(e){ /* assinatura indisponível — segue sem imagem */ }
