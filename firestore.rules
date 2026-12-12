@@ -29,6 +29,15 @@ service cloud.firestore {
         get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.get('admin', false) == true;
     }
 
+    // Nutrólogo(a): marcação adicional sobre uma conta médica (mesmo padrão
+    // do flag "admin") que libera escrever no módulo de Avaliação
+    // Nutrológica e Metabólica do prontuário. Continua sendo médico(a)
+    // completo(a) para tudo o mais.
+    function souNutrologo() {
+      return souMedico() &&
+        get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.get('nutrologo', false) == true;
+    }
+
     // Conta principal: trava fixa por email, independente do campo `admin`.
     // Só esta conta pode CADASTRAR um acesso novo — mesmo outra conta marcada
     // como admin não pode (pedido explícito: concentrar o cadastro de novos
@@ -109,6 +118,27 @@ service cloud.firestore {
       return request.resource.data.diff(resource.data).affectedKeys().hasAny(['evolucoes']);
     }
 
+    // --- Avaliação Nutrológica e Metabólica: mesmo padrão de imutabilidade
+    // das evoluções (append-only, nunca altera/apaga uma avaliação já
+    // salva), mas a ESCRITA (criar avaliação nova) exige também o flag
+    // nutrologo — um médico vinculado que não é nutrólogo continua podendo
+    // LER (faz parte do prontuário/histórico clínico), só não pode gravar.
+    function avaliacoesNutroAntesInalteradas() {
+      let antigas = resource.data.get('avaliacoesNutrologicas', []);
+      let novas = request.resource.data.get('avaliacoesNutrologicas', []);
+      return novas.size() >= antigas.size() && novas[0:antigas.size()] == antigas;
+    }
+    function avaliacaoNutroApenasAdicionadaPorMim() {
+      let antigas = resource.data.get('avaliacoesNutrologicas', []);
+      let novas = request.resource.data.get('avaliacoesNutrologicas', []);
+      return novas.size() == antigas.size() ||
+        (novas.size() == antigas.size() + 1 &&
+          novas[antigas.size()].get('autorUid', null) == request.auth.uid);
+    }
+    function tocaAvaliacoesNutro() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasAny(['avaliacoesNutrologicas']);
+    }
+
     // --- Isolamento de pacientes por profissional (carteira própria) ---
     // Cada paciente carrega um array `vinculados` com os UIDs dos médicos
     // autorizados a ver o prontuário completo. Reversão deliberada da regra
@@ -164,7 +194,8 @@ service cloud.firestore {
       allow update: if souMedico() && (
         (souVinculadoAoPaciente()
           && (!tocaCamposRestritos() || podeEditarCamposRestritos())
-          && (!tocaEvolucoes() || (evolucoesAntesInalteradas() && evolucaoApenasAdicionadaPorMim())))
+          && (!tocaEvolucoes() || (evolucoesAntesInalteradas() && evolucaoApenasAdicionadaPorMim()))
+          && (!tocaAvaliacoesNutro() || (souNutrologo() && avaliacoesNutroAntesInalteradas() && avaliacaoNutroApenasAdicionadaPorMim())))
         || (tocaSomenteVinculados() && vinculoApenasAdicionaMeuUid())
         || (vejoQualquerPaciente() && tocaSomenteVinculados())
       );
@@ -226,7 +257,7 @@ service cloud.firestore {
     // normalmente vai mudar). Isso fecha uma 2ª falha: antes, mesmo o dono de
     // um perfil comum podia se autoescrever como médico/admin via API direta.
     function tocaCamposPrivilegiados() {
-      return request.resource.data.diff(resource.data).affectedKeys().hasAny(['admin','perfil']);
+      return request.resource.data.diff(resource.data).affectedKeys().hasAny(['admin','perfil','nutrologo']);
     }
 
     match /usuarios/{uid} {

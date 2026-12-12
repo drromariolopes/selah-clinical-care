@@ -105,6 +105,7 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
 .role-recepcionista .clinico-only{display:none !important;}
 .nao-craveiro .craveiro-only{display:none !important;}
 .nao-psiquiatria .psiq-only{display:none !important;}
+.nao-nutrologo .nutro-only{display:none !important;}
 .perfil-aviso{font-size:.72rem;color:var(--muted);margin-top:4px;}
 .doc-signature{margin-top:36px;margin-left:auto;width:260px;text-align:center;font-size:.9rem;line-height:1.55;}
 .doc-signature-print{position:absolute;bottom:40px;right:30px;width:260px;text-align:center;font-size:13px;line-height:1.55;color:#000;}
@@ -705,6 +706,149 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
           </div>
         </div>
       </div>
+
+      <div class="sec-block nutro-only">
+        <div class="sec-head">
+          <label data-i18n>Avaliação Nutrológica e Metabólica</label>
+          <button type="button" class="btn small secondary sec-toggle" id="sec-nutrologia-toggle" onclick="toggleSecao('sec-nutrologia')"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg> Minimizar</button>
+        </div>
+        <div id="sec-nutrologia">
+          <div class="meta" style="margin-bottom:10px;">Ferramentas de triagem e estimativa para uso clínico — nenhuma delas substitui o julgamento médico nem gera diagnóstico ou prescrição automática. Toda avaliação salva fica registrada com autor, data e os dados usados, e nunca é sobrescrita.</div>
+          <div style="text-align:right;margin-bottom:10px;">
+            <button type="button" class="btn small secondary" onclick="gerarRelatorioNutrologicoPDF()">Exportar relatório nutrológico em PDF</button>
+          </div>
+
+          <!-- 1) ANTROPOMETRIA -->
+          <div class="card" style="margin-bottom:12px;">
+            <h3 style="font-size:.95rem;margin:0 0 4px;">1. Avaliação antropométrica e composição corporal</h3>
+            <div class="meta" style="margin-bottom:8px;">IMC, circunferências, relações cintura/estatura e cintura/quadril, peso de referência e evolução ponderal.</div>
+            <div class="row">
+              <select id="antro-sexo"><option value="">Sexo</option><option value="M">Masculino</option><option value="F">Feminino</option></select>
+              <input id="antro-idade" type="number" placeholder="Idade (anos)" data-i18n-ph>
+              <input id="antro-data" type="date">
+            </div>
+            <div class="row">
+              <input id="antro-peso" type="number" step="0.1" placeholder="Peso atual (kg)" data-i18n-ph>
+              <input id="antro-altura" type="number" placeholder="Altura (cm)" data-i18n-ph>
+            </div>
+            <div class="row">
+              <input id="antro-circabd" type="number" step="0.1" placeholder="Circ. abdominal (cm)" data-i18n-ph>
+              <input id="antro-circquad" type="number" step="0.1" placeholder="Circ. do quadril (cm)" data-i18n-ph>
+            </div>
+            <div class="row">
+              <input id="antro-pesohab" type="number" step="0.1" placeholder="Peso habitual (kg)" data-i18n-ph>
+              <input id="antro-pesoant" type="number" step="0.1" placeholder="Peso anterior (kg) — última avaliação" data-i18n-ph>
+            </div>
+            <div style="text-align:right;">
+              <button type="button" class="btn small secondary" onclick="usarSinaisVitaisEm('antro')">Usar peso/altura dos sinais vitais</button>
+              <button type="button" class="btn small" onclick="calcularAntropometria()">Calcular</button>
+            </div>
+            <div id="antro-resultado" style="display:none;margin-top:10px;"></div>
+            <div id="antro-historico" style="margin-top:10px;"></div>
+          </div>
+
+          <!-- 2) GASTO ENERGÉTICO -->
+          <div class="card" style="margin-bottom:12px;">
+            <h3 style="font-size:.95rem;margin:0 0 4px;">2. Gasto energético — Mifflin-St Jeor</h3>
+            <div class="meta" style="margin-bottom:8px;">Taxa metabólica basal, gasto energético total e meta calórica, com comparação Harris-Benedict revisada.</div>
+            <div class="row">
+              <select id="get-sexo"><option value="">Sexo</option><option value="M">Masculino</option><option value="F">Feminino</option></select>
+              <input id="get-idade" type="number" placeholder="Idade (anos)" data-i18n-ph>
+            </div>
+            <div class="row">
+              <input id="get-peso" type="number" step="0.1" placeholder="Peso (kg)" data-i18n-ph>
+              <input id="get-altura" type="number" placeholder="Altura (cm)" data-i18n-ph>
+            </div>
+            <div class="field"><label data-i18n>Nível de atividade física</label>
+              <select id="get-atividade">
+                <option value="1.2">Sedentário (pouco ou nenhum exercício)</option>
+                <option value="1.375">Leve (exercício leve 1–3x/semana)</option>
+                <option value="1.55">Moderado (exercício moderado 3–5x/semana)</option>
+                <option value="1.725">Intenso (exercício intenso 6–7x/semana)</option>
+                <option value="1.9">Muito intenso (exercício muito intenso, trabalho físico)</option>
+              </select>
+            </div>
+            <div class="field"><label data-i18n>Ajuste calórico diário (kcal) — negativo = déficit, positivo = superávit, 0 = manutenção</label><input id="get-ajuste" type="number" step="10" placeholder="Ex: -500" data-i18n-ph></div>
+            <div style="text-align:right;">
+              <button type="button" class="btn small secondary" onclick="usarSinaisVitaisEm('get')">Usar peso/altura dos sinais vitais</button>
+              <button type="button" class="btn small" onclick="calcularGastoEnergetico()">Calcular</button>
+            </div>
+            <div id="get-resultado" style="display:none;margin-top:10px;"></div>
+            <div id="get-historico" style="margin-top:10px;"></div>
+          </div>
+
+          <!-- 3) HOMA-IR / HOMA-BETA -->
+          <div class="card" style="margin-bottom:12px;">
+            <h3 style="font-size:.95rem;margin:0 0 4px;">3. Resistência insulínica — HOMA-IR e HOMA-Beta</h3>
+            <div class="meta" style="margin-bottom:8px;">Calculado a partir de glicemia e insulina de jejum. A interpretação depende de população, método laboratorial e contexto clínico.</div>
+            <div class="row">
+              <input id="homa-glicemia" type="number" step="0.1" placeholder="Glicemia de jejum (mg/dL)" data-i18n-ph>
+              <input id="homa-insulina" type="number" step="0.1" placeholder="Insulina de jejum (µU/mL)" data-i18n-ph>
+            </div>
+            <div class="row">
+              <input id="homa-data" type="date">
+              <input id="homa-lab" placeholder="Laboratório responsável" data-i18n-ph>
+            </div>
+            <div style="text-align:right;"><button type="button" class="btn small" onclick="calcularHoma()">Calcular</button></div>
+            <div id="homa-resultado" style="display:none;margin-top:10px;"></div>
+            <div id="homa-historico" style="margin-top:10px;"></div>
+          </div>
+
+          <!-- 4) FINDRISC -->
+          <div class="card" style="margin-bottom:12px;">
+            <h3 style="font-size:.95rem;margin:0 0 4px;">4. Risco de diabetes tipo 2 — FINDRISC</h3>
+            <div class="meta" style="margin-bottom:8px;">Finnish Diabetes Risk Score — instrumento validado de rastreamento, não é diagnóstico.</div>
+            <div class="row">
+              <select id="find-sexo"><option value="">Sexo</option><option value="M">Masculino</option><option value="F">Feminino</option></select>
+              <input id="find-idade" type="number" placeholder="Idade (anos)" data-i18n-ph>
+            </div>
+            <div class="row">
+              <input id="find-peso" type="number" step="0.1" placeholder="Peso (kg)" data-i18n-ph>
+              <input id="find-altura" type="number" placeholder="Altura (cm)" data-i18n-ph>
+              <input id="find-circabd" type="number" step="0.1" placeholder="Circ. abdominal (cm)" data-i18n-ph>
+            </div>
+            <div class="field"><label>1) Atividade física diária ≥ 30 min (trabalho e/ou lazer)?</label>
+              <select id="find-atividade"><option value="0">Sim</option><option value="2">Não</option></select></div>
+            <div class="field"><label>2) Com que frequência come frutas, verduras ou legumes?</label>
+              <select id="find-alimentacao"><option value="0">Todos os dias</option><option value="1">Não todos os dias</option></select></div>
+            <div class="field"><label>3) Já usa medicação anti-hipertensiva regularmente?</label>
+              <select id="find-antihtn"><option value="0">Não</option><option value="2">Sim</option></select></div>
+            <div class="field"><label>4) Já teve alguma vez glicemia alta (exame de rotina, doença, gravidez)?</label>
+              <select id="find-glicalta"><option value="0">Não</option><option value="5">Sim</option></select></div>
+            <div class="field"><label>5) Algum familiar já teve diabetes (tipo 1 ou 2)?</label>
+              <select id="find-familia"><option value="0">Não</option><option value="3">Sim — avós, tios(as) ou primos(as) (2º grau)</option><option value="5">Sim — pais, irmãos(ãs) ou filhos(as) (1º grau)</option></select></div>
+            <div style="text-align:right;">
+              <button type="button" class="btn small secondary" onclick="usarSinaisVitaisEm('find')">Usar peso/altura dos sinais vitais</button>
+              <button type="button" class="btn small" onclick="calcularFindrisc()">Calcular</button>
+            </div>
+            <div id="find-resultado" style="display:none;margin-top:10px;"></div>
+            <div id="find-historico" style="margin-top:10px;"></div>
+          </div>
+
+          <!-- 5) MUST -->
+          <div class="card" style="margin-bottom:0;">
+            <h3 style="font-size:.95rem;margin:0 0 4px;">5. RASTREAMENTO DE RISCO DE DESNUTRIÇÃO — ADULTOS (MUST)</h3>
+            <div class="meta" style="margin-bottom:8px;">Malnutrition Universal Screening Tool (BAPEN). O MUST é uma ferramenta de rastreamento nutricional. Não substitui avaliação clínica, diagnóstico nutricional ou avaliação específica de obesidade — pacientes com sobrepeso/obesidade também podem ter risco de desnutrição.</div>
+            <div class="row">
+              <input id="must-peso" type="number" step="0.1" placeholder="Peso atual (kg)" data-i18n-ph>
+              <input id="must-altura" type="number" placeholder="Altura (cm)" data-i18n-ph>
+              <input id="must-pesohab" type="number" step="0.1" placeholder="Peso habitual (kg)" data-i18n-ph>
+            </div>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;margin:6px 0;"><input type="checkbox" id="must-imc-indisponivel" style="width:auto;" onchange="toggleMustImcManual()"> <span>Não foi possível obter peso/altura confiáveis (usar estimativa clínica do IMC)</span></label>
+            <div class="field" id="must-imc-manual-wrap" style="display:none;"><label>Pontuação estimada do IMC (critério clínico)</label>
+              <select id="must-imc-manual"><option value="0">0 — IMC aparentemente normal/alto</option><option value="1">1 — IMC aparentemente um pouco baixo</option><option value="2">2 — IMC aparentemente muito baixo</option></select></div>
+            <div class="field"><label>Doença aguda com ausência (ou provável ausência) de ingestão nutricional por mais de 5 dias?</label>
+              <select id="must-doenca"><option value="0">Não</option><option value="2">Sim</option></select></div>
+            <div style="text-align:right;">
+              <button type="button" class="btn small secondary" onclick="usarSinaisVitaisEm('must')">Usar peso/altura dos sinais vitais</button>
+              <button type="button" class="btn small" onclick="calcularMust()">Calcular</button>
+            </div>
+            <div id="must-resultado" style="display:none;margin-top:10px;"></div>
+            <div id="must-historico" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </div>
+
       <div class="sec-block psiq-only">
         <div class="sec-head">
           <label data-i18n>Escalas clínicas</label>
@@ -956,6 +1100,9 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
       <div class="field"><label data-i18n>Perfil</label><select id="ger-perfil" onchange="toggleAreaAtuacaoWrap()"><option value="medico" data-i18n>Médico(a)</option><option value="recepcionista" data-i18n>Recepcionista</option></select></div>
       <div class="field" id="ger-admin-wrap" style="display:none;">
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="ger-admin" style="width:auto;"> <span data-i18n>Administrador (pode cadastrar, promover ou remover outros acessos)</span></label>
+      </div>
+      <div class="field" id="ger-nutrologo-wrap" style="display:none;">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="ger-nutrologo" style="width:auto;"> <span data-i18n>Nutrólogo(a) (libera o módulo de Avaliação Nutrológica e Metabólica no prontuário)</span></label>
       </div>
       <div class="field" id="ger-area-wrap" style="display:none;">
         <label data-i18n>Área de atuação</label>
@@ -1655,6 +1802,7 @@ function aplicarPerfil(){
   document.body.classList.toggle('role-recepcionista', isRecepcionista);
   document.body.classList.toggle('nao-craveiro', !ehDraCraveiro());
   document.body.classList.toggle('nao-psiquiatria', !ehPsiquiatra());
+  document.body.classList.toggle('nao-nutrologo', !souNutrologoLocal());
   document.getElementById('perfil-aviso').style.display = isRecepcionista ? 'block' : 'none';
   const activeTab=document.querySelector('.tab.active');
   if(activeTab && isRecepcionista && activeTab.classList.contains('clinico-only')) irParaAba('agenda');
@@ -2302,6 +2450,12 @@ carregarNoticias();
 aplicarRotaPublica();
 
 function souAdminLocal(){ return localStorage.getItem('meuAdmin')==='1'; }
+// Flag de perfil "Nutrólogo(a)": uma marcação adicional sobre uma conta
+// médica normal (mesmo padrão do flag "admin") que libera o módulo de
+// Avaliação Nutrológica e Metabólica no prontuário — a pessoa continua
+// médica completa (evolução, prescrição, exames etc.), só ganha essa seção
+// extra. Espelha souNutrologo() nas regras do Firestore.
+function souNutrologoLocal(){ return localStorage.getItem('meuNutrologo')==='1'; }
 // Quem pode ver/gerenciar a agenda de TODOS os profissionais (não só a sua):
 // recepcionista (perfil fixo para isso), a conta principal, ou quem tem o
 // flag "admin" do Firestore. Espelha podeVerAgendaCompleta() nas regras do
@@ -2313,6 +2467,7 @@ function aplicarVisibilidadeAdmin(){
   const sou = souAdminLocal();
   const admWrap = document.getElementById('ger-admin-wrap');
   if(admWrap) admWrap.style.display = sou ? 'block' : 'none';
+  atualizarVisibilidadeNutrologoWrap();
   renderUsuariosList();
   atualizarBotaoGerSalvar();
   aplicarVisibilidadeCriarAcesso();
@@ -2337,6 +2492,7 @@ function entrarComoUsuario(dados){
   localStorage.setItem('meuPerfil', dados.perfil);
   localStorage.setItem('meuAreaAtuacao', dados.areaAtuacao||'');
   localStorage.setItem('meuAdmin', dados.admin ? '1' : '0');
+  localStorage.setItem('meuNutrologo', dados.nutrologo ? '1' : '0');
   localStorage.setItem('meuEmail', dados.email || (auth.currentUser ? (auth.currentUser.email||'') : ''));
   document.getElementById('meuNome').value = dados.nome;
   document.getElementById('meuNome').disabled = true;
@@ -2393,6 +2549,7 @@ async function logout(){
   document.getElementById('meuPerfil').value='';
   localStorage.removeItem('meuAreaAtuacao');
   localStorage.removeItem('meuAdmin');
+  localStorage.removeItem('meuNutrologo');
   aplicarVisibilidadeAdmin();
   atualizarNomeNosImpressos('');
   document.getElementById('login-email').value='';
@@ -3716,6 +3873,7 @@ function iniciarEdicaoUsuario(id){
   if(id!==sessaoAtual && !souAdminLocal()) return; // defesa extra: botão já fica oculto nesse caso
   usuarioEditando = id;
   const admChk=document.getElementById('ger-admin'); if(admChk) admChk.checked = !!u.admin;
+  const nutroChk=document.getElementById('ger-nutrologo'); if(nutroChk) nutroChk.checked = !!u.nutrologo;
   document.getElementById('ger-nome').value = u.nome||'';
   document.getElementById('ger-uid').value = u.id;
   document.getElementById('ger-uid').disabled = true;
@@ -3753,6 +3911,7 @@ function cancelarEdicaoUsuario(){
   document.getElementById('ger-perfil').value='medico';
   document.getElementById('ger-area-atuacao').value='';
   const admChk=document.getElementById('ger-admin'); if(admChk) admChk.checked=false;
+  const nutroChk=document.getElementById('ger-nutrologo'); if(nutroChk) nutroChk.checked=false;
   toggleAreaAtuacaoWrap();
   toggleAreaOutraWrap();
   atualizarBotaoGerSalvar();
@@ -3765,6 +3924,19 @@ function toggleAreaAtuacaoWrap(){
   if(perfil!=='medico'){
     document.getElementById('ger-area-atuacao').value='';
     toggleAreaOutraWrap();
+  }
+  atualizarVisibilidadeNutrologoWrap();
+}
+// O checkbox "Nutrólogo(a)" só faz sentido para perfil médico, e só quem é
+// admin/conta principal pode mexer nele (campo privilegiado, igual "admin").
+function atualizarVisibilidadeNutrologoWrap(){
+  const wrap=document.getElementById('ger-nutrologo-wrap');
+  if(!wrap) return;
+  const perfil=(document.getElementById('ger-perfil')||{}).value;
+  const podeVer = souAdminLocal() && perfil==='medico';
+  wrap.style.display = podeVer ? 'block' : 'none';
+  if(!podeVer && perfil!=='medico'){
+    const chk=document.getElementById('ger-nutrologo'); if(chk) chk.checked=false;
   }
 }
 function toggleAreaOutraWrap(){
@@ -3818,14 +3990,17 @@ async function salvarUsuarioGerenciar(){
   const souAdm = souAdminLocal();
   const admChk = document.getElementById('ger-admin');
   const adminMarcado = !!(admChk && admChk.checked);
+  const nutroChk = document.getElementById('ger-nutrologo');
+  const nutrologoMarcado = !!(nutroChk && nutroChk.checked && perfil==='medico');
 
   if(usuarioEditando){
     const souEuMesmo = auth.currentUser && auth.currentUser.uid===usuarioEditando;
-    // campos de privilégio (perfil/admin) só vão no payload quando quem está
-    // editando é admin — evita que uma auto-edição (nome/email/área) acabe
-    // tentando mexer em perfil/admin e seja barrada pela regra do Firestore.
+    // campos de privilégio (perfil/admin/nutrólogo) só vão no payload quando
+    // quem está editando é admin — evita que uma auto-edição (nome/email/área)
+    // acabe mexendo em perfil/admin/nutrólogo e seja barrada pela regra do
+    // Firestore.
     const dados = souAdm
-      ? { nome, email, telefone, registroProfissional, perfil, areaAtuacao, admin: adminMarcado }
+      ? { nome, email, telefone, registroProfissional, perfil, areaAtuacao, admin: adminMarcado, nutrologo: nutrologoMarcado }
       : { nome, email, telefone, registroProfissional, areaAtuacao };
     try{
       await db.doc('usuarios/'+usuarioEditando).update(dados);
@@ -3838,7 +4013,7 @@ async function salvarUsuarioGerenciar(){
     }
     if(souEuMesmo){
       localStorage.setItem('meuNome', nome);
-      if(souAdm){ localStorage.setItem('meuPerfil', perfil); localStorage.setItem('meuAdmin', adminMarcado?'1':'0'); }
+      if(souAdm){ localStorage.setItem('meuPerfil', perfil); localStorage.setItem('meuAdmin', adminMarcado?'1':'0'); localStorage.setItem('meuNutrologo', nutrologoMarcado?'1':'0'); }
       localStorage.setItem('meuAreaAtuacao', areaAtuacao||'');
       document.getElementById('meuNome').value = nome;
       if(souAdm) document.getElementById('meuPerfil').value = perfil;
@@ -3856,7 +4031,7 @@ async function salvarUsuarioGerenciar(){
   const existente = await db.doc('usuarios/'+uid).get();
   if(existente && existente.exists){ erroEl.textContent='Já existe um acesso cadastrado com esse UID.'; erroEl.style.display='block'; return; }
   try{
-    await db.doc('usuarios/'+uid).set({ nome, email, telefone, registroProfissional, perfil, areaAtuacao, admin: adminMarcado });
+    await db.doc('usuarios/'+uid).set({ nome, email, telefone, registroProfissional, perfil, areaAtuacao, admin: adminMarcado, nutrologo: nutrologoMarcado });
   }catch(e){
     erroEl.textContent = (e && e.code==='permission-denied')
       ? 'Você não tem permissão para cadastrar novo acesso.'
@@ -4476,6 +4651,7 @@ function renderPacDetail(){
     </div>
   </details>`;
   }).join('') : '<div class="empty">Sem registros ainda — nenhuma consulta realizada até o momento.</div>');
+  renderNutrologiaHistoricos(p);
   aplicarEstadoTodasSecoes();
 }
 async function salvarComplementares(){
@@ -4604,6 +4780,399 @@ function sinaisVitaisTexto(){
 }
 function limparSinaisVitais(){
   ['vs-pa-sist','vs-pa-diast','vs-fc','vs-fr','vs-temp','vs-spo2','vs-peso','vs-altura','vs-imc'].forEach(id=>document.getElementById(id).value='');
+}
+
+// ================= AVALIAÇÃO NUTROLÓGICA E METABÓLICA =================
+// Referências das fórmulas/instrumentos (nenhum ponto de corte foi
+// inventado — todos seguem a versão original citada):
+// Mifflin-St Jeor: Mifflin MD et al., Am J Clin Nutr 1990 (pubmed.ncbi.nlm.nih.gov/2305711)
+// Harris-Benedict revisada: Roza & Shizgal, Am J Clin Nutr 1984
+// HOMA-IR/Beta: Matthews DR et al., Diabetologia 1985
+// FINDRISC: Lindström J, Tuomilehto J, Diabetes Care 2003
+// MUST: BAPEN — Malnutrition Universal Screening Tool
+// Peso de referência: Devine BJ, Drug Intell Clin Pharm 1974
+// Classificação de IMC em idosos: Lipschitz DA, 1994 (adotada pela OPAS/MS)
+const TIPO_NUTRO_LABEL = {
+  antropometria: 'Avaliação antropométrica',
+  gastoEnergetico: 'Gasto energético (Mifflin-St Jeor)',
+  homa: 'HOMA-IR / HOMA-Beta',
+  findrisc: 'FINDRISC',
+  must: 'MUST (rastreamento de desnutrição)'
+};
+let ultimosCalculosNutro = {};
+
+// Copia peso/altura dos Sinais Vitais da consulta em edição para a
+// ferramenta nutrológica indicada — evita digitar duas vezes o mesmo dado já
+// coletado nesta mesma consulta.
+function usarSinaisVitaisEm(prefixo){
+  const peso = document.getElementById('vs-peso').value;
+  const altura = document.getElementById('vs-altura').value;
+  const campoPeso = document.getElementById(prefixo+'-peso');
+  const campoAltura = document.getElementById(prefixo+'-altura');
+  if(campoPeso && peso) campoPeso.value = peso;
+  if(campoAltura && altura) campoAltura.value = altura;
+}
+
+// Salva uma avaliação nutrológica no prontuário — SEMPRE um registro novo,
+// nunca sobrescreve uma avaliação já salva (mesmo padrão de imutabilidade
+// das evoluções clínicas). Exige perfil nutrólogo; a regra do Firestore
+// confere isso de novo no backend, independente desta checagem no cliente.
+async function salvarAvaliacaoNutrologica(tipo, dadosEntrada, resultado){
+  if(!selectedPacId){ alert('Selecione um paciente primeiro.'); return false; }
+  if(!souNutrologoLocal()){ alert('Esta ferramenta é exclusiva de contas com o perfil Nutrólogo(a) habilitado.'); return false; }
+  const meuNome=(document.getElementById('meuNome').value||'').trim();
+  if(!meuNome){ alert('Preencha "Seu nome" no topo da página antes de salvar.'); return false; }
+  try{
+    const ref=db.doc('pacientes/'+selectedPacId);
+    const snap=await ref.get();
+    const avaliacoesNutrologicas=(snap.data().avaliacoesNutrologicas||[]);
+    avaliacoesNutrologicas.push({
+      id: 'AN'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+      tipo,
+      data: new Date().toISOString().slice(0,16).replace('T',' '),
+      dadosEntrada,
+      resultado,
+      versaoMetodologia: '1.0',
+      autor: meuNome,
+      autorUid: (auth.currentUser?auth.currentUser.uid:null)
+    });
+    await ref.update({avaliacoesNutrologicas});
+    if(patients[selectedPacId]) patients[selectedPacId].avaliacoesNutrologicas = avaliacoesNutrologicas;
+    registrarAuditoria('nutrologia', `${TIPO_NUTRO_LABEL[tipo]||tipo} registrada para ${patients[selectedPacId]?patients[selectedPacId].nome:selectedPacId}`);
+    renderNutrologiaHistoricos(patients[selectedPacId]);
+    return true;
+  }catch(e){
+    console.error('Falha ao salvar avaliação nutrológica', e);
+    alert('Não foi possível salvar a avaliação agora. Tente novamente.');
+    return false;
+  }
+}
+async function salvarUltimoCalculo(tipo){
+  const c = ultimosCalculosNutro[tipo];
+  if(!c){ alert('Calcule antes de salvar.'); return; }
+  const ok = await salvarAvaliacaoNutrologica(tipo, c.dadosEntrada, c.resultado);
+  if(ok) alert('Avaliação salva no prontuário.');
+}
+function avaliacoesPorTipo(p, tipo){
+  return ((p && p.avaliacoesNutrologicas) || []).filter(a=>a.tipo===tipo);
+}
+// Mini-gráfico de linha em SVG puro (sem biblioteca externa) para mostrar a
+// evolução longitudinal de peso/IMC entre avaliações antropométricas.
+function miniGraficoLinha(pontos, corLinha){
+  if(pontos.length<2) return '';
+  const largura=280, altura=70;
+  const min = Math.min.apply(null,pontos), max = Math.max.apply(null,pontos);
+  const span = (max-min)||1;
+  const passoX = largura/(pontos.length-1);
+  const coords = pontos.map((v,i)=>{
+    const x = i*passoX;
+    const y = altura - ((v-min)/span)*(altura-10) - 5;
+    return x.toFixed(1)+','+y.toFixed(1);
+  });
+  const ultimoX = (pontos.length-1)*passoX;
+  const ultimoY = altura - ((pontos[pontos.length-1]-min)/span)*(altura-10) - 5;
+  return `<svg viewBox="0 0 ${largura} ${altura}" width="100%" height="${altura}" style="max-width:320px;display:block;">
+    <polyline fill="none" stroke="${corLinha}" stroke-width="2" points="${esc(coords.join(' '))}"/>
+    <circle cx="${ultimoX.toFixed(1)}" cy="${ultimoY.toFixed(1)}" r="3" fill="${corLinha}"/>
+  </svg>`;
+}
+function renderNutrologiaHistoricos(p){
+  if(!p) return;
+  renderHistoricoAntro(p);
+  renderHistoricoSimples(p, 'gastoEnergetico', 'get-historico', a=>`GET: ${a.resultado.get} kcal/dia (TMB Mifflin ${a.resultado.tmbMifflin} kcal) — meta ${a.resultado.meta} kcal/dia`);
+  renderHistoricoSimples(p, 'homa', 'homa-historico', a=>`HOMA-IR: ${a.resultado.homaIR}${a.resultado.homaBeta!=null?' · HOMA-Beta: '+a.resultado.homaBeta+'%':''}`);
+  renderHistoricoSimples(p, 'findrisc', 'find-historico', a=>`Pontuação: ${a.resultado.pontuacao} — ${a.resultado.classificacao}`);
+  renderHistoricoSimples(p, 'must', 'must-historico', a=>`Pontuação: ${a.resultado.pontuacao} — ${a.resultado.classificacao}`);
+}
+function renderHistoricoSimples(p, tipo, elId, linhaFn){
+  const el=document.getElementById(elId); if(!el) return;
+  const avals = avaliacoesPorTipo(p, tipo).slice().reverse();
+  if(!avals.length){ el.innerHTML = '<div class="meta">Nenhuma avaliação salva ainda.</div>'; return; }
+  el.innerHTML = '<div class="meta" style="margin-bottom:4px;"><b>Histórico:</b></div>' + avals.map(a=>
+    `<div class="meta">${esc(a.data)} — ${linhaFn(a)} <span style="opacity:.7;">(${esc(a.autor||'—')})</span></div>`
+  ).join('');
+}
+function renderHistoricoAntro(p){
+  const el=document.getElementById('antro-historico'); if(!el) return;
+  const avals = avaliacoesPorTipo(p, 'antropometria');
+  if(!avals.length){ el.innerHTML = '<div class="meta">Nenhuma avaliação salva ainda.</div>'; return; }
+  const ord = avals.slice().reverse();
+  const linhas = ord.map(a=>`<div class="meta">${esc(a.data)} — Peso ${esc(a.resultado.peso)}kg · IMC ${esc(a.resultado.imc)} (${esc(a.resultado.imcClassificacao)}) <span style="opacity:.7;">(${esc(a.autor||'—')})</span></div>`).join('');
+  const pontosPeso = avals.filter(a=>a.resultado && a.resultado.peso!=null).map(a=>a.resultado.peso);
+  const pontosImc = avals.filter(a=>a.resultado && a.resultado.imc!=null).map(a=>a.resultado.imc);
+  el.innerHTML = '<div class="meta" style="margin-bottom:4px;"><b>Histórico:</b></div>' + linhas +
+    (pontosPeso.length>1 ? `<div class="meta" style="margin-top:6px;">Evolução do peso (kg):</div>${miniGraficoLinha(pontosPeso,'var(--primary)')}` : '') +
+    (pontosImc.length>1 ? `<div class="meta" style="margin-top:6px;">Evolução do IMC:</div>${miniGraficoLinha(pontosImc,'var(--gold)')}` : '');
+}
+
+// ---------- 1) Antropometria ----------
+function classificarIMC(imc, idade){
+  if(idade!=null && idade>=60){
+    // Classificação para idosos (Lipschitz, 1994 — adotada pela OPAS/Ministério da Saúde)
+    if(imc<22) return 'Baixo peso (idoso)';
+    if(imc<=27) return 'Eutrofia (idoso)';
+    return 'Sobrepeso/obesidade (idoso)';
+  }
+  if(imc<16) return 'Magreza grave';
+  if(imc<17) return 'Magreza moderada';
+  if(imc<18.5) return 'Magreza leve';
+  if(imc<25) return 'Eutrofia';
+  if(imc<30) return 'Sobrepeso';
+  if(imc<35) return 'Obesidade grau I';
+  if(imc<40) return 'Obesidade grau II';
+  return 'Obesidade grau III';
+}
+function classificarCircAbdominal(circ, sexo){
+  if(circ==null || !sexo) return null;
+  if(sexo==='M'){ if(circ>=102) return 'risco muito aumentado'; if(circ>=94) return 'risco aumentado'; return 'risco não aumentado'; }
+  if(circ>=88) return 'risco muito aumentado';
+  if(circ>=80) return 'risco aumentado';
+  return 'risco não aumentado';
+}
+function pesoIdealDevine(alturaCm, sexo){
+  const alturaIn = alturaCm/2.54;
+  const base = sexo==='M' ? 50 : 45.5;
+  return +(base + 2.3*(alturaIn-60)).toFixed(1);
+}
+function calcularAntropometria(){
+  const sexo=document.getElementById('antro-sexo').value;
+  const idadeRaw=parseFloat(document.getElementById('antro-idade').value);
+  const idade=isFinite(idadeRaw)?idadeRaw:null;
+  const peso=parseFloat(document.getElementById('antro-peso').value);
+  const altura=parseFloat(document.getElementById('antro-altura').value);
+  const circAbdRaw=parseFloat(document.getElementById('antro-circabd').value);
+  const circAbd=isFinite(circAbdRaw)?circAbdRaw:null;
+  const circQuadRaw=parseFloat(document.getElementById('antro-circquad').value);
+  const circQuad=isFinite(circQuadRaw)?circQuadRaw:null;
+  const pesoHabRaw=parseFloat(document.getElementById('antro-pesohab').value);
+  const pesoHab=isFinite(pesoHabRaw)?pesoHabRaw:null;
+  const pesoAntRaw=parseFloat(document.getElementById('antro-pesoant').value);
+  const pesoAnt=isFinite(pesoAntRaw)?pesoAntRaw:null;
+  const data=document.getElementById('antro-data').value || new Date().toISOString().slice(0,10);
+  const resEl=document.getElementById('antro-resultado');
+  if(!peso || !altura){ alert('Informe pelo menos peso e altura.'); return; }
+  const alturaM=altura/100;
+  const imc=+(peso/(alturaM*alturaM)).toFixed(1);
+  const imcClass=classificarIMC(imc, idade);
+  const rcest = circAbd!=null ? +(circAbd/altura).toFixed(2) : null;
+  const rcq = (circAbd!=null && circQuad) ? +(circAbd/circQuad).toFixed(2) : null;
+  const riscoAbd = classificarCircAbdominal(circAbd, sexo);
+  const riscoRCQ = (rcq!=null && sexo) ? (sexo==='M' ? (rcq>=0.90?'risco cardiovascular aumentado':'risco não aumentado') : (rcq>=0.85?'risco cardiovascular aumentado':'risco não aumentado')) : null;
+  const riscoRCEst = rcest!=null ? (rcest>=0.5 ? 'risco aumentado (RCEst ≥ 0,5)' : 'risco não aumentado') : null;
+  const pesoIdeal = sexo ? pesoIdealDevine(altura, sexo) : null;
+  const pesoAjustado = (pesoIdeal!=null && peso > pesoIdeal*1.2) ? +(pesoIdeal + 0.4*(peso-pesoIdeal)).toFixed(1) : null;
+  const pctPerdaHab = (pesoHab && pesoHab>0) ? +(((pesoHab-peso)/pesoHab)*100).toFixed(1) : null;
+  const pctVarAnt = (pesoAnt && pesoAnt>0) ? +(((peso-pesoAnt)/pesoAnt)*100).toFixed(1) : null;
+
+  const linhas=[];
+  linhas.push(`<div><b>IMC:</b> ${imc} kg/m² — ${esc(imcClass)}</div>`);
+  if(riscoAbd) linhas.push(`<div><b>Circunferência abdominal:</b> ${circAbd} cm — ${esc(riscoAbd)}</div>`);
+  if(riscoRCEst) linhas.push(`<div><b>Relação cintura/estatura:</b> ${rcest} — ${esc(riscoRCEst)}</div>`);
+  if(rcq!=null) linhas.push(`<div><b>Relação cintura/quadril:</b> ${rcq}${riscoRCQ?' — '+esc(riscoRCQ):''}</div>`);
+  if(pesoIdeal!=null) linhas.push(`<div><b>Peso de referência (Devine):</b> ${pesoIdeal} kg</div>`);
+  if(pesoAjustado!=null) linhas.push(`<div><b>Peso ajustado</b> (peso atual acima de 120% do peso de referência): ${pesoAjustado} kg</div>`);
+  if(pctPerdaHab!=null) linhas.push(`<div><b>Variação em relação ao peso habitual informado:</b> ${pctPerdaHab>0?'perda de':'ganho de'} ${Math.abs(pctPerdaHab)}%</div>`);
+  if(pctVarAnt!=null) linhas.push(`<div><b>Variação desde a avaliação anterior informada:</b> ${pctVarAnt>0?'ganho de':'perda de'} ${Math.abs(pctVarAnt)}%</div>`);
+  linhas.push(`<div class="meta" style="margin-top:6px;">O IMC não deve ser usado isoladamente como diagnóstico de obesidade nem como medida direta de composição corporal — considere circunferências, relações e contexto clínico em conjunto.</div>`);
+  linhas.push(`<div style="text-align:right;margin-top:8px;"><button type="button" class="btn small" onclick="salvarUltimoCalculo('antropometria')">Salvar no prontuário</button></div>`);
+  resEl.innerHTML = linhas.join('');
+  resEl.style.display='block';
+
+  ultimosCalculosNutro.antropometria = {
+    dadosEntrada:{sexo, idade, peso, altura, circAbd, circQuad, pesoHabitual:pesoHab, pesoAnterior:pesoAnt, data},
+    resultado:{peso, altura, imc, imcClassificacao:imcClass, circAbd, rcest, rcq, riscoAbd, riscoRCQ, riscoRCEst, pesoIdeal, pesoAjustado, pctPerdaHab, pctVarAnt}
+  };
+}
+
+// ---------- 2) Gasto energético — Mifflin-St Jeor ----------
+function calcularGastoEnergetico(){
+  const sexo=document.getElementById('get-sexo').value;
+  const idade=parseFloat(document.getElementById('get-idade').value);
+  const peso=parseFloat(document.getElementById('get-peso').value);
+  const altura=parseFloat(document.getElementById('get-altura').value);
+  const fator=parseFloat(document.getElementById('get-atividade').value);
+  const ajuste=parseFloat(document.getElementById('get-ajuste').value)||0;
+  const resEl=document.getElementById('get-resultado');
+  if(!sexo || !isFinite(idade) || !peso || !altura){ alert('Preencha sexo, idade, peso e altura.'); return; }
+  const tmbMifflin = sexo==='M' ? (10*peso)+(6.25*altura)-(5*idade)+5 : (10*peso)+(6.25*altura)-(5*idade)-161;
+  const tmbHarris = sexo==='M' ? 88.362+(13.397*peso)+(4.799*altura)-(5.677*idade) : 447.593+(9.247*peso)+(3.098*altura)-(4.330*idade);
+  const get = Math.round(tmbMifflin*fator);
+  const meta = Math.round(get+ajuste);
+  const resultado={tmbMifflin:Math.round(tmbMifflin), tmbHarris:Math.round(tmbHarris), fatorAtividade:fator, get, ajuste, meta};
+  resEl.innerHTML = `
+    <div><b>TMB (Mifflin-St Jeor, fórmula original):</b> ${resultado.tmbMifflin} kcal/dia</div>
+    <div><b>TMB (Harris-Benedict revisada — comparação):</b> ${resultado.tmbHarris} kcal/dia</div>
+    <div><b>Gasto energético total (GET):</b> ${resultado.get} kcal/dia</div>
+    <div><b>Meta energética diária</b> (${ajuste>0?'superávit':ajuste<0?'déficit':'manutenção'}${ajuste?' de '+Math.abs(ajuste)+' kcal':''}): <b>${resultado.meta} kcal/dia</b></div>
+    <div class="meta" style="margin-top:6px;">Estimativas, não medições diretas de calorimetria indireta.</div>
+    <div style="text-align:right;margin-top:8px;"><button type="button" class="btn small" onclick="salvarUltimoCalculo('gastoEnergetico')">Salvar no prontuário</button></div>`;
+  resEl.style.display='block';
+  ultimosCalculosNutro.gastoEnergetico = {dadosEntrada:{sexo, idade, peso, altura, fatorAtividade:fator, ajuste}, resultado};
+}
+
+// ---------- 3) HOMA-IR / HOMA-Beta ----------
+function calcularHoma(){
+  const glicemia=parseFloat(document.getElementById('homa-glicemia').value);
+  const insulina=parseFloat(document.getElementById('homa-insulina').value);
+  const data=document.getElementById('homa-data').value || new Date().toISOString().slice(0,10);
+  const lab=document.getElementById('homa-lab').value.trim();
+  const resEl=document.getElementById('homa-resultado');
+  if(!isFinite(glicemia) || !isFinite(insulina) || glicemia<=0 || insulina<0){ alert('Informe glicemia e insulina de jejum válidas.'); return; }
+  const homaIR = +((glicemia*insulina)/405).toFixed(2);
+  let homaBeta = null, avisoBeta = null;
+  if(glicemia-63 > 0){ homaBeta = +((360*insulina)/(glicemia-63)).toFixed(1); }
+  else { avisoBeta = 'Não é possível calcular o HOMA-Beta: glicemia ≤ 63 mg/dL torna o denominador da fórmula inválido.'; }
+  const resultado={glicemia, insulina, homaIR, homaBeta, data, laboratorio:lab||null};
+  resEl.innerHTML = `
+    <div><b>HOMA-IR:</b> ${homaIR}</div>
+    <div><b>HOMA-Beta:</b> ${homaBeta!=null?homaBeta+' %':'—'}</div>
+    ${avisoBeta?`<div class="meta">${esc(avisoBeta)}</div>`:''}
+    <div class="meta" style="margin-top:6px;">Não há ponto de corte universal para diagnóstico de resistência insulínica — a interpretação depende de população, idade, contexto clínico e método laboratorial do exame. O HOMA-IR isolado não confirma diagnóstico de diabetes.</div>
+    <div style="text-align:right;margin-top:8px;"><button type="button" class="btn small" onclick="salvarUltimoCalculo('homa')">Salvar no prontuário</button></div>`;
+  resEl.style.display='block';
+  ultimosCalculosNutro.homa = {dadosEntrada:{glicemia, insulina, data, laboratorio:lab||null}, resultado};
+}
+
+// ---------- 4) FINDRISC ----------
+function classificarFindrisc(pontos){
+  if(pontos<7) return {classe:'Risco baixo', estimativa:'cerca de 1 em cada 100 pessoas desenvolve diabetes tipo 2 em 10 anos'};
+  if(pontos<=11) return {classe:'Risco levemente elevado', estimativa:'cerca de 1 em cada 25 pessoas'};
+  if(pontos<=14) return {classe:'Risco moderado', estimativa:'cerca de 1 em cada 6 pessoas'};
+  if(pontos<=20) return {classe:'Risco alto', estimativa:'cerca de 1 em cada 3 pessoas'};
+  return {classe:'Risco muito alto', estimativa:'cerca de 1 em cada 2 pessoas'};
+}
+function pontosIdadeFindrisc(idade){ if(idade<45) return 0; if(idade<=54) return 2; if(idade<=64) return 3; return 4; }
+function pontosImcFindrisc(imc){ if(imc<25) return 0; if(imc<30) return 1; return 3; }
+function pontosCircFindrisc(circ, sexo){
+  if(sexo==='M'){ if(circ<94) return 0; if(circ<=102) return 3; return 4; }
+  if(circ<80) return 0; if(circ<=88) return 3; return 4;
+}
+function calcularFindrisc(){
+  const sexo=document.getElementById('find-sexo').value;
+  const idade=parseFloat(document.getElementById('find-idade').value);
+  const peso=parseFloat(document.getElementById('find-peso').value);
+  const altura=parseFloat(document.getElementById('find-altura').value);
+  const circ=parseFloat(document.getElementById('find-circabd').value);
+  const atividade=parseInt(document.getElementById('find-atividade').value,10);
+  const alimentacao=parseInt(document.getElementById('find-alimentacao').value,10);
+  const antihtn=parseInt(document.getElementById('find-antihtn').value,10);
+  const glicalta=parseInt(document.getElementById('find-glicalta').value,10);
+  const familia=parseInt(document.getElementById('find-familia').value,10);
+  const resEl=document.getElementById('find-resultado');
+  if(!sexo || !isFinite(idade) || !peso || !altura || !isFinite(circ)){ alert('Preencha sexo, idade, peso, altura e circunferência abdominal.'); return; }
+  const imc = +(peso/Math.pow(altura/100,2)).toFixed(1);
+  const pIdade=pontosIdadeFindrisc(idade), pImc=pontosImcFindrisc(imc), pCirc=pontosCircFindrisc(circ,sexo);
+  const pontuacao = pIdade+pImc+pCirc+atividade+alimentacao+antihtn+glicalta+familia;
+  const {classe, estimativa} = classificarFindrisc(pontuacao);
+  const resultado={imc, pontuacao, classificacao:classe, estimativaRisco10anos:estimativa, componentes:{idade:pIdade,imc:pImc,circunferencia:pCirc,atividade,alimentacao,antihtn,glicalta,familia}};
+  resEl.innerHTML = `
+    <div><b>Pontuação total:</b> ${pontuacao}</div>
+    <div><b>Classificação:</b> ${esc(classe)}</div>
+    <div><b>Estimativa de risco de diabetes tipo 2 em 10 anos:</b> ${esc(estimativa)}</div>
+    <div class="meta" style="margin-top:6px;">O FINDRISC é um instrumento de rastreamento, não um diagnóstico de diabetes. Considere investigação complementar (ex: glicemia de jejum, HbA1c) conforme a classificação de risco.</div>
+    <div style="text-align:right;margin-top:8px;"><button type="button" class="btn small" onclick="salvarUltimoCalculo('findrisc')">Salvar no prontuário</button></div>`;
+  resEl.style.display='block';
+  ultimosCalculosNutro.findrisc = {dadosEntrada:{sexo, idade, peso, altura, circAbd:circ, atividade, alimentacao, antihtn, glicalta, familia}, resultado};
+}
+
+// ---------- 5) MUST ----------
+function toggleMustImcManual(){
+  document.getElementById('must-imc-manual-wrap').style.display = document.getElementById('must-imc-indisponivel').checked ? 'block' : 'none';
+}
+function pontosImcMust(imc){ if(imc>20) return 0; if(imc>=18.5) return 1; return 2; }
+function pontosPerdaMust(pct){ if(pct<5) return 0; if(pct<=10) return 1; return 2; }
+function calcularMust(){
+  const peso=parseFloat(document.getElementById('must-peso').value);
+  const altura=parseFloat(document.getElementById('must-altura').value);
+  const pesoHab=parseFloat(document.getElementById('must-pesohab').value);
+  const imcIndisponivel = document.getElementById('must-imc-indisponivel').checked;
+  const imcManual = parseInt(document.getElementById('must-imc-manual').value,10);
+  const doenca = parseInt(document.getElementById('must-doenca').value,10);
+  const resEl=document.getElementById('must-resultado');
+
+  let imc=null, pontoImc;
+  if(imcIndisponivel){
+    pontoImc = imcManual;
+  } else {
+    if(!peso || !altura){ alert('Informe peso e altura, ou marque que não foi possível obtê-los.'); return; }
+    imc = +(peso/Math.pow(altura/100,2)).toFixed(1);
+    pontoImc = pontosImcMust(imc);
+  }
+  let pctPerda=null, pontoPerda=0;
+  if(pesoHab && pesoHab>0 && isFinite(peso)){
+    pctPerda = +(((pesoHab-peso)/pesoHab)*100).toFixed(1);
+    pontoPerda = pontosPerdaMust(pctPerda);
+  }
+  const pontuacao = pontoImc + pontoPerda + doenca;
+  const classificacao = pontuacao===0 ? 'Baixo risco' : pontuacao===1 ? 'Risco intermediário' : 'Alto risco';
+  const componentes = [
+    `IMC: ${pontoImc} ponto(s)${imc!=null?' (IMC '+imc+')':' (estimativa clínica)'}`,
+    `Perda ponderal: ${pontoPerda} ponto(s)${pctPerda!=null?' ('+pctPerda+'%)':' (não informada)'}`,
+    `Efeito de doença aguda: ${doenca} ponto(s)`
+  ];
+  const recomendacoes = pontuacao===0
+    ? 'Baixo risco — cuidado clínico de rotina; repetir o rastreamento periodicamente.'
+    : pontuacao===1
+    ? 'Risco intermediário — observar a ingestão alimentar; repetir o rastreamento regularmente; se a ingestão for inadequada ou o risco piorar, seguir a conduta de alto risco.'
+    : 'Alto risco — encaminhar para avaliação nutricional especializada; definir e implementar um plano de cuidado nutricional, com monitorização e revisão regulares, conforme o protocolo original do MUST.';
+  resEl.innerHTML = `
+    <div style="font-weight:700;color:var(--primary);">RASTREAMENTO DE RISCO DE DESNUTRIÇÃO — ADULTOS</div>
+    <div><b>Pontuação total:</b> ${pontuacao}</div>
+    <div><b>Classificação:</b> ${esc(classificacao)}</div>
+    <div class="meta">${componentes.map(esc).join(' · ')}</div>
+    <div style="margin-top:6px;">${esc(recomendacoes)}</div>
+    <div class="meta" style="margin-top:6px;">O MUST é uma ferramenta de rastreamento nutricional. Não substitui avaliação clínica, diagnóstico nutricional ou avaliação específica de obesidade. Pacientes com sobrepeso ou obesidade também podem apresentar risco de desnutrição — IMC elevado não deve ser interpretado como ausência de risco nutricional.</div>
+    <div style="text-align:right;margin-top:8px;"><button type="button" class="btn small" onclick="salvarUltimoCalculo('must')">Salvar no prontuário</button></div>`;
+  resEl.style.display='block';
+  ultimosCalculosNutro.must = {dadosEntrada:{peso:isFinite(peso)?peso:null, altura:isFinite(altura)?altura:null, pesoHabitual:isFinite(pesoHab)?pesoHab:null, imcIndisponivel, imcManual:imcIndisponivel?imcManual:null, doenca}, resultado:{imc, pontoImc, pctPerda, pontoPerda, doenca, pontuacao, classificacao}};
+}
+
+// ---------- Relatório PDF ----------
+function montarTextoRelatorioNutrologico(p){
+  const linhas=[];
+  linhas.push('AVALIAÇÃO NUTROLÓGICA E METABÓLICA');
+  linhas.push(nomeProfissionalAtual()+' — Hernandarias, Paraguai');
+  linhas.push('');
+  linhas.push('Paciente: '+(p.nome||'—')+(p.idade?' · Idade: '+p.idade+' anos':''));
+  linhas.push('Nº Prontuário: '+numeroProntuario(p));
+  linhas.push('Emitido em: '+new Date().toLocaleDateString('pt-BR'));
+  linhas.push('');
+  const todas = (p.avaliacoesNutrologicas||[]).slice().reverse();
+  if(!todas.length){ linhas.push('Nenhuma avaliação nutrológica registrada até o momento.'); return linhas.join('\n'); }
+  todas.forEach(a=>{
+    linhas.push('----------------------------------------');
+    linhas.push((TIPO_NUTRO_LABEL[a.tipo]||a.tipo).toUpperCase()+' — '+a.data+' — '+(a.autor||'—'));
+    const r=a.resultado||{};
+    if(a.tipo==='antropometria'){
+      linhas.push('Peso: '+r.peso+' kg · Altura: '+(a.dadosEntrada?a.dadosEntrada.altura:'—')+' cm · IMC: '+r.imc+' ('+r.imcClassificacao+')');
+      if(r.circAbd!=null) linhas.push('Circ. abdominal: '+r.circAbd+' cm'+(r.riscoAbd?' — '+r.riscoAbd:''));
+      if(r.rcq!=null) linhas.push('RCQ: '+r.rcq+(r.riscoRCQ?' — '+r.riscoRCQ:''));
+      if(r.pesoIdeal!=null) linhas.push('Peso de referência (Devine): '+r.pesoIdeal+' kg'+(r.pesoAjustado!=null?' · Peso ajustado: '+r.pesoAjustado+' kg':''));
+    } else if(a.tipo==='gastoEnergetico'){
+      linhas.push('TMB Mifflin-St Jeor: '+r.tmbMifflin+' kcal/dia (Harris-Benedict revisada: '+r.tmbHarris+' kcal/dia)');
+      linhas.push('GET: '+r.get+' kcal/dia · Meta energética: '+r.meta+' kcal/dia (ajuste '+r.ajuste+' kcal)');
+    } else if(a.tipo==='homa'){
+      linhas.push('Glicemia: '+r.glicemia+' mg/dL · Insulina: '+r.insulina+' µU/mL');
+      linhas.push('HOMA-IR: '+r.homaIR+(r.homaBeta!=null?' · HOMA-Beta: '+r.homaBeta+'%':' · HOMA-Beta: não calculável'));
+    } else if(a.tipo==='findrisc'){
+      linhas.push('Pontuação FINDRISC: '+r.pontuacao+' — '+r.classificacao);
+      linhas.push('Estimativa de risco em 10 anos: '+r.estimativaRisco10anos);
+    } else if(a.tipo==='must'){
+      linhas.push('Pontuação MUST: '+r.pontuacao+' — '+r.classificacao);
+    }
+  });
+  linhas.push('----------------------------------------');
+  linhas.push('');
+  linhas.push('Ferramentas de triagem/estimativa; não substituem avaliação clínica, diagnóstico nutricional ou prescrição individualizada.');
+  return linhas.join('\n');
+}
+async function gerarRelatorioNutrologicoPDF(){
+  if(!selectedPacId || !patients[selectedPacId]){ alert('Selecione um paciente primeiro.'); return; }
+  if(typeof window.jspdf==='undefined'){ alert('Não foi possível carregar o gerador de PDF. Verifique sua conexão e tente novamente.'); return; }
+  const p = Object.assign({id:selectedPacId}, patients[selectedPacId]);
+  const texto = montarTextoRelatorioNutrologico(p);
+  const blob = await montarPdfDoc({texto, assinaturaTexto: nomeProfissionalAtual()});
+  salvarArquivoLocal(`nutrologia_${numeroProntuario(p)}_${sanitizeNomeArquivo(p.nome||'paciente')}_${new Date().toISOString().slice(0,10)}.pdf`, blob);
 }
 const ESCALAS={
   phq9:{nome:'PHQ-9', perguntas:['Pouco interesse ou prazer em fazer as coisas','Sentir-se desanimado(a), deprimido(a) ou sem esperança','Dificuldade para dormir ou dormir demais','Sentir-se cansado(a) ou com pouca energia','Pouco apetite ou comer demais','Sentir-se mal consigo mesmo(a) ou que é um fracasso','Dificuldade de concentração','Lentidão ou agitação perceptível por outros','Pensamentos de que seria melhor estar morto(a) ou se machucar'],
