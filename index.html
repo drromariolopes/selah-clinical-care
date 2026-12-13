@@ -3935,32 +3935,74 @@ function marcarRemocaoAssinatura(){
   document.getElementById('ger-assinatura-remover-btn').style.display='none';
   document.getElementById('ger-assinatura-file').value='';
 }
-// Envia logomarca/assinatura (quando um arquivo novo foi escolhido) para um
-// caminho exclusivo do UID do próprio usuário, ou devolve FieldValue.delete()
-// quando o usuário pediu para remover. Nunca grava nada se nada mudou —
-// assim um update() parcial preserva o valor já salvo.
+// Redimensiona/compacta uma imagem no próprio navegador e devolve como
+// data URL (base64) em PNG — usado para guardar logomarca/assinatura DIRETO
+// no documento do usuário no Firestore, sem depender do Firebase Storage
+// (que exige o plano pago "Blaze"). PNG preserva fundo transparente, o que
+// importa para logomarca/assinatura sobre o papel timbrado do documento.
+function comprimirImagemParaDataUrl(arquivo, maxDim){
+  return new Promise((resolve, reject)=>{
+    if(!arquivo || !arquivo.type || arquivo.type.indexOf('image/')!==0){ reject(new Error('ARQUIVO_INVALIDO')); return; }
+    const leitor = new FileReader();
+    leitor.onerror = ()=>reject(new Error('LEITURA_FALHOU'));
+    leitor.onload = ()=>{
+      const img = new Image();
+      img.onerror = ()=>reject(new Error('IMAGEM_INVALIDA'));
+      img.onload = ()=>{
+        let w = img.naturalWidth||img.width, h = img.naturalHeight||img.height;
+        if(!w || !h){ reject(new Error('IMAGEM_INVALIDA')); return; }
+        if(w>maxDim || h>maxDim){
+          if(w>=h){ h = Math.max(1, Math.round(h*maxDim/w)); w = maxDim; }
+          else { w = Math.max(1, Math.round(w*maxDim/h)); h = maxDim; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0,0,w,h);
+        ctx.drawImage(img,0,0,w,h);
+        try{
+          resolve(canvas.toDataURL('image/png'));
+        }catch(e){ reject(e); }
+      };
+      img.src = leitor.result;
+    };
+    leitor.readAsDataURL(arquivo);
+  });
+}
+// Limite de segurança: cada imagem (já comprimida) não pode passar deste
+// tamanho em caracteres de data URL, para o documento do usuário no
+// Firestore (limite real: 1MB por documento, somando todos os campos) nunca
+// chegar perto do limite mesmo com logomarca + assinatura + demais dados.
+const LIMITE_DATAURL_IDENTIDADE = 450000;
+function mensagemErroUploadIdentidade(e){
+  if(e && e.message==='IMAGEM_GRANDE_DEMAIS') return 'A imagem escolhida é muito grande mesmo após a compactação. Tente uma imagem mais simples ou com fundo mais limpo.';
+  if(e && e.message==='ARQUIVO_INVALIDO') return 'O arquivo escolhido não é uma imagem válida (use PNG ou JPEG).';
+  if(e && e.message==='IMAGEM_INVALIDA') return 'Não foi possível abrir essa imagem. Tente outro arquivo.';
+  return 'Não foi possível processar a imagem. Tente novamente.';
+}
+// Prepara logomarca/assinatura (quando um arquivo novo foi escolhido) como
+// imagem comprimida salva DIRETO no documento do próprio usuário (sem
+// Storage), ou devolve FieldValue.delete() quando o usuário pediu para
+// remover. Nunca grava nada se nada mudou — assim um update() parcial
+// preserva o valor já salvo.
 async function processarUploadsIdentidade(targetUid){
   const extra={};
   const arquivoLogo=document.getElementById('ger-logo-file').files[0];
   if(arquivoLogo){
-    if(!storage) throw new Error('STORAGE_INDISPONIVEL');
-    const path='logomarcas/'+targetUid+'/logo_'+Date.now()+'_'+sanitizeNomeArquivo(arquivoLogo.name);
-    const ref=storage.ref().child(path);
-    await ref.put(arquivoLogo);
-    extra.logomarcaUrl=await ref.getDownloadURL();
-    extra.logomarcaPath=path;
+    const dataUrl = await comprimirImagemParaDataUrl(arquivoLogo, 500);
+    if(dataUrl.length > LIMITE_DATAURL_IDENTIDADE) throw new Error('IMAGEM_GRANDE_DEMAIS');
+    extra.logomarcaUrl=dataUrl;
+    extra.logomarcaPath=firebase.firestore.FieldValue.delete();
   } else if(removerLogoPendente){
     extra.logomarcaUrl=firebase.firestore.FieldValue.delete();
     extra.logomarcaPath=firebase.firestore.FieldValue.delete();
   }
   const arquivoAssinatura=document.getElementById('ger-assinatura-file').files[0];
   if(arquivoAssinatura){
-    if(!storage) throw new Error('STORAGE_INDISPONIVEL');
-    const path='assinaturas/'+targetUid+'/assinatura_'+Date.now()+'_'+sanitizeNomeArquivo(arquivoAssinatura.name);
-    const ref=storage.ref().child(path);
-    await ref.put(arquivoAssinatura);
-    extra.assinaturaUrl=await ref.getDownloadURL();
-    extra.assinaturaPath=path;
+    const dataUrl = await comprimirImagemParaDataUrl(arquivoAssinatura, 400);
+    if(dataUrl.length > LIMITE_DATAURL_IDENTIDADE) throw new Error('IMAGEM_GRANDE_DEMAIS');
+    extra.assinaturaUrl=dataUrl;
+    extra.assinaturaPath=firebase.firestore.FieldValue.delete();
   } else if(removerAssinaturaPendente){
     extra.assinaturaUrl=firebase.firestore.FieldValue.delete();
     extra.assinaturaPath=firebase.firestore.FieldValue.delete();
@@ -4122,7 +4164,7 @@ async function salvarUsuarioGerenciar(){
       extraIdentidade = await processarUploadsIdentidade(usuarioEditando);
     }catch(e){
       console.error('upload identidade profissional', e);
-      erroEl.textContent='Armazenamento de arquivos (Firebase Storage) não está disponível ou a imagem não pôde ser enviada. Tente novamente.';
+      erroEl.textContent=mensagemErroUploadIdentidade(e);
       erroEl.style.display='block';
       return;
     }
@@ -4176,7 +4218,7 @@ async function salvarUsuarioGerenciar(){
     extraIdentidadeNovo = await processarUploadsIdentidade(uid);
   }catch(e){
     console.error('upload identidade profissional', e);
-    erroEl.textContent='Armazenamento de arquivos (Firebase Storage) não está disponível ou a imagem não pôde ser enviada. Tente novamente.';
+    erroEl.textContent=mensagemErroUploadIdentidade(e);
     erroEl.style.display='block';
     return;
   }
