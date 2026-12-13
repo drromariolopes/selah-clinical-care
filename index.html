@@ -2505,7 +2505,7 @@ function podeVerAgendaCompleta(){
   return (localStorage.getItem('meuPerfil')||'')==='recepcionista' || souContaPrincipalLocal() || souAdminLocal();
 }
 function aplicarVisibilidadeAdmin(){
-  const sou = souAdminLocal();
+  const sou = souAdminLocal() || souContaPrincipalLocal();
   const admWrap = document.getElementById('ger-admin-wrap');
   if(admWrap) admWrap.style.display = sou ? 'block' : 'none';
   atualizarVisibilidadeNutrologoWrap();
@@ -3903,7 +3903,7 @@ function renderUsuariosList(){
     const souEu = u.id===sessaoAtual;
     const perfilLabel = u.perfil==='medico' ? 'Médico(a)' : u.perfil==='recepcionista' ? 'Recepcionista' : (u.perfil||'—');
     const areaLabel = (u.perfil==='medico' && u.areaAtuacao) ? ' — '+u.areaAtuacao : '';
-    const podeGerenciar = souEu || souAdminLocal();
+    const podeGerenciar = souEu || souAdminLocal() || souContaPrincipalLocal();
     return `<div class="list-item">
       <b>${esc(u.nome||u.id)}</b> <span class="badge">${esc(perfilLabel+areaLabel)}</span>${souEu?' <span class="badge" style="background:var(--primary);color:var(--ptext);">você</span>':''}${u.admin?' <span class="badge" style="background:var(--accent);color:var(--primary);">admin</span>':''}
       <div class="meta">Email: ${esc(u.email||'—')}${u.telefone?' · Tel: '+esc(u.telefone):''}${u.registroProfissional?' · Registro: '+esc(u.registroProfissional):''} · UID: ${esc(u.id)}</div>
@@ -4013,7 +4013,7 @@ function iniciarEdicaoUsuario(id){
   const u = usuariosTodos.find(x=>x.id===id);
   if(!u) return;
   const sessaoAtual = auth.currentUser ? auth.currentUser.uid : null;
-  if(id!==sessaoAtual && !souAdminLocal()) return; // defesa extra: botão já fica oculto nesse caso
+  if(id!==sessaoAtual && !souAdminLocal() && !souContaPrincipalLocal()) return; // defesa extra: botão já fica oculto nesse caso
   usuarioEditando = id;
   const admChk=document.getElementById('ger-admin'); if(admChk) admChk.checked = !!u.admin;
   const nutroChk=document.getElementById('ger-nutrologo'); if(nutroChk) nutroChk.checked = !!u.nutrologo;
@@ -4096,7 +4096,7 @@ function atualizarVisibilidadeNutrologoWrap(){
   const wrap=document.getElementById('ger-nutrologo-wrap');
   if(!wrap) return;
   const perfil=(document.getElementById('ger-perfil')||{}).value;
-  const podeVer = souAdminLocal() && perfil==='medico';
+  const podeVer = (souAdminLocal() || souContaPrincipalLocal()) && perfil==='medico';
   wrap.style.display = podeVer ? 'block' : 'none';
   if(!podeVer && perfil!=='medico'){
     const chk=document.getElementById('ger-nutrologo'); if(chk) chk.checked=false;
@@ -4118,7 +4118,7 @@ function atualizarBotaoGerSalvar(){
   const btn = document.getElementById('ger-salvar-btn');
   if(!btn) return;
   const idioma = (document.getElementById('idiomaApp')||{}).value || localStorage.getItem('idiomaApp') || 'pt';
-  const souAdm = souAdminLocal();
+  const souAdm = souAdminLocal() || souContaPrincipalLocal();
   const perfilSel = document.getElementById('ger-perfil');
   if(usuarioEditando){
     btn.textContent = idioma==='es' ? 'Guardar cambios' : 'Salvar alterações';
@@ -4151,7 +4151,7 @@ async function salvarUsuarioGerenciar(){
   if(!email){ erroEl.textContent='Informe o email cadastrado no Firebase para essa pessoa.'; erroEl.style.display='block'; return; }
 
   const areaAtuacao = coletarAreaAtuacao();
-  const souAdm = souAdminLocal();
+  const souAdm = souAdminLocal() || souContaPrincipalLocal();
   const admChk = document.getElementById('ger-admin');
   const adminMarcado = !!(admChk && admChk.checked);
   const nutroChk = document.getElementById('ger-nutrologo');

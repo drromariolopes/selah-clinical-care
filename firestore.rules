@@ -273,11 +273,15 @@ service cloud.firestore {
       // deixava uma brecha — qualquer conta do Firebase Auth, mesmo sem
       // nenhum acesso cadastrado ainda, podia se autocriar como médico/admin.)
       allow create: if souContaPrincipal();
-      // editar: um admin pode editar qualquer doc; a própria pessoa pode editar
-      // o seu (nome/email/área de atuação), mas não os campos de privilégio.
-      allow update: if souAdmin() || (request.auth != null && request.auth.uid == uid && !tocaCamposPrivilegiados());
-      // excluir: admin exclui qualquer acesso; a própria pessoa pode excluir o seu.
-      allow delete: if souAdmin() || (request.auth != null && request.auth.uid == uid);
+      // editar: um admin, OU a conta principal (drromariolopes@gmail.com, dona
+      // do programa — mesmo padrão já usado em pacientes/agenda/config/backup),
+      // pode editar qualquer doc, inclusive campos de privilégio; a própria
+      // pessoa pode editar o seu (nome/email/área de atuação), mas não os
+      // campos de privilégio.
+      allow update: if souAdmin() || souContaPrincipal() || (request.auth != null && request.auth.uid == uid && !tocaCamposPrivilegiados());
+      // excluir: admin ou conta principal excluem qualquer acesso; a própria
+      // pessoa pode excluir o seu.
+      allow delete: if souAdmin() || souContaPrincipal() || (request.auth != null && request.auth.uid == uid);
     }
 
     match /auditlog/{id} {
