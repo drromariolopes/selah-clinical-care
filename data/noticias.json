@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-12T07:28:45.709Z",
+  "atualizadoEm": "2026-12-13T07:54:37.450Z",
   "oficiais": [
     {
       "titulo": "La OPS pide reforzar la vacunación ante la expansión de la fiebre amarilla hacia nuevas zonas de las Américas",
@@ -105,6 +105,12 @@
       "nome": "Medicina de Emergência",
       "itens": [
         {
+          "titulo": "An update on emergency management of diabetic ketoacidosis (DKA) among children and adolescent.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43168026/",
+          "fonte": "PubMed · JPMA. The Journal of the Pakistan Medical Association",
+          "data": "2026 Oct"
+        },
+        {
           "titulo": "Trauma anaesthesia in Aotearoa New Zealand: an opportunity for greater multidisciplinary integration.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43165801/",
           "fonte": "PubMed · The New Zealand medical journal",
@@ -133,12 +139,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43144866/",
           "fonte": "PubMed · Zhonghua jie he he hu xi za zhi = Zhonghua jiehe he huxi zazhi = Chinese journal of tuberculosis and respiratory diseases",
           "data": "2026 Dec 12"
-        },
-        {
-          "titulo": "Time-limited trials are not an ethical compromise for physiologically futile CPR.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43133556/",
-          "fonte": "PubMed · Critical care (London, England)",
-          "data": "2026 Sep 14"
         }
       ]
     },
@@ -187,6 +187,18 @@
       "nome": "Cirurgia",
       "itens": [
         {
+          "titulo": "Efficacy of magnesium sulphate as an adjuvant for spinal anaesthesia in caesarean sections: A systematic review & meta-analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43168028/",
+          "fonte": "PubMed · JPMA. The Journal of the Pakistan Medical Association",
+          "data": "2026 Oct"
+        },
+        {
+          "titulo": "Triglyceride glucose index can predict the risk of contrast-induced nephropathy undergoing percutaneous coronary intervention: A systematic review and meta-analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43168027/",
+          "fonte": "PubMed · JPMA. The Journal of the Pakistan Medical Association",
+          "data": "2026 Oct"
+        },
+        {
           "titulo": "Laparoscopic one-stage operation for completely perforated choledochal cyst: two cases report and review of the literature.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43167895/",
           "fonte": "PubMed · Journal of medical case reports",
@@ -209,18 +221,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43167602/",
           "fonte": "PubMed · BMC cardiovascular disorders",
           "data": "2026 Sep 21"
-        },
-        {
-          "titulo": "Robotic right adrenalectomy: a systematic review of study-level perioperative outcomes and \"how I do it\" technical guide on behalf of TROGSS - The Robotic Global Surgical Society.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43167473/",
-          "fonte": "PubMed · Journal of robotic surgery",
-          "data": "2026 Dec 11"
-        },
-        {
-          "titulo": "Robot-assisted radical cystectomy with intracorporeal urinary diversion: a narrative review of surgical strategies and functional and oncological outcomes.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43167464/",
-          "fonte": "PubMed · Journal of robotic surgery",
-          "data": "2026 Dec 11"
         }
       ]
     },
