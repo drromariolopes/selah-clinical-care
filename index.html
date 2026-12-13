@@ -1069,14 +1069,12 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
         Backup pessoal, complementar ao institucional: gera um PDF do prontuário completo de cada paciente em que você é
         o(a) profissional responsável (mesmo formato do "Histórico de consultas" do app — pronto para abrir ou imprimir)
         e envia para uma nuvem pessoal de sua escolha. O SELAH nunca guarda sua senha dessas contas — a autorização é
-        feita diretamente com o Google/Microsoft/Dropbox (OAuth), e o app só recebe permissão para gravar arquivos numa
+        feita diretamente com o Google (OAuth), e o app só recebe permissão para gravar arquivos numa
         pasta própria do aplicativo, nunca acesso ao restante da sua conta.
       </div>
       <div id="meu-backup-indisponivel" class="meta" style="display:none;margin-bottom:10px;"></div>
       <div class="row" style="flex-wrap:wrap;gap:8px;">
         <button type="button" class="btn small secondary" id="btn-conectar-drive" onclick="conectarGoogleDrive()">Conectar Google Drive</button>
-        <button type="button" class="btn small secondary" id="btn-conectar-onedrive" onclick="conectarOneDrive()">Conectar OneDrive</button>
-        <button type="button" class="btn small secondary" id="btn-conectar-dropbox" onclick="conectarDropbox()">Conectar Dropbox</button>
       </div>
       <div id="meu-backup-status" class="meta" style="margin-top:10px;"></div>
       <button type="button" class="btn small" id="btn-exportar-meu-backup" style="display:none;margin-top:8px;" onclick="exportarMeuBackupPessoal()">Enviar meu backup agora</button>
@@ -1281,8 +1279,6 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
      Nenhum destes SDKs envia dado nenhum sozinho — só são chamados quando o
      próprio médico clica em "Conectar" e "Enviar meu backup agora". -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="https://alcdn.msauth.net/browser/3.14.0/js/msal-browser.min.js"></script>
-<script src="https://unpkg.com/dropbox@10.34.0/dist/Dropbox-sdk.min.js"></script>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyDhO6oLa0YoF3hnsb067Z9oeyHQqiTMG9g",
@@ -1350,36 +1346,21 @@ let configReferenciasMedicas = {
 // lê CONFIG_OAUTH logo na primeira execução do script (mesmo motivo do
 // functionsSvc acima — ver "Meu Backup Médico" mais abaixo para a config
 // completa com instruções de como obter cada credencial).
-// Preencha estes três campos com as credenciais que VOCÊ (administrador) criar
-// nos consoles de cada provedor — não são segredos: são identificadores
-// públicos de aplicativo, de uso normal dentro do código de um frontend.
+// Preencha este campo com a credencial que VOCÊ (administrador) criar no
+// console do Google — não é segredo: é um identificador público de
+// aplicativo, de uso normal dentro do código de um frontend.
 //   - Google Drive: console.cloud.google.com → APIs e serviços → Credenciais
 //     → "ID do cliente OAuth" tipo "Aplicativo da Web", com
 //     https://selahclinical.com.br nas origens JavaScript autorizadas.
 //     Escopo usado: drive.file — só os arquivos que o próprio SELAH criar,
 //     nunca o Google Drive inteiro do médico.
-//   - OneDrive: entra.microsoft.com (Azure AD) → Registros de aplicativo →
-//     Novo registro → tipo "SPA" (Single-page application), Redirect URI =
-//     o endereço do SELAH. Escopo usado: Files.ReadWrite.AppFolder — só a
-//     pasta própria do app, não o OneDrive inteiro.
-//   - Dropbox: dropbox.com/developers/apps → Create app → acesso "App
-//     folder" (não "Full Dropbox").
-// Enquanto um campo ficar vazio, o botão correspondente aparece desabilitado
-// com uma explicação — nada quebra, só aquela opção fica indisponível.
-// NOTA DE HONESTIDADE: este fluxo foi escrito a partir da documentação
-// oficial de cada SDK, mas não pôde ser testado ponta a ponta neste ambiente
-// (sem rede liberada para accounts.google.com/login.microsoftonline.com/
-// dropbox.com e sem nenhuma credencial OAuth real configurada). Teste com
-// cuidado antes de divulgar aos médicos.
+// Por pedido explícito do administrador, por enquanto só a opção Google Drive
+// fica disponível (OneDrive e Dropbox foram removidos da interface).
 const CONFIG_OAUTH = {
-  googleDriveClientId: '527636576046-rb7ovgo39jt481ap6np217ghssea12d0.apps.googleusercontent.com',
-  oneDriveClientId: '',
-  dropboxAppKey: ''
+  googleDriveClientId: '527636576046-rb7ovgo39jt481ap6np217ghssea12d0.apps.googleusercontent.com'
 };
 let tokenGoogleDrive = null; // só em memória (nunca localStorage) — expira ao recarregar a página
-let contaOneDrive = null;
-let tokenDropbox = null;
-let provedorBackupAtivo = null; // 'drive' | 'onedrive' | 'dropbox'
+let provedorBackupAtivo = null; // 'drive' (único provedor disponível por ora)
 // Conta principal: só esta pode cadastrar NOVO acesso (além de ter os poderes
 // normais de admin). É uma trava fixa por email, separada do campo "admin" do
 // Firestore — assim, mesmo quem for marcado como admin não consegue criar
@@ -1435,10 +1416,8 @@ const DICIONARIO_ES = {
   "Excluir definitivamente": "Eliminar definitivamente",
   "Lixeira — agendamentos excluídos": "Papelera — citas eliminadas",
   "Meu Backup Médico": "Mi Backup Médico",
-  "Backup pessoal, complementar ao institucional: gera um PDF do prontuário completo de cada paciente em que você é o(a) profissional responsável (mesmo formato do \"Histórico de consultas\" do app — pronto para abrir ou imprimir) e envia para uma nuvem pessoal de sua escolha. O SELAH nunca guarda sua senha dessas contas — a autorização é feita diretamente com o Google/Microsoft/Dropbox (OAuth), e o app só recebe permissão para gravar arquivos numa pasta própria do aplicativo, nunca acesso ao restante da sua conta.": "Backup personal, complementario al institucional: genera un PDF de la historia clínica completa de cada paciente del que usted es el/la profesional responsable (mismo formato del \"Historial de consultas\" de la app — listo para abrir o imprimir) y lo envía a una nube personal de su elección. SELAH nunca guarda su contraseña de esas cuentas — la autorización se hace directamente con Google/Microsoft/Dropbox (OAuth), y la app solo recibe permiso para grabar archivos en una carpeta propia de la aplicación, nunca acceso al resto de su cuenta.",
+  "Backup pessoal, complementar ao institucional: gera um PDF do prontuário completo de cada paciente em que você é o(a) profissional responsável (mesmo formato do \"Histórico de consultas\" do app — pronto para abrir ou imprimir) e envia para uma nuvem pessoal de sua escolha. O SELAH nunca guarda sua senha dessas contas — a autorização é feita diretamente com o Google (OAuth), e o app só recebe permissão para gravar arquivos numa pasta própria do aplicativo, nunca acesso ao restante da sua conta.": "Backup personal, complementario al institucional: genera un PDF de la historia clínica completa de cada paciente del que usted es el/la profesional responsable (mismo formato del \"Historial de consultas\" de la app — listo para abrir o imprimir) y lo envía a una nube personal de su elección. SELAH nunca guarda su contraseña de esas cuentas — la autorización se hace directamente con Google (OAuth), y la app solo recibe permiso para grabar archivos en una carpeta propia de la aplicación, nunca acceso al resto de su cuenta.",
   "Conectar Google Drive": "Conectar Google Drive",
-  "Conectar OneDrive": "Conectar OneDrive",
-  "Conectar Dropbox": "Conectar Dropbox",
   "Enviar meu backup agora": "Enviar mi backup ahora",
   "(salva automaticamente)": "(se guarda automáticamente)",
   "Trocar minha senha": "Cambiar mi contraseña",
@@ -3615,11 +3594,7 @@ function atualizarVisibilidadeMeuBackup(){
   if(!souMedicoAtual) return;
   const faltando = [];
   if(!CONFIG_OAUTH.googleDriveClientId) faltando.push('Google Drive');
-  if(!CONFIG_OAUTH.oneDriveClientId) faltando.push('OneDrive');
-  if(!CONFIG_OAUTH.dropboxAppKey) faltando.push('Dropbox');
   document.getElementById('btn-conectar-drive').disabled = !CONFIG_OAUTH.googleDriveClientId;
-  document.getElementById('btn-conectar-onedrive').disabled = !CONFIG_OAUTH.oneDriveClientId;
-  document.getElementById('btn-conectar-dropbox').disabled = !CONFIG_OAUTH.dropboxAppKey;
   const avisoEl = document.getElementById('meu-backup-indisponivel');
   if(faltando.length){
     avisoEl.style.display = 'block';
@@ -3644,37 +3619,6 @@ function conectarGoogleDrive(){
     }
   });
   client.requestAccessToken();
-}
-function conectarOneDrive(){
-  if(!CONFIG_OAUTH.oneDriveClientId) return;
-  if(typeof msal === 'undefined'){ alert('O SDK da Microsoft ainda está carregando — tente novamente em alguns segundos.'); return; }
-  const msalApp = new msal.PublicClientApplication({
-    auth: { clientId: CONFIG_OAUTH.oneDriveClientId, redirectUri: window.location.origin + window.location.pathname }
-  });
-  msalApp.loginPopup({ scopes: ['Files.ReadWrite.AppFolder'] }).then((res)=>{
-    contaOneDrive = { msalApp, account: res.account };
-    provedorBackupAtivo = 'onedrive';
-    document.getElementById('meu-backup-status').textContent = 'Conectado ao OneDrive.';
-    document.getElementById('btn-exportar-meu-backup').style.display = 'inline-block';
-    registrarAuditoria('backup', 'Conectou o backup pessoal ao OneDrive.');
-  }).catch((e)=>{ console.error(e); alert('Não foi possível conectar ao OneDrive: ' + e.message); });
-}
-function conectarDropbox(){
-  if(!CONFIG_OAUTH.dropboxAppKey) return;
-  if(typeof Dropbox === 'undefined'){ alert('O SDK do Dropbox ainda está carregando — tente novamente em alguns segundos.'); return; }
-  const dbxAuth = new Dropbox.DropboxAuth({ clientId: CONFIG_OAUTH.dropboxAppKey });
-  const redirectUri = window.location.origin + window.location.pathname;
-  const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
-  if(hashParams.get('access_token')){
-    tokenDropbox = hashParams.get('access_token');
-    provedorBackupAtivo = 'dropbox';
-    document.getElementById('meu-backup-status').textContent = 'Conectado ao Dropbox.';
-    document.getElementById('btn-exportar-meu-backup').style.display = 'inline-block';
-    registrarAuditoria('backup', 'Conectou o backup pessoal ao Dropbox.');
-    history.replaceState(null, '', window.location.pathname + window.location.search);
-    return;
-  }
-  dbxAuth.getAuthenticationUrl(redirectUri, undefined, 'token').then((url)=>{ window.location.href = url; });
 }
 // Monta só os dados do PRÓPRIO médico logado: pacientes em que ele tem ao
 // menos uma evolução registrada, e seus próprios agendamentos — nunca o
@@ -3714,8 +3658,6 @@ async function exportarMeuBackupPessoal(){
       // entre pacientes de nome parecido ou repetido).
       const nomeArquivo = `prontuario_${numeroProntuario(p)}_${sanitizeNomeArquivo(p.nome||'paciente')}_${new Date().toISOString().slice(0,10)}.pdf`;
       if(provedorBackupAtivo==='drive') await enviarParaGoogleDrive(nomeArquivo, blobPdf, 'application/pdf');
-      else if(provedorBackupAtivo==='onedrive') await enviarParaOneDrive(nomeArquivo, blobPdf, 'application/pdf');
-      else if(provedorBackupAtivo==='dropbox') await enviarParaDropbox(nomeArquivo, blobPdf, 'application/pdf');
       enviados++;
     }catch(e){
       console.error('Falha ao enviar o prontuário de', p.nome, e);
@@ -3790,30 +3732,6 @@ async function enviarParaGoogleDrive(nomeArquivo, conteudo, mimeType){
     body: corpo
   });
   if(!resp.ok) throw new Error('Google Drive recusou o upload (HTTP ' + resp.status + ').');
-}
-async function enviarParaOneDrive(nomeArquivo, conteudo, mimeType){
-  if(!contaOneDrive) throw new Error('Não conectado ao OneDrive.');
-  mimeType = mimeType || 'application/json';
-  const tokenResp = await contaOneDrive.msalApp.acquireTokenSilent({ scopes:['Files.ReadWrite.AppFolder'], account: contaOneDrive.account });
-  const resp = await fetch(`https://graph.microsoft.com/v1.0/me/drive/special/approot:/${encodeURIComponent(nomeArquivo)}:/content`, {
-    method: 'PUT',
-    headers: { 'Authorization': 'Bearer ' + tokenResp.accessToken, 'Content-Type': mimeType },
-    body: conteudo
-  });
-  if(!resp.ok) throw new Error('OneDrive recusou o upload (HTTP ' + resp.status + ').');
-}
-async function enviarParaDropbox(nomeArquivo, conteudo, mimeType){
-  if(!tokenDropbox) throw new Error('Não conectado ao Dropbox.');
-  const resp = await fetch('https://content.dropboxapi.com/2/files/upload', {
-    method: 'POST',
-    headers: {
-      'Authorization': 'Bearer ' + tokenDropbox,
-      'Content-Type': 'application/octet-stream',
-      'Dropbox-API-Arg': JSON.stringify({ path: '/' + nomeArquivo, mode: 'overwrite', mute: true })
-    },
-    body: conteudo
-  });
-  if(!resp.ok) throw new Error('Dropbox recusou o upload (HTTP ' + resp.status + ').');
 }
 
 // ---------- CONFIGURAÇÕES DE DOCUMENTO (rodapé e assinatura) ----------
