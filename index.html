@@ -1080,6 +1080,10 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
       </div>
       <div id="meu-backup-status" class="meta" style="margin-top:10px;"></div>
       <button type="button" class="btn small" id="btn-exportar-meu-backup" style="display:none;margin-top:8px;" onclick="exportarMeuBackupPessoal()">Enviar meu backup agora</button>
+      <div style="border-top:1px solid var(--border);margin:14px 0 10px;padding-top:12px;">
+        <div class="meta" style="margin-bottom:8px;" data-i18n>Não quer conectar uma conta agora? Baixe um arquivo .zip com todos os seus prontuários em PDF e salve manualmente onde quiser — inclusive numa pasta do iCloud Drive (a Apple não oferece conexão direta como as outras, mas qualquer arquivo salvo numa pasta sincronizada com o iCloud sobe sozinho).</div>
+        <button type="button" class="btn small secondary" id="btn-baixar-meu-backup" onclick="baixarMeuBackupArquivo()">Baixar backup agora (arquivo .zip)</button>
+      </div>
       <div id="meu-backup-resultado" class="meta" style="margin-top:8px;display:none;"></div>
     </div>
     <div class="card" id="ger-card-restrito" style="display:none;">
@@ -1265,6 +1269,7 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
 <div id="doc-print"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
@@ -3723,6 +3728,48 @@ async function exportarMeuBackupPessoal(){
     resEl.textContent = `Backup parcial: ${enviados} prontuário(s) enviado(s), ${falhas} falharam. Veja o console do navegador para detalhes.`;
   }
   registrarAuditoria('backup', `Enviou backup pessoal em PDF (${enviados} prontuário(s), ${falhas} falha(s)) para ${provedorBackupAtivo}.`);
+}
+// Alternativa sem OAuth/sem credencial de nenhum provedor: gera um .zip com
+// o PDF de cada prontuário do próprio médico e baixa direto no computador —
+// a pessoa decide onde salvar, inclusive numa pasta do iCloud Drive (a Apple
+// não tem uma API de conexão direta como Google/Microsoft/Dropbox, mas
+// qualquer arquivo salvo numa pasta sincronizada com o iCloud sobe sozinho).
+async function baixarMeuBackupArquivo(){
+  const resEl = document.getElementById('meu-backup-resultado');
+  resEl.style.display='block';
+  if(typeof window.jspdf==='undefined'){ resEl.textContent = 'Não foi possível carregar o gerador de PDF. Verifique sua conexão e tente novamente.'; return; }
+  if(typeof JSZip==='undefined'){ resEl.textContent = 'Não foi possível carregar o compactador de arquivos (.zip). Verifique sua conexão e tente novamente.'; return; }
+  const dados = montarMeuBackupPessoal();
+  if(!dados.pacientes.length){ resEl.textContent = 'Nenhum prontuário seu foi encontrado para backup.'; return; }
+  const zip = new JSZip();
+  let gerados = 0, falhas = 0;
+  for(const p of dados.pacientes){
+    resEl.textContent = `Gerando PDFs… (${gerados+falhas+1}/${dados.pacientes.length})`;
+    try{
+      const evosOrd = (p.evolucoes||[]).slice().reverse();
+      const texto = montarTextoHistorico(p, evosOrd);
+      const blobPdf = await montarPdfDoc({ texto, assinaturaTexto:'' });
+      const nomeArquivo = `prontuario_${numeroProntuario(p)}_${sanitizeNomeArquivo(p.nome||'paciente')}.pdf`;
+      zip.file(nomeArquivo, blobPdf);
+      gerados++;
+    }catch(e){
+      console.error('Falha ao gerar o prontuário de', p.nome, e);
+      falhas++;
+    }
+  }
+  if(!gerados){ resEl.textContent = 'Não foi possível gerar nenhum prontuário. Veja o console do navegador para detalhes.'; return; }
+  resEl.textContent = 'Compactando arquivo .zip…';
+  const blobZip = await zip.generateAsync({ type:'blob' });
+  const nomeZip = `backup_${sanitizeNomeArquivo(dados.profissional||'meu')}_${new Date().toISOString().slice(0,10)}.zip`;
+  const url = URL.createObjectURL(blobZip);
+  const a = document.createElement('a');
+  a.href = url; a.download = nomeZip;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 10000);
+  resEl.textContent = falhas===0
+    ? `Backup baixado: ${gerados} prontuário(s) em "${nomeZip}". Salve este arquivo onde preferir (ex.: numa pasta do iCloud Drive).`
+    : `Backup baixado parcialmente: ${gerados} prontuário(s) em "${nomeZip}", ${falhas} falharam. Veja o console do navegador para detalhes.`;
+  registrarAuditoria('backup', `Baixou backup pessoal em arquivo .zip (${gerados} prontuário(s), ${falhas} falha(s)).`);
 }
 async function enviarParaGoogleDrive(nomeArquivo, conteudo, mimeType){
   if(!tokenGoogleDrive) throw new Error('Não conectado ao Google Drive.');
