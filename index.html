@@ -6458,13 +6458,9 @@ function gerarDoc(){
   } else {
     textos.push(`DECLARAÇÃO DE COMPARECIMENTO\n${medico} — Hernandarias, Paraguai\n\nPaciente: ${paciente}${idade?' · Idade: '+idade+' anos':''}\nC.I.: ${ci||'—'}\nData do atendimento: ${dataAtend}\n\nDeclaro para os devidos fins que o(a) paciente acima compareceu a esta unidade em ${dataAtend}.${dx?'\n\nCID-10: '+dx:''}\n\n${conteudo||''}`);
   }
-  // O número de controle interno do documento continua sendo contado (serve
-  // para auditoria/estatística), mas não aparece mais no documento impresso —
-  // pedido explícito: aquele espaço é onde o profissional assina, e o número
-  // ali atrapalhava visualmente.
-  proximoNumeroDoc(tipo);
+  const numeroFormatado = proximoNumeroDoc(tipo);
   const enderecoAtual = localStorage.getItem('meuEnderecoProfissional')||'';
-  const assinaturaTexto = `_____________________________\n${medico}\nReg. Prof. N° ${registro}${enderecoAtual?'\n'+enderecoAtual:''}\nFecha: ${dataAtend}`;
+  const assinaturaTexto = `N° ${numeroFormatado}\n_____________________________\n${medico}\nReg. Prof. N° ${registro}${enderecoAtual?'\n'+enderecoAtual:''}\nFecha: ${dataAtend}`;
   // Assinatura e logomarca são sempre as da conta logada no momento, nunca
   // uma global compartilhada — ver "Minha identidade profissional".
   const minhaAssinatura = localStorage.getItem('meuAssinaturaUrl')||'';
