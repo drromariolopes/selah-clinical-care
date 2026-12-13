@@ -3634,22 +3634,56 @@ function atualizarVisibilidadeMeuBackup(){
   } else {
     avisoEl.style.display = 'none';
   }
+  // "Mantenha sempre conectado": se este médico já conectou o Google Drive
+  // alguma vez neste navegador, tenta reconectar sozinho (sem abrir janela
+  // de login) assim que esta tela aparece — e tenta de novo periodicamente,
+  // para cobrir o dia inteiro de atendimentos sem precisar clicar de novo.
+  if(localStorage.getItem('meuBackupDriveAtivo')==='1' && !tokenGoogleDrive){
+    conectarGoogleDrive(true);
+  }
 }
-function conectarGoogleDrive(){
+// silenciosa=true: tentativa automática, sem popup de login — só funciona
+// enquanto o navegador ainda tiver uma sessão Google ativa e a autorização
+// já tiver sido concedida antes; se não der, falha em silêncio (não
+// incomoda o médico com uma janela inesperada). silenciosa=false (clique
+// manual) sempre abre a janela de login quando necessário.
+function conectarGoogleDrive(silenciosa){
   if(!CONFIG_OAUTH.googleDriveClientId) return;
-  if(typeof google === 'undefined' || !google.accounts){ alert('O SDK do Google ainda está carregando — tente novamente em alguns segundos.'); return; }
+  if(typeof google === 'undefined' || !google.accounts){
+    if(!silenciosa) alert('O SDK do Google ainda está carregando — tente novamente em alguns segundos.');
+    return;
+  }
   const client = google.accounts.oauth2.initTokenClient({
     client_id: CONFIG_OAUTH.googleDriveClientId,
     scope: 'https://www.googleapis.com/auth/drive.file',
     callback: (resp)=>{
-      if(resp.error){ alert('Não foi possível conectar ao Google Drive: ' + resp.error); return; }
+      if(resp.error){
+        if(!silenciosa) alert('Não foi possível conectar ao Google Drive: ' + resp.error);
+        return;
+      }
       tokenGoogleDrive = resp.access_token;
       provedorBackupAtivo = 'drive';
-      document.getElementById('meu-backup-status').textContent = 'Conectado ao Google Drive. A partir de agora, o prontuário de cada paciente é enviado automaticamente ao encerrar o atendimento (enquanto esta conexão durar).';
-      registrarAuditoria('backup', 'Conectou o backup pessoal ao Google Drive.');
+      localStorage.setItem('meuBackupDriveAtivo', '1');
+      const statusEl = document.getElementById('meu-backup-status');
+      if(statusEl) statusEl.textContent = 'Conectado ao Google Drive. A partir de agora, o prontuário de cada paciente é enviado automaticamente ao encerrar o atendimento — a conexão se renova sozinha, sem precisar clicar de novo.';
+      registrarAuditoria('backup', (silenciosa?'Reconectou':'Conectou') + ' o backup pessoal ao Google Drive.');
+      agendarRenovacaoGoogleDrive();
     }
   });
-  client.requestAccessToken();
+  client.requestAccessToken(silenciosa ? { prompt: '' } : {});
+}
+// Um token de acesso do Google dura só cerca de 1 hora. Para o médico não
+// precisar clicar em "Conectar" de novo no meio do dia, renova sozinho de
+// tempos em tempos (sempre em silêncio — se a sessão do Google tiver
+// caído, a próxima tentativa silenciosa simplesmente falha sem incomodar,
+// e o botão "Conectar Google Drive" continua disponível para reconectar
+// manualmente a qualquer momento).
+let googleDriveRenovacaoTimer = null;
+function agendarRenovacaoGoogleDrive(){
+  if(googleDriveRenovacaoTimer) clearInterval(googleDriveRenovacaoTimer);
+  googleDriveRenovacaoTimer = setInterval(()=>{
+    if(localStorage.getItem('meuBackupDriveAtivo')==='1') conectarGoogleDrive(true);
+  }, 45*60*1000);
 }
 // Monta só os dados do PRÓPRIO médico logado: pacientes em que ele tem ao
 // menos uma evolução registrada, e seus próprios agendamentos — nunca o
