@@ -1071,13 +1071,16 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
         e envia para uma nuvem pessoal de sua escolha. O SELAH nunca guarda sua senha dessas contas — a autorização é
         feita diretamente com o Google (OAuth), e o app só recebe permissão para gravar arquivos numa
         pasta própria do aplicativo, nunca acesso ao restante da sua conta.
+        Depois de conectar uma vez, todo atendimento que você encerrar (botão "Encerrar atendimento") envia sozinho o
+        prontuário daquele paciente para o Google Drive — sem precisar clicar em nada depois. Essa conexão automática
+        dura algumas horas; se expirar, é só clicar em "Conectar Google Drive" de novo.
       </div>
       <div id="meu-backup-indisponivel" class="meta" style="display:none;margin-bottom:10px;"></div>
       <div class="row" style="flex-wrap:wrap;gap:8px;">
         <button type="button" class="btn small secondary" id="btn-conectar-drive" onclick="conectarGoogleDrive()">Conectar Google Drive</button>
       </div>
       <div id="meu-backup-status" class="meta" style="margin-top:10px;"></div>
-      <button type="button" class="btn small" id="btn-exportar-meu-backup" style="display:none;margin-top:8px;" onclick="exportarMeuBackupPessoal()">Enviar meu backup agora</button>
+      <button type="button" class="btn small" id="btn-exportar-meu-backup" style="margin-top:8px;" onclick="exportarMeuBackupPessoal()">Enviar meu backup agora</button>
       <div style="border-top:1px solid var(--border);margin:14px 0 10px;padding-top:12px;">
         <div class="meta" style="margin-bottom:8px;" data-i18n>Não quer conectar uma conta agora? Baixe um arquivo .zip com todos os seus prontuários em PDF e salve manualmente onde quiser — inclusive numa pasta do iCloud Drive (a Apple não oferece conexão direta como as outras, mas qualquer arquivo salvo numa pasta sincronizada com o iCloud sobe sozinho).</div>
         <button type="button" class="btn small secondary" id="btn-baixar-meu-backup" onclick="baixarMeuBackupArquivo()">Baixar backup agora (arquivo .zip)</button>
@@ -3199,9 +3202,38 @@ function setStatus(id,status){ db.doc('agenda/'+id).update({status}); }
 function encerrarAtendimento(){
   if(agendaIdEmAtendimento){
     setStatus(agendaIdEmAtendimento, 'concluido');
+    backupAutomaticoAposAtendimento(agendaIdEmAtendimento);
     agendaIdEmAtendimento = null;
   }
   irParaAba('agendados');
+}
+// Backup automático (camada 3, pessoal): se o profissional JÁ conectou o
+// Google Drive nesta sessão (botão "Conectar Google Drive" em "Meu Backup
+// Médico"), ao encerrar o atendimento o prontuário do paciente atendido é
+// enviado sozinho ao Drive, sem precisar clicar em nada depois. Não abre
+// nenhuma janela de login por conta própria — se a conexão ainda não foi
+// feita manualmente nesta sessão, simplesmente não faz nada aqui (evita um
+// popup de login surpresa a cada atendimento encerrado).
+async function backupAutomaticoAposAtendimento(agendaId){
+  if(provedorBackupAtivo!=='drive' || !tokenGoogleDrive) return;
+  try{
+    const item = agendaTodos.find(a=>a.id===agendaId);
+    if(!item || !item.paciente) return;
+    const nomeAlvo = item.paciente.trim().toLowerCase();
+    const idPac = Object.keys(patients).find(k=> (patients[k].nome||'').trim().toLowerCase()===nomeAlvo);
+    if(!idPac) return;
+    const p = Object.assign({id:idPac}, patients[idPac]);
+    const evosOrd = (p.evolucoes||[]).slice().reverse();
+    const texto = montarTextoHistorico(p, evosOrd);
+    const blobPdf = await montarPdfDoc({ texto, assinaturaTexto:'' });
+    const nomeArquivo = `prontuario_${numeroProntuario(p)}_${sanitizeNomeArquivo(p.nome||'paciente')}_${new Date().toISOString().slice(0,10)}.pdf`;
+    await enviarParaGoogleDrive(nomeArquivo, blobPdf, 'application/pdf');
+    registrarAuditoria('backup', `Backup automático enviado ao Google Drive após encerrar o atendimento de ${p.nome||'paciente'}.`);
+    const statusEl = document.getElementById('meu-backup-status');
+    if(statusEl) statusEl.textContent = `Conectado ao Google Drive. Último backup automático: ${p.nome||'paciente'} (${new Date().toLocaleString('pt-BR')}).`;
+  }catch(e){
+    console.error('Falha no backup automático após encerrar atendimento:', e);
+  }
 }
 // Exclusão de agendamento é SUAVE (vai para a Lixeira), não apaga o
 // documento de verdade — protege contra exclusão acidental (camada 1 do
@@ -3613,8 +3645,7 @@ function conectarGoogleDrive(){
       if(resp.error){ alert('Não foi possível conectar ao Google Drive: ' + resp.error); return; }
       tokenGoogleDrive = resp.access_token;
       provedorBackupAtivo = 'drive';
-      document.getElementById('meu-backup-status').textContent = 'Conectado ao Google Drive.';
-      document.getElementById('btn-exportar-meu-backup').style.display = 'inline-block';
+      document.getElementById('meu-backup-status').textContent = 'Conectado ao Google Drive. A partir de agora, o prontuário de cada paciente é enviado automaticamente ao encerrar o atendimento (enquanto esta conexão durar).';
       registrarAuditoria('backup', 'Conectou o backup pessoal ao Google Drive.');
     }
   });
