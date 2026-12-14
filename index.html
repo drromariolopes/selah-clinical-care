@@ -667,7 +667,15 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
           </div>
           <div class="meta" style="font-size:.78rem;" data-i18n>Lista de verificação própria deste aplicativo — não é o MDQ (Mood Disorder Questionnaire), que é protegido por direitos autorais e exige permissão da DBSA/University of Texas Southwestern para reprodução.</div>
 
-          <div class="field"><label data-i18n>Hipótese diagnóstica complementar (CID-11)</label><input id="pac-cid11" data-i18n-ph placeholder="Ex: 6A70 Transtorno depressivo..." oninput="agendarSalvarRascunho()"></div>
+          <div class="field">
+            <label data-i18n>Hipótese diagnóstica complementar (CID-11)</label>
+            <input id="pac-cid11" data-i18n-ph placeholder="Ex: 6A70 Transtorno depressivo..." oninput="agendarSalvarRascunho()">
+            <div style="margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn small secondary" onclick="pesquisarCid11Oms()" data-i18n>🔎 Pesquisar CID-11 (site oficial da OMS)</button>
+              <button type="button" class="btn small secondary" onclick="pesquisarCid11Google()" data-i18n>🔎 Pesquisar no Google</button>
+            </div>
+            <div class="meta" data-i18n style="margin-top:4px;">A pesquisa abre em uma nova aba usando o texto digitado acima (ou, se vazio, uma busca geral pela CID-11). O código e a descrição encontrados devem ser copiados manualmente para o campo acima.</div>
+          </div>
           <div class="field"><label data-i18n>Plano terapêutico</label><textarea id="pac-plano-terapeutico" data-i18n-ph placeholder="Farmacológico, psicoterapia, encaminhamentos, orientações..." oninput="agendarSalvarRascunho()"></textarea></div>
         </div>
       </div>
@@ -1614,6 +1622,9 @@ const DICIONARIO_ES = {
   "Nenhum": "Ninguno",
   "Lista de verificação própria deste aplicativo — não é o MDQ (Mood Disorder Questionnaire), que é protegido por direitos autorais e exige permissão da DBSA/University of Texas Southwestern para reprodução.": "Lista de verificación propia de esta aplicación — no es el MDQ (Mood Disorder Questionnaire), que está protegido por derechos de autor y requiere permiso de la DBSA/University of Texas Southwestern para su reproducción.",
   "Hipótese diagnóstica complementar (CID-11)": "Hipótesis diagnóstica complementaria (CIE-11)",
+  "🔎 Pesquisar CID-11 (site oficial da OMS)": "🔎 Buscar CIE-11 (sitio oficial de la OMS)",
+  "🔎 Pesquisar no Google": "🔎 Buscar en Google",
+  "A pesquisa abre em uma nova aba usando o texto digitado acima (ou, se vazio, uma busca geral pela CID-11). O código e a descrição encontrados devem ser copiados manualmente para o campo acima.": "La búsqueda se abre en una nueva pestaña usando el texto escrito arriba (o, si está vacío, una búsqueda general de la CIE-11). El código y la descripción encontrados deben copiarse manualmente al campo de arriba.",
   "Plano terapêutico": "Plan terapéutico",
   "Esqueci minha senha": "Olvidé mi contraseña",
   "Estado civil": "Estado civil",
@@ -4853,6 +4864,26 @@ function renderExamesSolicitar(){
   renderExamesSelecionadosList();
 }
 let cidSelecionados=[];
+// A CID-11 ainda não tem, aqui, um catálogo estruturado de códigos como o da
+// CID-10 (CID10.js): o "Guia de Referência da CID-11" da OMS é um manual de
+// regras de codificação, não uma lista pronta de código+descrição, e a
+// listagem completa e oficial dos mais de 17 mil códigos só existe na
+// ferramenta on-line da própria OMS (icd.who.int) ou em sua API — não é
+// apropriado reproduzir esse conteúdo aqui. Por isso, o campo de CID-11
+// continua sendo de digitação livre (abaixo), com dois atalhos de pesquisa
+// em nova aba para ajudar a localizar o código certo.
+function pesquisarCid11Oms(){
+  const termo=(document.getElementById('pac-cid11').value||'').trim();
+  // Navegador oficial da CID-11 (OMS), em português. Não é possível pré-
+  // preencher a busca por URL de forma confiável nessa ferramenta, então
+  // abrimos o navegador e o termo digitado fica disponível para copiar/colar.
+  window.open('https://icd.who.int/browse11/l-m/pt', '_blank', 'noopener');
+}
+function pesquisarCid11Google(){
+  const termo=(document.getElementById('pac-cid11').value||'').trim();
+  const q=encodeURIComponent((termo? termo+' ' : '')+'CID-11 código OMS');
+  window.open('https://www.google.com/search?q='+q, '_blank', 'noopener');
+}
 // Carregamento sob demanda do cid10.js (941KB) — só baixa quando o usuário
 // realmente usa a busca de CID-10/CIE-10, em vez de sempre no carregamento da página.
 let cid10Carregado=(typeof CID10!=='undefined'), cid10Carregando=null;
