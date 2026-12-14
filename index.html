@@ -3662,18 +3662,24 @@ function atualizarVisibilidadeMeuBackup(){
   } else {
     avisoEl.style.display = 'none';
   }
-  // Reconexão automática ao abrir/logar foi removida: em navegadores que
-  // bloqueiam cookies de terceiros (ex: Brave), a tentativa "silenciosa"
-  // de reconectar ao Google Drive acaba abrindo a tela de escolha de conta
-  // mesmo assim — ou seja, não é silenciosa de verdade e incomoda o
-  // médico a cada login. Agora a conexão com o Google Drive só é feita
-  // quando o médico clica manualmente em "Conectar Google Drive"; depois
-  // de conectado nesta sessão, a renovação automática a cada 45 minutos
-  // (agendarRenovacaoGoogleDrive) continua funcionando normalmente,
-  // porque reaproveita o consentimento já dado nesta mesma aba.
+  // O Google só entrega, direto do navegador (sem servidor por trás), um
+  // token de acesso válido por ~1h, sem token de renovação permanente —
+  // por isso não existe "conectar uma vez e nunca mais pedir" sem um
+  // backend guardando essa renovação (fora do escopo do plano gratuito).
+  // Meio-termo escolhido: tentar reconectar sozinho (silenciosamente) no
+  // máximo 1x por dia — não mais a cada login/sessão como antes. Se essa
+  // tentativa diária precisar mesmo assim mostrar a tela de escolha de
+  // conta (alguns navegadores, como o Brave, não permitem reconexão 100%
+  // silenciosa), ao menos isso só acontece uma vez por dia, não sempre.
   if(localStorage.getItem('meuBackupDriveAtivo')==='1' && !tokenGoogleDrive){
+    const hoje = new Date().toISOString().slice(0,10);
     const statusEl = document.getElementById('meu-backup-status');
-    if(statusEl) statusEl.textContent = 'Backup no Google Drive estava ativo — clique em "Conectar Google Drive" para retomar nesta sessão.';
+    if(localStorage.getItem('meuBackupDriveUltimaTentativa')!==hoje){
+      localStorage.setItem('meuBackupDriveUltimaTentativa', hoje);
+      conectarGoogleDrive(true);
+    } else if(statusEl){
+      statusEl.textContent = 'Backup no Google Drive estava ativo — clique em "Conectar Google Drive" para retomar nesta sessão.';
+    }
   }
 }
 // silenciosa=true: tentativa automática, sem popup de login — só funciona
