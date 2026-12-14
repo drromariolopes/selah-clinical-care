@@ -521,6 +521,7 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
     </div>
     <div class="card" id="pac-detail" style="display:none;">
       <div id="pac-info"></div>
+      <button type="button" class="btn small" data-i18n onclick="abrirVerProntuario()" style="margin-bottom:10px;">Ver prontuário completo</button>
       <div id="outro-profissional-aviso" style="display:none;margin-bottom:10px;padding:9px 11px;border-radius:9px;background:var(--accent);color:var(--primary);font-size:.82rem;"></div>
 
       <div class="clinico-only">
@@ -1676,6 +1677,7 @@ const DICIONARIO_ES = {
   "Urgente": "Urgente",
   "Usuário": "Usuario",
   "Usuário (sem espaços)": "Usuario (sin espacios)",
+  "Ver prontuário completo": "Ver historia clínica completa",
   "Anexar exame em PDF (preenche automaticamente)": "Adjuntar examen en PDF (completa automáticamente)",
   "Funciona com PDFs digitais (mais rápido e confiável) e também com exames escaneados ou fotografados, usando leitura por OCR no próprio navegador — pode ser mais lento e menos preciso. Sempre confira os valores preenchidos antes de salvar — a leitura automática pode errar.": "Funciona con PDFs digitales (más rápido y confiable) y también con exámenes escaneados o fotografiados, usando lectura por OCR en el propio navegador — puede ser más lento y menos preciso. Siempre revise los valores completados antes de guardar — la lectura automática puede fallar.",
   "Valores de laboratório": "Valores de laboratorio",
@@ -6815,9 +6817,20 @@ function montarTextoHistorico(p, evosOrd){
     linhas.push('ALERGIAS: '+p.alergias.map(a=>a.substancia+(a.reacao?' — '+a.reacao:'')+(a.gravidade?' ('+a.gravidade+')':'')).join('; '));
   }
   if((p.medicamentosAtuais||[]).length){
-    linhas.push('Medicamentos em uso: '+p.medicamentosAtuais.map(m=>m.nome+(m.dose?' — '+m.dose:'')).join('; '));
+    linhas.push('MEDICAMENTOS PRESCRITOS / EM USO: '+p.medicamentosAtuais.map(m=>m.nome+(m.dose?' — '+m.dose:'')).join('; '));
   }
   linhas.push('Emitido em: '+new Date().toLocaleDateString('pt-BR'));
+  linhas.push('');
+  // Lista consolidada de exames anexados (todas as consultas), do mais recente
+  // para o mais antigo — evosOrd já vem nessa ordem (mais recente primeiro).
+  const todosAnexos=[];
+  evosOrd.forEach(e=>{ (e.anexos||[]).forEach(a=> todosAnexos.push({data:e.data, nome:a.nome})); });
+  linhas.push('EXAMES ANEXADOS (mais recente → mais antigo):');
+  if(todosAnexos.length){
+    todosAnexos.forEach(a=> linhas.push('- '+a.data+': '+a.nome));
+  } else {
+    linhas.push('Nenhum exame anexado até o momento.');
+  }
   linhas.push('');
   linhas.push('----------------------------------------');
   if(!evosOrd.length){
@@ -6830,6 +6843,7 @@ function montarTextoHistorico(p, evosOrd){
       if(e.sinaisVitais) linhas.push('Sinais vitais: '+e.sinaisVitais);
       if(e.anamnese) linhas.push('Anamnese/Exame físico: '+e.anamnese);
       if(e.laboratorio) linhas.push('Resultado de exames: '+e.laboratorio);
+      if(e.anexos&&e.anexos.length) linhas.push('Exames anexados nesta consulta: '+e.anexos.map(a=>a.nome).join('; '));
       if(e.imagem) linhas.push('Exames de imagem: '+e.imagem);
       if(e.examesImagem&&e.examesImagem.length) linhas.push('Central de Diagnóstico por Imagem: '+e.examesImagem.map(x=>x.nome+(IMG_TIPO_LABEL[x.tipo]?' ('+IMG_TIPO_LABEL[x.tipo]+')':'')).join('; '));
       if(e.diagnosticos&&e.diagnosticos.length) linhas.push('CID-10: '+e.diagnosticos.map(d=>d.codigo+' — '+d.descricao).join('; '));
@@ -6839,6 +6853,19 @@ function montarTextoHistorico(p, evosOrd){
     });
   }
   return linhas.join('\n');
+}
+// Botão "Ver prontuário completo" (topo da aba Prontuário, logo após selecionar
+// o paciente) — mostra o mesmo relatório completo (evolução, sinais vitais,
+// exames anexados e medicamentos prescritos) de qualquer paciente cadastrado,
+// abrindo/expandindo a seção "Histórico em PDF" e rolando até ela.
+function abrirVerProntuario(){
+  if(!selectedPacId){ alert('Selecione um paciente primeiro.'); return; }
+  SECOES_MINIMIZADAS.delete('sec-historico');
+  localStorage.setItem('secoesMinimizadas', JSON.stringify([...SECOES_MINIMIZADAS]));
+  aplicarEstadoSecao('sec-historico');
+  gerarHistoricoPDF();
+  const box=document.getElementById('historico-preview-box');
+  if(box) box.scrollIntoView({behavior:'smooth', block:'start'});
 }
 let ultimoHistoricoDoc=null;
 function gerarHistoricoPDF(){
