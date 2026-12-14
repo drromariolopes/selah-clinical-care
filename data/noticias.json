@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-13T07:54:37.450Z",
+  "atualizadoEm": "2026-12-14T08:15:20.218Z",
   "oficiais": [
     {
       "titulo": "La OPS pide reforzar la vacunación ante la expansión de la fiebre amarilla hacia nuevas zonas de las Américas",
@@ -105,6 +105,12 @@
       "nome": "Medicina de Emergência",
       "itens": [
         {
+          "titulo": "High-flow nasal cannula versus conventional oxygen therapy in acute respiratory failure: An updated systematic review and meta-analysis of randomized controlled trials.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43172284/",
+          "fonte": "PubMed · Medicine",
+          "data": "2026 Dec 11"
+        },
+        {
           "titulo": "An update on emergency management of diabetic ketoacidosis (DKA) among children and adolescent.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43168026/",
           "fonte": "PubMed · JPMA. The Journal of the Pakistan Medical Association",
@@ -133,12 +139,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43147917/",
           "fonte": "PubMed · Circulation",
           "data": "2026 Dec 8"
-        },
-        {
-          "titulo": "[Evolution of the concept of mechanical power in mechanical ventilation for ARDS: from a static monitoring metric to dynamic respiratory physiological assessment].",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43144866/",
-          "fonte": "PubMed · Zhonghua jie he he hu xi za zhi = Zhonghua jiehe he huxi zazhi = Chinese journal of tuberculosis and respiratory diseases",
-          "data": "2026 Dec 12"
         }
       ]
     },
@@ -187,40 +187,40 @@
       "nome": "Cirurgia",
       "itens": [
         {
-          "titulo": "Efficacy of magnesium sulphate as an adjuvant for spinal anaesthesia in caesarean sections: A systematic review & meta-analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43168028/",
-          "fonte": "PubMed · JPMA. The Journal of the Pakistan Medical Association",
-          "data": "2026 Oct"
+          "titulo": "Cephalomedullary Nailing for the Treatment of Trochanteric Femur Fractures With Special Reference to Anteromedial Cortical Support Reduction: Technical Tips to Improve Postoperative Stability and Clinical Outcomes.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43172680/",
+          "fonte": "PubMed · Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+          "data": "2026 Dec 1"
         },
         {
-          "titulo": "Triglyceride glucose index can predict the risk of contrast-induced nephropathy undergoing percutaneous coronary intervention: A systematic review and meta-analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43168027/",
-          "fonte": "PubMed · JPMA. The Journal of the Pakistan Medical Association",
-          "data": "2026 Oct"
+          "titulo": "Assessing the Effects of Preoperative Optimization Using GLP-1 Agonists on Perioperative Outcomes After Spinal Surgery: A Systematic Review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43172671/",
+          "fonte": "PubMed · Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
+          "data": "2026 Dec 1"
         },
         {
-          "titulo": "Laparoscopic one-stage operation for completely perforated choledochal cyst: two cases report and review of the literature.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43167895/",
-          "fonte": "PubMed · Journal of medical case reports",
-          "data": "2026 Sep 22"
+          "titulo": "Preoperative CT recognition of perforated Meckel's diverticulitis in an elderly patient: A case report and review of recent literature on elderly patients.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43172282/",
+          "fonte": "PubMed · Medicine",
+          "data": "2026 Dec 11"
         },
         {
-          "titulo": "Beyond recanalization: integrating neuroimaging, cytoprotection and endovascular strategies in acute ischemic stroke.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43167872/",
-          "fonte": "PubMed · Journal of translational medicine",
-          "data": "2026 Sep 21"
+          "titulo": "Pregnancy despite an intact septate hymen after non-penetrative intercourse: A case report with literature review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43172280/",
+          "fonte": "PubMed · Medicine",
+          "data": "2026 Dec 11"
         },
         {
-          "titulo": "Short term clinical outcomes associated with ticagrelor + aspirin versus clopidogrel + aspirin following endovascular therapy for un-ruptured cerebral aneurysm: a meta-analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43167681/",
-          "fonte": "PubMed · BMC neurology",
-          "data": "2026 Sep 22"
+          "titulo": "Endovascular stent graft repair for traumatic peripheral artery injury in a critically Ill patient: A case report and review of the literature.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43172278/",
+          "fonte": "PubMed · Medicine",
+          "data": "2026 Dec 11"
         },
         {
-          "titulo": "Risk-stratified versus standard-duration dual antiplatelet therapy after percutaneous coronary intervention: a systematic review and critical appraisal of prospective evidence.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43167602/",
-          "fonte": "PubMed · BMC cardiovascular disorders",
-          "data": "2026 Sep 21"
+          "titulo": "Extracorporeal membrane oxygenation and blood purification treat cardiogenic shock due to diphenhydramine overdose: A case report and literature review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43172264/",
+          "fonte": "PubMed · Medicine",
+          "data": "2026 Dec 11"
         }
       ]
     },
@@ -269,6 +269,12 @@
       "nome": "Psiquiatria e Saúde Mental",
       "itens": [
         {
+          "titulo": "Künstliche Intelligenz in der Schweizer Psychotherapielandschaft: Eine Umfrage und narrative Einordnung / Artificial Intelligence in the Swiss Psychotherapy Landscape: A Survey and Narrative Overview.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43168388/",
+          "fonte": "PubMed · Zeitschrift fur Psychosomatische Medizin und Psychotherapie",
+          "data": "2026 Dec"
+        },
+        {
           "titulo": "Medical Assistance in Dying (MAiD) on primary psychiatric grounds: Legislation, clinical practice, and lessons learned across European Psychiatric Association (EPA) member states.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43156188/",
           "fonte": "PubMed · European psychiatry : the journal of the Association of European Psychiatrists",
@@ -297,12 +303,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43138478/",
           "fonte": "PubMed · Pediatric annals",
           "data": "2026 Dec"
-        },
-        {
-          "titulo": "Sexual and Reproductive Health Care for Youth Involved in the Juvenile Legal System: Special Considerations Across Community Clinical Touchpoints.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43138474/",
-          "fonte": "PubMed · Pediatric annals",
-          "data": "2026 Dec"
         }
       ]
     },
@@ -310,46 +310,52 @@
       "nome": "Clínica Médica",
       "itens": [
         {
+          "titulo": "Translation of Artificial Intelligence in Colonoscopy.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43171328/",
+          "fonte": "PubMed · Digestion",
+          "data": "2026 Dec 10"
+        },
+        {
+          "titulo": "The use of virtual care in classical hematology to overcome geographic and resource limitations.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43171206/",
+          "fonte": "PubMed · Hematology. American Society of Hematology. Education Program",
+          "data": "2026 Dec 11"
+        },
+        {
+          "titulo": "Building hematology capacity globally.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43171185/",
+          "fonte": "PubMed · Hematology. American Society of Hematology. Education Program",
+          "data": "2026 Dec 11"
+        },
+        {
+          "titulo": "The future of artificial intelligence in hematology: harnessing large language models for learning and practice.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43171183/",
+          "fonte": "PubMed · Hematology. American Society of Hematology. Education Program",
+          "data": "2026 Dec 11"
+        },
+        {
+          "titulo": "2026 ACC/AHA/AAFP/AANP/ACCP/ACOG/AMA/ASPC/PCNA Guideline on the Primary Prevention of Cardiovascular Disease: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43170459/",
+          "fonte": "PubMed · Journal of the American College of Cardiology",
+          "data": "2026 Dec 10"
+        },
+        {
           "titulo": "Integrated systems from small molecule modulators to next generation cell engineering: the emerging frontier in immuno oncology.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43167869/",
           "fonte": "PubMed · Cell communication and signaling : CCS",
           "data": "2026 Sep 15"
-        },
-        {
-          "titulo": "Central Nervous System Cancers, Version 4.2026, NCCN Clinical Practice Guidelines In Oncology.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43165961/",
-          "fonte": "PubMed · Journal of the National Comprehensive Cancer Network : JNCCN",
-          "data": "2026 Dec"
-        },
-        {
-          "titulo": "Use of machine learning and natural language processing in oncology palliative care: a scoping review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43165015/",
-          "fonte": "PubMed · Supportive care in cancer : official journal of the Multinational Association of Supportive Care in Cancer",
-          "data": "2026 Dec 10"
-        },
-        {
-          "titulo": "Generative artificial intelligence and large language models across neuro-oncology clinical workflows: a systematic review of applications, validation, and implementation readiness.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43155263/",
-          "fonte": "PubMed · Journal of neuro-oncology",
-          "data": "2026 Dec 9"
-        },
-        {
-          "titulo": "Mapping the GLP-1 receptor agonist-female reproductive endocrinology research landscape: a bibliometric analysis of emerging trends and translational frontiers.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43151106/",
-          "fonte": "PubMed · Frontiers in endocrinology",
-          "data": "2026"
-        },
-        {
-          "titulo": "Semaglutide for MASLD in Japan: expert consensus and clinical algorithms from a hepatology Delphi panel.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43145531/",
-          "fonte": "PubMed · Expert review of gastroenterology & hepatology",
-          "data": "2026 Oct"
         }
       ]
     },
     "outras": {
       "nome": "Outras Áreas da Medicina",
       "itens": [
+        {
+          "titulo": "AMIB Guidelines on circulatory shock: evaluation, monitoring, and hemodynamic assessment.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43171626/",
+          "fonte": "PubMed · Critical care science",
+          "data": "2026"
+        },
         {
           "titulo": "2026 ESAIC consensus document: end of life care, palliative medicine, and the anaesthetist. Paper 1: an ethical overview: In collaboration with the European Geriatric Medicine Society.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43138618/",
@@ -379,12 +385,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43006798/",
           "fonte": "PubMed · Gynecological endocrinology : the official journal of the International Society of Gynecological Endocrinology",
           "data": "2026 Dec 31"
-        },
-        {
-          "titulo": "European Guidelines on Multidisciplinary Management of Obstructed Defecation Syndrome-ESCP, UEG, ESGAR, EAGEN, ESGENA, ESNM and ESPCG.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/42993906/",
-          "fonte": "PubMed · United European gastroenterology journal",
-          "data": "2026 Nov"
         }
       ]
     }
