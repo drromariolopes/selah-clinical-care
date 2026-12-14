@@ -6022,7 +6022,7 @@ function renderAnexosPendentes(){
   if(!el) return;
   el.innerHTML = anexosPendentes.length ? anexosPendentes.map((a,i)=>`<span class="badge" style="margin:2px 4px 2px 0;"><a href="${esc(a.url)}" target="_blank" rel="noopener" style="color:inherit;">${esc(a.nome)}</a> <a href="#" onclick="removeAnexoPendente(${i});return false;" style="color:var(--danger);text-decoration:none;">✕</a></span>`).join('') : '';
 }
-function removeAnexoPendente(i){ anexosPendentes.splice(i,1); renderAnexosPendentes(); }
+function removeAnexoPendente(i){ anexosPendentes.splice(i,1); renderAnexosPendentes(); agendarSalvarRascunho(); }
 async function anexarArquivo(){
   const input=document.getElementById('anexo-file');
   const statusEl=document.getElementById('anexo-status');
@@ -6044,6 +6044,7 @@ async function anexarArquivo(){
     const url = await ref.getDownloadURL();
     anexosPendentes.push({ nome: arquivo.name, url, path });
     renderAnexosPendentes();
+    agendarSalvarRascunho();
     statusEl.style.display='none';
   }catch(e){
     console.error(e);
@@ -6128,7 +6129,8 @@ function coletarRascunho(){
     cid: cidSelecionados.slice(),
     examesImagem: imgExamesSelecionados.slice(),
     escalas: escalasColetadas.slice(),
-    psiquiatria: coletarPsiquiatria()
+    psiquiatria: coletarPsiquiatria(),
+    anexosPendentes: anexosPendentes.slice()
   };
 }
 function agendarSalvarRascunho(){
@@ -6196,6 +6198,8 @@ function carregarRascunho(p){
   document.getElementById('vs-peso').value=v.peso||'';
   document.getElementById('vs-altura').value=v.altura||'';
   calcIMCevo();
+  anexosPendentes=(r.anexosPendentes||[]).slice();
+  renderAnexosPendentes();
 }
 function aplicarBloqueioRascunho(p){
   const meuNome=(document.getElementById('meuNome').value||'').trim();
@@ -6211,7 +6215,7 @@ function aplicarBloqueioRascunho(p){
     aviso.style.display='none'; aviso.textContent='';
   }
   ['pac-anamnese','pac-imagem','vs-pa-sist','vs-pa-diast','vs-fc','vs-fr','vs-temp','vs-spo2','vs-peso','vs-altura','cid-search','img-search',
-   'psiq-hda','psiq-antpessoal','psiq-antfam','psiq-psicossocial','eem-aparencia','eem-consciencia','eem-orientacao','eem-memoria','eem-humor','eem-afeto','eem-pensamento-curso','eem-pensamento-conteudo','eem-sensopercepcao','eem-psicomotricidade','eem-insight','eem-juizo','eem-obs','risco-nivel','risco-detalhes','pac-cid11','pac-plano-terapeutico'].forEach(id=>{
+   'psiq-hda','psiq-antpessoal','psiq-antfam','psiq-psicossocial','eem-aparencia','eem-consciencia','eem-orientacao','eem-memoria','eem-humor','eem-afeto','eem-pensamento-curso','eem-pensamento-conteudo','eem-sensopercepcao','eem-psicomotricidade','eem-insight','eem-juizo','eem-obs','risco-nivel','risco-detalhes','pac-cid11','pac-plano-terapeutico','anexo-file','exame-pdf-file'].forEach(id=>{
     const el=document.getElementById(id); if(el) el.disabled=rascunhoBloqueado;
   });
   ['btn-escala-phq9','btn-escala-gad7','btn-escala-auditc','btn-escala-auditcompleto','btn-escala-pcl5','btn-escala-asrs6','btn-escala-whodas12','btn-escala-asq','btn-escala-psc17','btn-add-evolucao'].forEach(id=>{ const el=document.getElementById(id); if(el) el.disabled=rascunhoBloqueado; });
