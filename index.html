@@ -677,6 +677,12 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
           <button type="button" class="btn small secondary sec-toggle" id="sec-laboratorio-toggle" onclick="toggleSecao('sec-laboratorio')"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg> Minimizar</button>
         </div>
         <div id="sec-laboratorio">
+          <div style="border:1px dashed var(--border);border-radius:8px;padding:8px;margin-bottom:10px;background:var(--bg-soft,rgba(0,0,0,.02));">
+            <label data-i18n style="display:block;font-weight:600;margin-bottom:4px;">Anexar exame em PDF (preenche automaticamente)</label>
+            <input type="file" id="exame-pdf-file" accept="application/pdf" onchange="lerPdfExameEPreencher()">
+            <div id="exame-pdf-status" class="meta" style="display:none;margin-top:6px;"></div>
+            <div class="meta" data-i18n style="margin-top:4px;">Funciona para PDFs digitais (gerados pelo próprio laboratório). Não funciona em exames escaneados ou fotografados (sem OCR). Sempre confira os valores preenchidos antes de salvar — a leitura automática pode errar.</div>
+          </div>
           <input id="lab-search" placeholder="Buscar exame (ex: glicose, TSH, hemograma)" data-i18n-ph oninput="renderLabList()" style="margin-bottom:6px;">
           <a href="#" data-i18n onclick="document.getElementById('lab-search').value='hemograma'; renderLabList(); return false;" style="display:inline-block;color:var(--primary);font-size:.82rem;margin-bottom:8px;">Ver hemograma completo (todos os campos)</a>
           <div class="lab-list" id="lab-list"></div>
@@ -1271,6 +1277,11 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<!-- pdf.js: lê o texto de um PDF de exame diretamente no navegador do profissional,
+     sem enviar o arquivo a nenhum servidor — usado apenas para tentar preencher
+     automaticamente os valores de laboratório a partir de um PDF digital (não
+     funciona em exames escaneados/fotografados, que não têm texto embutido). -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
@@ -4522,6 +4533,161 @@ function selectPaciente(){
 }
 const EXAMES=[['Hemácias (eritrócitos)','Hemograma','milhões/mm³','Série Vermelha'],['Hemoglobina','Hemograma','g/dL','Série Vermelha'],['Hematócrito','Hemograma','%','Série Vermelha'],['VCM','Hemograma','fL','Série Vermelha'],['HCM','Hemograma','pg','Série Vermelha'],['CHCM','Hemograma','g/dL','Série Vermelha'],['RDW','Hemograma','%','Série Vermelha'],['Leucócitos totais','Hemograma','/mm³','Série Branca'],['Neutrófilos segmentados','Hemograma','% ou /mm³','Série Branca'],['Bastões','Hemograma','%','Série Branca'],['Eosinófilos','Hemograma','%','Série Branca'],['Basófilos','Hemograma','%','Série Branca'],['Linfócitos','Hemograma','%','Série Branca'],['Monócitos','Hemograma','%','Série Branca'],['Plaquetas','Hemograma','/mm³','Plaquetas'],['VPM (Volume Plaquetário Médio)','Hemograma','fL','Plaquetas'],['Reticulócitos','Sangue','% e contagem absoluta'],['VHS','Sangue','mm/h'],['Proteína C reativa (PCR)','Sangue','mg/L ou mg/dL'],['Procalcitonina','Sangue','ng/mL'],['Ferritina','Sangue','ng/mL ou µg/L'],['Ferro sérico','Sangue','µg/dL ou µmol/L'],['Transferrina','Sangue','mg/dL'],['Capacidade total de ligação do ferro (TIBC)','Sangue','µg/dL'],['Índice de saturação da transferrina','Sangue','%'],['TP (Tempo de Protrombina)','TP/INR','segundos'],['INR','TP/INR','razão'],['TTPa','Sangue','segundos'],['Fibrinogênio','Sangue','mg/dL ou g/L'],['D-dímero','Sangue','ng/mL FEU ou DDU'],['Glicose em jejum','Sangue','mg/dL ou mmol/L'],['Hemoglobina glicada (HbA1c)','Sangue','% ou mmol/mol'],['Insulina','Sangue','µUI/mL ou pmol/L'],['Peptídeo C','Sangue','ng/mL ou nmol/L'],['Ureia','Sangue','mg/dL ou mmol/L'],['Creatinina','Sangue','mg/dL ou µmol/L'],['eTFG (CKD-EPI)','Sangue/dado calculado','mL/min/1,73 m²'],['Ácido úrico','Sangue','mg/dL ou µmol/L'],['Colesterol total','Sangue','mg/dL ou mmol/L'],['HDL-colesterol','Sangue','mg/dL ou mmol/L'],['LDL-colesterol','Sangue','mg/dL ou mmol/L'],['Triglicerídeos','Sangue','mg/dL ou mmol/L'],['Sódio','Sangue','mmol/L ou mEq/L'],['Potássio','Sangue','mmol/L ou mEq/L'],['Cloro','Sangue','mmol/L ou mEq/L'],['Cálcio total','Sangue','mg/dL ou mmol/L'],['Cálcio ionizado','Sangue','mmol/L'],['Magnésio','Sangue','mg/dL ou mmol/L'],['Fósforo','Sangue','mg/dL ou mmol/L'],['Albumina','Sangue','g/dL ou g/L'],['Proteínas totais','Sangue','g/dL ou g/L'],['AST/TGO','Sangue','U/L'],['ALT/TGP','Sangue','U/L'],['GGT','Sangue','U/L'],['Fosfatase alcalina','Sangue','U/L'],['Bilirrubina total','Bilirrubina — Frações','mg/dL'],['Bilirrubina direta','Bilirrubina — Frações','mg/dL'],['Bilirrubina indireta','Bilirrubina — Frações','mg/dL'],['LDH','Sangue','U/L'],['CK total','Sangue','U/L'],['CK-MB','Sangue','ng/mL ou U/L'],['Troponina I ou T de alta sensibilidade','Sangue','ng/L ou unidade do ensaio'],['BNP/NT-proBNP','Sangue','pg/mL ou ng/L'],['HIV 1/2 Ag/Ac','Sangue','Índice/qualitativo'],['HBsAg','Sangue','Qualitativo'],['Anti-HBs','Sangue','mUI/mL'],['Anti-HBc total','Sangue','Qualitativo'],['Anti-HCV','Sangue','Qualitativo'],['VDRL/RPR','Sangue','Título'],['Dengue NS1','Sangue','Qualitativo'],['Dengue IgM/IgG','Sangue','Qualitativo/índice'],['COVID-19 PCR/NAAT','Swab respiratório','Qualitativo'],['Influenza A/B','Swab respiratório','Qualitativo'],['Densidade urinária','EAS — Urina tipo I','—'],['pH urinário','EAS — Urina tipo I','—'],['Proteínas (urina)','EAS — Urina tipo I','mg/dL'],['Glicose (urina)','EAS — Urina tipo I','mg/dL'],['Cetonas (urina)','EAS — Urina tipo I','—'],['Sangue/Hemoglobina (urina)','EAS — Urina tipo I','—'],['Nitrito','EAS — Urina tipo I','—'],['Leucócitos (urina)','EAS — Urina tipo I','/campo'],['Hemácias (urina)','EAS — Urina tipo I','/campo'],['Sedimento (cilindros, cristais, células)','EAS — Urina tipo I','descrição'],['Contagem de colônias (UFC/mL)','Urocultura','UFC/mL'],['Agente identificado / Antibiograma','Urocultura','descrição'],['Relação albumina/creatinina urinária (RAC)','Urina','mg/g ou mg/mmol'],['Proteinúria de 24 horas','Urina','mg/24 h ou g/24 h'],['Creatinina urinária','Urina','mg/dL ou mg/24 h'],['Clearance de creatinina','Sangue e urina','mL/min'],['Beta-hCG urinário','Urina','Qualitativo'],['Osmolalidade urinária','Urina','mOsm/kg'],['TSH','Sangue','µUI/mL ou mUI/L'],['T4 livre','Sangue','ng/dL ou pmol/L'],['T4 total','Sangue','µg/dL ou nmol/L'],['T3 livre','Sangue','pg/mL ou pmol/L'],['Anti-TPO','Sangue','UI/mL'],['Anti-tireoglobulina','Sangue','UI/mL'],['Cortisol','Sangue','µg/dL ou nmol/L'],['ACTH','Sangue','pg/mL ou pmol/L'],['Testosterona total','Sangue','ng/dL ou nmol/L'],['Testosterona livre','Sangue','pg/mL ou pmol/L'],['SHBG','Sangue','nmol/L'],['Estradiol (E2)','Sangue','pg/mL ou pmol/L'],['Progesterona','Sangue','ng/mL ou nmol/L'],['FSH','Sangue','mUI/mL ou UI/L'],['LH','Sangue','mUI/mL ou UI/L'],['Prolactina','Sangue','ng/mL ou mUI/L'],['PTH intacto','Sangue','pg/mL ou pmol/L'],['Aldosterona','Sangue','ng/dL ou pmol/L'],['Renina','Sangue','ng/mL/h ou mUI/L'],['IGF-1','Sangue','ng/mL'],['GH','Sangue','ng/mL'],['AMH','Sangue','ng/mL ou pmol/L'],['17-OH-progesterona','Sangue','ng/dL ou nmol/L'],['25-OH vitamina D','Sangue','ng/mL ou nmol/L'],['Vitamina B12','Sangue','pg/mL ou pmol/L'],['Ácido fólico (folato)','Sangue','ng/mL ou nmol/L'],['Vitamina B1 (tiamina)','Sangue','unidade do laboratório'],['Vitamina B6 (PLP)','Sangue','ng/mL ou nmol/L'],['Vitamina A (retinol)','Sangue','µg/dL ou µmol/L'],['Vitamina E (alfa-tocoferol)','Sangue','mg/L ou µmol/L'],['Vitamina C','Sangue','mg/dL ou µmol/L'],['Zinco','Sangue','µg/dL ou µmol/L'],['Cobre','Sangue','µg/dL ou µmol/L'],['Selênio','Sangue','µg/L'],['Homocisteína','Sangue','µmol/L']];
 let labValues={};
+
+// ============================================================================
+// Leitura automática de PDF de exame (aba "Valores de laboratório")
+// ----------------------------------------------------------------------------
+// 100% no navegador do profissional, com a biblioteca pdf.js (sem backend, sem
+// custo, sem subir o arquivo a nenhum servidor) — por isso só funciona em PDFs
+// "digitais" (texto embutido, como os que o próprio laboratório gera). Em PDF
+// escaneado/fotografado (imagem pura) não há texto para ler, então nada é
+// preenchido (OCR de imagem exigiria um serviço pago, fora do plano gratuito).
+// O resultado é sempre uma SUGESTÃO: os campos ficam preenchidos no formulário
+// normal de "Valores de laboratório", e o profissional revisa e corrige antes
+// de salvar a evolução, exatamente como se tivesse digitado à mão.
+// ============================================================================
+function normalizarTextoExame(s){
+  return String(s||'')
+    .normalize('NFD').replace(/[̀-ͯ]/g,'') // remove acentos
+    .toLowerCase()
+    .replace(/[^a-z0-9%/.,\s-]/g,' ')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+// Apelidos adicionais (siglas/nomes alternativos comuns em laudos brasileiros)
+// que não dá para obter só quebrando o nome oficial do catálogo EXAMES.
+const ALIASES_EXAMES_EXTRA={
+  'glicemia':'Glicose em jejum','glicemia de jejum':'Glicose em jejum','glicemia jejum':'Glicose em jejum',
+  'hemoglobina glicosilada':'Hemoglobina glicada (HbA1c)','hba1c':'Hemoglobina glicada (HbA1c)',
+  'colesterol ldl':'LDL-colesterol','ldl colesterol':'LDL-colesterol','colesterol hdl':'HDL-colesterol','hdl colesterol':'HDL-colesterol',
+  'trigliceridios':'Triglicerídeos','triglicerides':'Triglicerídeos',
+  'acido urico':'Ácido úrico','sodio':'Sódio','potassio':'Potássio','calcio total':'Cálcio total','calcio ionico':'Cálcio ionizado',
+  'magnesio':'Magnésio','fosforo':'Fósforo','proteinas totais e fracoes':'Proteínas totais',
+  'tgo ast':'AST/TGO','tgp alt':'ALT/TGP','gama gt':'GGT','gama-gt':'GGT',
+  'ferro':'Ferro sérico','vitamina d':'25-OH vitamina D','25 hidroxivitamina d':'25-OH vitamina D','vitamina d total':'25-OH vitamina D',
+  'vitamina b12':'Vitamina B12','acido folico':'Ácido fólico (folato)','folato':'Ácido fólico (folato)',
+  'tsh ultrassensivel':'TSH','t4 l':'T4 livre','t3 l':'T3 livre',
+  'ureia sangue':'Ureia','creatinina serica':'Creatinina','proteina c reativa':'Proteína C reativa (PCR)','pcr':'Proteína C reativa (PCR)',
+  'hemacias':'Hemácias (eritrócitos)','hematocrito':'Hematócrito','leucocitos':'Leucócitos totais','plaquetas':'Plaquetas',
+  'testosterona':'Testosterona total','estradiol':'Estradiol (E2)','cortisol basal':'Cortisol'
+};
+let INDICE_ALIASES_EXAMES=null; // normalizado -> índice em EXAMES, montado 1x sob demanda
+function montarIndiceAliasesExames(){
+  if(INDICE_ALIASES_EXAMES) return INDICE_ALIASES_EXAMES;
+  const lista=[]; // {aliasNorm, i}
+  EXAMES.forEach((ex,i)=>{
+    const nome=ex[0];
+    const variantes=new Set();
+    variantes.add(nome);
+    const semParen=nome.replace(/\s*\([^)]+\)/g,'').trim();
+    if(semParen) variantes.add(semParen);
+    const m=nome.match(/\(([^)]+)\)/); if(m&&m[1]) variantes.add(m[1]);
+    nome.split('/').forEach(p=>{ if(p.trim()) variantes.add(p.trim()); });
+    semParen.split('/').forEach(p=>{ if(p.trim()) variantes.add(p.trim()); });
+    variantes.forEach(v=>{
+      const norm=normalizarTextoExame(v);
+      if(norm && norm.length>=3) lista.push({aliasNorm:norm, i});
+    });
+  });
+  Object.keys(ALIASES_EXAMES_EXTRA).forEach(aliasPt=>{
+    const nomeAlvo=ALIASES_EXAMES_EXTRA[aliasPt];
+    const i=EXAMES.findIndex(ex=>ex[0]===nomeAlvo);
+    if(i>=0) lista.push({aliasNorm:normalizarTextoExame(aliasPt), i});
+  });
+  // mais específico (alias mais longo) primeiro, para não casar um pedaço curto antes do nome completo
+  lista.sort((a,b)=> b.aliasNorm.length - a.aliasNorm.length);
+  INDICE_ALIASES_EXAMES=lista;
+  return lista;
+}
+// Reconstrói as "linhas" visuais do PDF a partir das posições dos itens de texto
+// do pdf.js (em vez de só concatenar tudo), para que "Nome do exame    13.5   g/dL"
+// continue reconhecível como uma linha de tabela de laudo.
+function agruparLinhasPdf(textContent){
+  const porY=new Map();
+  textContent.items.forEach(item=>{
+    if(!item.str || !item.str.trim()) return;
+    const y=Math.round(item.transform[5]);
+    if(!porY.has(y)) porY.set(y,[]);
+    porY.get(y).push(item);
+  });
+  const ys=Array.from(porY.keys()).sort((a,b)=>b-a);
+  return ys.map(y=> porY.get(y).sort((a,b)=>a.transform[4]-b.transform[4]).map(it=>it.str).join(' ').replace(/\s+/g,' ').trim())
+    .filter(Boolean);
+}
+// Dada uma linha de texto do laudo e o alias já localizado, procura o primeiro
+// número depois do nome do exame (valor do resultado), ignorando intervalos de
+// referência quando reconhecíveis (ex.: "(VR: 12 a 16)").
+function extrairValorDaLinha(linha, aliasNorm){
+  const normLinha=normalizarTextoExame(linha);
+  const pos=normLinha.indexOf(aliasNorm);
+  if(pos<0) return null;
+  const resto=linha.slice(pos+aliasNorm.length, pos+aliasNorm.length+60) || linha.slice(-60);
+  const m=resto.match(/-?\d{1,6}(?:[.,]\d{1,4})?/);
+  if(!m) return null;
+  const valor=m[0];
+  // tenta pegar a unidade logo em seguida (letras/%//µ), só como complemento visual
+  const depoisValor=resto.slice(m.index+valor.length, m.index+valor.length+12);
+  const unidade=(depoisValor.match(/^[\s]*([a-zA-Zµ%/³².]{1,10})/)||[])[1];
+  return unidade ? `${valor} ${unidade}` : valor;
+}
+async function lerPdfExameEPreencher(){
+  const input=document.getElementById('exame-pdf-file');
+  const statusEl=document.getElementById('exame-pdf-status');
+  const arquivo=input&&input.files&&input.files[0];
+  if(!arquivo) return;
+  statusEl.style.display='block';
+  statusEl.textContent='Lendo o PDF…';
+  try{
+    if(typeof pdfjsLib==='undefined'){
+      statusEl.textContent='Não foi possível carregar o leitor de PDF agora (sem conexão?). Preencha os valores manualmente abaixo.';
+      input.value=''; return;
+    }
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const buf=await arquivo.arrayBuffer();
+    const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+    let linhas=[];
+    for(let p=1;p<=pdf.numPages;p++){
+      const page=await pdf.getPage(p);
+      const textContent=await page.getTextContent();
+      linhas=linhas.concat(agruparLinhasPdf(textContent));
+    }
+    const temTexto=linhas.join('').replace(/\s/g,'').length>20;
+    if(!temTexto){
+      statusEl.textContent='Este PDF parece ser uma imagem escaneada (sem texto para ler) — não foi possível preencher automaticamente. Digite os valores manualmente abaixo.';
+      input.value=''; return;
+    }
+    const indice=montarIndiceAliasesExames();
+    let preenchidos=0; const jaPreenchidosNesta=new Set();
+    linhas.forEach(linha=>{
+      const normLinha=normalizarTextoExame(linha);
+      for(const {aliasNorm,i} of indice){
+        if(jaPreenchidosNesta.has(i)) continue; // já achou esse exame em outra linha desta leitura
+        if(!normLinha.includes(aliasNorm)) continue;
+        const valor=extrairValorDaLinha(linha, aliasNorm);
+        if(valor){
+          labValues[i]=valor;
+          jaPreenchidosNesta.add(i);
+          preenchidos++;
+        }
+        break; // já usou o alias mais específico que bateu nesta linha
+      }
+    });
+    document.getElementById('lab-search').value='';
+    renderLabList();
+    agendarSalvarRascunho();
+    if(preenchidos>0){
+      statusEl.textContent=`${preenchidos} exame(s) preenchido(s) automaticamente a partir do PDF. Revise os valores abaixo antes de salvar — a leitura automática pode conter erros.`;
+      registrarAuditoria('exames','Preenchimento automático de valores de laboratório a partir de PDF anexado ('+preenchidos+' exame(s)).');
+    } else {
+      statusEl.textContent='Não foi possível reconhecer nenhum exame conhecido neste PDF. Digite os valores manualmente abaixo.';
+    }
+  }catch(e){
+    console.error('Falha ao ler PDF de exame:', e);
+    statusEl.textContent='Não foi possível ler este PDF. Digite os valores manualmente abaixo.';
+  }finally{
+    input.value='';
+  }
+}
 function labRowHtml(i){
   const ex=EXAMES[i];
   return `<div class="lab-row"><span class="lab-name">${esc(ex[0])}</span><input class="lab-input" value="${esc(labValues[i]||'')}" placeholder="${esc(ex[2])}" oninput="labValues[${i}]=this.value;agendarSalvarRascunho()" ${rascunhoBloqueado?'disabled':''}></div>`;
