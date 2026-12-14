@@ -2871,7 +2871,7 @@ function renderAgendadosList(){
     const hrefQuestEmail = hrefQuestionarioEmail(a);
     const hrefQuestWhats = hrefQuestionarioWhatsapp(a);
     return `<div class="list-item" data-id="${a.id}">
-      <b>${esc(a.paciente)}</b> <span class="badge" style="color:${statusColor}">${esc(statusLabels[a.status]||a.status||'agendado')}</span>
+      <button type="button" class="btn small secondary clinico-only" data-act="ver-prontuario" data-id="${a.id}" title="Ver prontuário completo deste paciente" style="padding:1px 8px;font-weight:700;border:none;background:none;text-decoration:underline;color:inherit;">${esc(a.paciente)}</button> <span class="badge" style="color:${statusColor}">${esc(statusLabels[a.status]||a.status||'agendado')}</span>
       <div class="meta"><b>Médico(a):</b> ${esc(a.medico||'—')}</div>
       <div class="meta">${esc(a.data?a.data.split('-').reverse().join('/'):'')} ${esc(a.hora||'')} · ${esc(a.motivo||'')}</div>
       ${a.valor!=null?`<div class="meta clinico-only">Valor: ${Number(a.valor).toFixed(2)}${a.pagamento?' · '+esc(a.pagamento):''} · ${a.pago?'<span style="color:var(--primary);font-weight:600;">pago</span>':'<span style="color:var(--danger);font-weight:600;">pendente</span>'}</div>`:''}
@@ -2912,6 +2912,7 @@ function renderAgendadosList(){
         carregarCadastroComDados(nome, whatsapp, email);
       }
       else if(btn.dataset.act==='lembrete-click') marcarLembreteEnviado(id);
+      else if(btn.dataset.act==='ver-prontuario') verProntuarioPeloNome(item.paciente);
     });
   });
 }
@@ -4438,6 +4439,18 @@ function abrirPacienteNoProntuario(id){
   sel.value = id;
   selectPaciente();
   document.getElementById('pac-detail').scrollIntoView({behavior:'smooth', block:'start'});
+}
+// Clique no nome do paciente na aba "Agendados" — abre direto o prontuário
+// completo dele (mesmo relatório do botão "Ver prontuário completo"), sem
+// precisar ir até a aba Prontuário e selecioná-lo manualmente.
+function verProntuarioPeloNome(nomePaciente){
+  const nomeAlvo=(nomePaciente||'').trim().toLowerCase();
+  if(!nomeAlvo) return;
+  const idPac = Object.keys(patients).find(k=> (patients[k].nome||'').trim().toLowerCase()===nomeAlvo);
+  if(!idPac){ alert('"'+nomePaciente+'" ainda não está cadastrado no Prontuário — cadastre o paciente primeiro na aba Prontuário.'); return; }
+  irParaAba('prontuario');
+  abrirPacienteNoProntuario(idPac);
+  abrirVerProntuario();
 }
 async function addPaciente(){
   const nome=document.getElementById('pac-nome').value.trim();
@@ -6809,7 +6822,7 @@ async function salvarPDF(){
 }
 
 // ---------- HISTÓRICO DE CONSULTAS (PDF/impressão) ----------
-function montarTextoHistorico(p, evosOrd){
+function montarTextoHistorico(p, evosOrd, textoEmAndamento, anexosPendentesAgora){
   const linhas=[];
   linhas.push('HISTÓRICO DE CONSULTAS');
   linhas.push(nomeProfissionalAtual()+' — Hernandarias, Paraguai');
@@ -6825,9 +6838,12 @@ function montarTextoHistorico(p, evosOrd){
   }
   linhas.push('Emitido em: '+new Date().toLocaleDateString('pt-BR'));
   linhas.push('');
+  if(textoEmAndamento){ linhas.push(textoEmAndamento); linhas.push(''); }
   // Lista consolidada de exames anexados (todas as consultas), do mais recente
   // para o mais antigo — evosOrd já vem nessa ordem (mais recente primeiro).
+  // Anexos ainda não salvos (consulta em andamento) entram primeiro, como "agora".
   const todosAnexos=[];
+  (anexosPendentesAgora||[]).forEach(a=> todosAnexos.push({data:'agora (ainda não salvo)', nome:a.nome}));
   evosOrd.forEach(e=>{ (e.anexos||[]).forEach(a=> todosAnexos.push({data:e.data, nome:a.nome})); });
   linhas.push('EXAMES ANEXADOS (mais recente → mais antigo):');
   if(todosAnexos.length){
@@ -6862,6 +6878,36 @@ function montarTextoHistorico(p, evosOrd){
 // o paciente) — mostra o mesmo relatório completo (evolução, sinais vitais,
 // exames anexados e medicamentos prescritos) de qualquer paciente cadastrado,
 // abrindo/expandindo a seção "Histórico em PDF" e rolando até ela.
+// Monta o bloco "Consulta em andamento (ainda não salva)" a partir do que está
+// na tela AGORA (labValues, anamnese, anexos pendentes etc.) — só existe
+// enquanto o profissional não clica em "Adicionar ao prontuário". Sem isso, um
+// valor digitado ou um exame anexado que ainda não foi salvo não aparecia em
+// "Ver prontuário completo"/"Histórico em PDF", mesmo já estando no rascunho
+// salvo automaticamente no banco. Retorna '' se não há nada preenchido ainda.
+function montarTextoConsultaEmAndamento(){
+  const anamneseEl=document.getElementById('pac-anamnese');
+  const imagemEl=document.getElementById('pac-imagem');
+  if(!anamneseEl) return '';
+  const anamnese=(anamneseEl.value||'').trim();
+  const imagem=(imagemEl?imagemEl.value:'').trim();
+  const laboratorio=EXAMES.map((ex,i)=> labValues[i] ? `${ex[0]}: ${labValues[i]}` : null).filter(Boolean).join('\n');
+  const sinaisVitais=sinaisVitaisTexto();
+  const anexos=(anexosPendentes||[]).slice();
+  const diagnosticos=(typeof cidSelecionados!=='undefined'?cidSelecionados:[]).slice();
+  if(!anamnese && !imagem && !laboratorio && !sinaisVitais && !anexos.length && !diagnosticos.length) return '';
+  const linhas=[];
+  linhas.push('');
+  linhas.push('========================================');
+  linhas.push('CONSULTA EM ANDAMENTO (ainda não salva — clique em "Adicionar ao prontuário" para confirmar)');
+  if(sinaisVitais) linhas.push('Sinais vitais: '+sinaisVitais);
+  if(anamnese) linhas.push('Anamnese/Exame físico: '+anamnese);
+  if(laboratorio) linhas.push('Resultado de exames (digitados agora): '+laboratorio);
+  if(anexos.length) linhas.push('Exames anexados agora (ainda não salvos): '+anexos.map(a=>a.nome).join('; '));
+  if(imagem) linhas.push('Exames de imagem: '+imagem);
+  if(diagnosticos.length) linhas.push('CID-10: '+diagnosticos.map(d=>d.codigo+' — '+d.descricao).join('; '));
+  linhas.push('========================================');
+  return linhas.join('\n');
+}
 function abrirVerProntuario(){
   if(!selectedPacId){ alert('Selecione um paciente primeiro.'); return; }
   SECOES_MINIMIZADAS.delete('sec-historico');
@@ -6877,7 +6923,10 @@ function gerarHistoricoPDF(){
   if(!pBase) return;
   const p=Object.assign({id:selectedPacId}, pBase);
   const evosOrd=(p.evolucoes||[]).slice().reverse();
-  const texto=montarTextoHistorico(p, evosOrd);
+  const ehPacienteAbertoAgora = selectedPacId===p.id;
+  const texto=montarTextoHistorico(p, evosOrd,
+    ehPacienteAbertoAgora ? montarTextoConsultaEmAndamento() : '',
+    ehPacienteAbertoAgora ? anexosPendentes : []);
   ultimoHistoricoDoc={ tipo:'historico', paciente:p.nome, texto, assinaturaTexto:'' };
   const box=document.getElementById('historico-preview-box');
   box.style.display='block';
