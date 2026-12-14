@@ -3662,12 +3662,18 @@ function atualizarVisibilidadeMeuBackup(){
   } else {
     avisoEl.style.display = 'none';
   }
-  // "Mantenha sempre conectado": se este médico já conectou o Google Drive
-  // alguma vez neste navegador, tenta reconectar sozinho (sem abrir janela
-  // de login) assim que esta tela aparece — e tenta de novo periodicamente,
-  // para cobrir o dia inteiro de atendimentos sem precisar clicar de novo.
+  // Reconexão automática ao abrir/logar foi removida: em navegadores que
+  // bloqueiam cookies de terceiros (ex: Brave), a tentativa "silenciosa"
+  // de reconectar ao Google Drive acaba abrindo a tela de escolha de conta
+  // mesmo assim — ou seja, não é silenciosa de verdade e incomoda o
+  // médico a cada login. Agora a conexão com o Google Drive só é feita
+  // quando o médico clica manualmente em "Conectar Google Drive"; depois
+  // de conectado nesta sessão, a renovação automática a cada 45 minutos
+  // (agendarRenovacaoGoogleDrive) continua funcionando normalmente,
+  // porque reaproveita o consentimento já dado nesta mesma aba.
   if(localStorage.getItem('meuBackupDriveAtivo')==='1' && !tokenGoogleDrive){
-    conectarGoogleDrive(true);
+    const statusEl = document.getElementById('meu-backup-status');
+    if(statusEl) statusEl.textContent = 'Backup no Google Drive estava ativo — clique em "Conectar Google Drive" para retomar nesta sessão.';
   }
 }
 // silenciosa=true: tentativa automática, sem popup de login — só funciona
