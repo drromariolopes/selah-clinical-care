@@ -4550,6 +4550,7 @@ function selectPaciente(){
   renderCidList(); renderCidSelecionados();
   renderImgList(); renderImgSelecionados();
   renderAnexosPendentes();
+  carregarRascunhoAnexos(selectedPacId);
 }
 const EXAMES=[['Hemácias (eritrócitos)','Hemograma','milhões/mm³','Série Vermelha'],['Hemoglobina','Hemograma','g/dL','Série Vermelha'],['Hematócrito','Hemograma','%','Série Vermelha'],['VCM','Hemograma','fL','Série Vermelha'],['HCM','Hemograma','pg','Série Vermelha'],['CHCM','Hemograma','g/dL','Série Vermelha'],['RDW','Hemograma','%','Série Vermelha'],['Leucócitos totais','Hemograma','/mm³','Série Branca'],['Neutrófilos segmentados','Hemograma','% ou /mm³','Série Branca'],['Bastões','Hemograma','%','Série Branca'],['Eosinófilos','Hemograma','%','Série Branca'],['Basófilos','Hemograma','%','Série Branca'],['Linfócitos','Hemograma','%','Série Branca'],['Monócitos','Hemograma','%','Série Branca'],['Plaquetas','Hemograma','/mm³','Plaquetas'],['VPM (Volume Plaquetário Médio)','Hemograma','fL','Plaquetas'],['Reticulócitos','Sangue','% e contagem absoluta'],['VHS','Sangue','mm/h'],['Proteína C reativa (PCR)','Sangue','mg/L ou mg/dL'],['Procalcitonina','Sangue','ng/mL'],['Ferritina','Sangue','ng/mL ou µg/L'],['Ferro sérico','Sangue','µg/dL ou µmol/L'],['Transferrina','Sangue','mg/dL'],['Capacidade total de ligação do ferro (TIBC)','Sangue','µg/dL'],['Índice de saturação da transferrina','Sangue','%'],['TP (Tempo de Protrombina)','TP/INR','segundos'],['INR','TP/INR','razão'],['TTPa','Sangue','segundos'],['Fibrinogênio','Sangue','mg/dL ou g/L'],['D-dímero','Sangue','ng/mL FEU ou DDU'],['Glicose em jejum','Sangue','mg/dL ou mmol/L'],['Hemoglobina glicada (HbA1c)','Sangue','% ou mmol/mol'],['Insulina','Sangue','µUI/mL ou pmol/L'],['Peptídeo C','Sangue','ng/mL ou nmol/L'],['Ureia','Sangue','mg/dL ou mmol/L'],['Creatinina','Sangue','mg/dL ou µmol/L'],['eTFG (CKD-EPI)','Sangue/dado calculado','mL/min/1,73 m²'],['Ácido úrico','Sangue','mg/dL ou µmol/L'],['Colesterol total','Sangue','mg/dL ou mmol/L'],['HDL-colesterol','Sangue','mg/dL ou mmol/L'],['LDL-colesterol','Sangue','mg/dL ou mmol/L'],['Triglicerídeos','Sangue','mg/dL ou mmol/L'],['Sódio','Sangue','mmol/L ou mEq/L'],['Potássio','Sangue','mmol/L ou mEq/L'],['Cloro','Sangue','mmol/L ou mEq/L'],['Cálcio total','Sangue','mg/dL ou mmol/L'],['Cálcio ionizado','Sangue','mmol/L'],['Magnésio','Sangue','mg/dL ou mmol/L'],['Fósforo','Sangue','mg/dL ou mmol/L'],['Albumina','Sangue','g/dL ou g/L'],['Proteínas totais','Sangue','g/dL ou g/L'],['AST/TGO','Sangue','U/L'],['ALT/TGP','Sangue','U/L'],['GGT','Sangue','U/L'],['Fosfatase alcalina','Sangue','U/L'],['Bilirrubina total','Bilirrubina — Frações','mg/dL'],['Bilirrubina direta','Bilirrubina — Frações','mg/dL'],['Bilirrubina indireta','Bilirrubina — Frações','mg/dL'],['LDH','Sangue','U/L'],['CK total','Sangue','U/L'],['CK-MB','Sangue','ng/mL ou U/L'],['Troponina I ou T de alta sensibilidade','Sangue','ng/L ou unidade do ensaio'],['BNP/NT-proBNP','Sangue','pg/mL ou ng/L'],['HIV 1/2 Ag/Ac','Sangue','Índice/qualitativo'],['HBsAg','Sangue','Qualitativo'],['Anti-HBs','Sangue','mUI/mL'],['Anti-HBc total','Sangue','Qualitativo'],['Anti-HCV','Sangue','Qualitativo'],['VDRL/RPR','Sangue','Título'],['Dengue NS1','Sangue','Qualitativo'],['Dengue IgM/IgG','Sangue','Qualitativo/índice'],['COVID-19 PCR/NAAT','Swab respiratório','Qualitativo'],['Influenza A/B','Swab respiratório','Qualitativo'],['Densidade urinária','EAS — Urina tipo I','—'],['pH urinário','EAS — Urina tipo I','—'],['Proteínas (urina)','EAS — Urina tipo I','mg/dL'],['Glicose (urina)','EAS — Urina tipo I','mg/dL'],['Cetonas (urina)','EAS — Urina tipo I','—'],['Sangue/Hemoglobina (urina)','EAS — Urina tipo I','—'],['Nitrito','EAS — Urina tipo I','—'],['Leucócitos (urina)','EAS — Urina tipo I','/campo'],['Hemácias (urina)','EAS — Urina tipo I','/campo'],['Sedimento (cilindros, cristais, células)','EAS — Urina tipo I','descrição'],['Contagem de colônias (UFC/mL)','Urocultura','UFC/mL'],['Agente identificado / Antibiograma','Urocultura','descrição'],['Relação albumina/creatinina urinária (RAC)','Urina','mg/g ou mg/mmol'],['Proteinúria de 24 horas','Urina','mg/24 h ou g/24 h'],['Creatinina urinária','Urina','mg/dL ou mg/24 h'],['Clearance de creatinina','Sangue e urina','mL/min'],['Beta-hCG urinário','Urina','Qualitativo'],['Osmolalidade urinária','Urina','mOsm/kg'],['TSH','Sangue','µUI/mL ou mUI/L'],['T4 livre','Sangue','ng/dL ou pmol/L'],['T4 total','Sangue','µg/dL ou nmol/L'],['T3 livre','Sangue','pg/mL ou pmol/L'],['Anti-TPO','Sangue','UI/mL'],['Anti-tireoglobulina','Sangue','UI/mL'],['Cortisol','Sangue','µg/dL ou nmol/L'],['ACTH','Sangue','pg/mL ou pmol/L'],['Testosterona total','Sangue','ng/dL ou nmol/L'],['Testosterona livre','Sangue','pg/mL ou pmol/L'],['SHBG','Sangue','nmol/L'],['Estradiol (E2)','Sangue','pg/mL ou pmol/L'],['Progesterona','Sangue','ng/mL ou nmol/L'],['FSH','Sangue','mUI/mL ou UI/L'],['LH','Sangue','mUI/mL ou UI/L'],['Prolactina','Sangue','ng/mL ou mUI/L'],['PTH intacto','Sangue','pg/mL ou pmol/L'],['Aldosterona','Sangue','ng/dL ou pmol/L'],['Renina','Sangue','ng/mL/h ou mUI/L'],['IGF-1','Sangue','ng/mL'],['GH','Sangue','ng/mL'],['AMH','Sangue','ng/mL ou pmol/L'],['17-OH-progesterona','Sangue','ng/dL ou nmol/L'],['25-OH vitamina D','Sangue','ng/mL ou nmol/L'],['Vitamina B12','Sangue','pg/mL ou pmol/L'],['Ácido fólico (folato)','Sangue','ng/mL ou nmol/L'],['Vitamina B1 (tiamina)','Sangue','unidade do laboratório'],['Vitamina B6 (PLP)','Sangue','ng/mL ou nmol/L'],['Vitamina A (retinol)','Sangue','µg/dL ou µmol/L'],['Vitamina E (alfa-tocoferol)','Sangue','mg/L ou µmol/L'],['Vitamina C','Sangue','mg/dL ou µmol/L'],['Zinco','Sangue','µg/dL ou µmol/L'],['Cobre','Sangue','µg/dL ou µmol/L'],['Selênio','Sangue','µg/L'],['Homocisteína','Sangue','µmol/L']];
 let labValues={};
@@ -5086,7 +5087,7 @@ function renderPacDetail(){
       ${e.examesImagem&&e.examesImagem.length?`<div><b>Central de Diagnóstico por Imagem:</b> ${e.examesImagem.map(x=>esc(x.nome+(IMG_TIPO_LABEL[x.tipo]?' ('+IMG_TIPO_LABEL[x.tipo]+')':''))).join('; ')}</div>`:''}
       ${e.diagnosticos&&e.diagnosticos.length?`<div><b>CID-10:</b> ${e.diagnosticos.map(d=>esc(d.codigo+' — '+d.descricao)).join('; ')}</div>`:''}
       ${e.escalas&&e.escalas.length?`<div><b>Escalas:</b> ${e.escalas.map(s=>esc(s.escala+': '+s.pontuacao+' ('+s.interpretacao+')')).join('; ')}</div>`:''}
-      ${e.anexos&&e.anexos.length?`<div><b>Anexos:</b> ${e.anexos.map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.nome)}</a>`).join(' · ')}</div>`:''}
+      ${e.anexos&&e.anexos.length?`<div><b>Anexos:</b> ${e.anexos.map(a=> a.anexoId ? `<a href="#" onclick="abrirAnexoSalvo('${selectedPacId}','${a.anexoId}');return false;">${esc(a.nome)}</a>` : `<a href="${esc(a.dados||a.url||'#')}" target="_blank" rel="noopener">${esc(a.nome)}</a>`).join(' · ')}</div>`:''}
       ${temPsiquiatria(e.psiquiatria)?`<div><b>Psiquiatria:</b><div style="white-space:pre-line;">${formatarPsiquiatriaTexto(e.psiquiatria).map(esc).join('\n')}</div></div>`:''}
       ${!(e.sinaisVitais||e.anamnese||e.laboratorio||e.imagem||(e.examesImagem&&e.examesImagem.length)||(e.diagnosticos&&e.diagnosticos.length)||(e.escalas&&e.escalas.length)||(e.anexos&&e.anexos.length)||temPsiquiatria(e.psiquiatria))?'<div class="meta">Sem detalhes adicionais.</div>':''}
     </div>
@@ -6030,38 +6031,61 @@ function calcPsc17(){
 }
 
 let anexosPendentes=[];
+// Limite por arquivo anexado: eles ficam guardados DENTRO do Firestore (não no
+// Firebase Storage, que no plano gratuito — Spark — não pode mais ser
+// ativado sem migrar para o plano pago Blaze). Cada anexo vira um documento
+// próprio em pacientes/{id}/anexos (não entope o documento principal do
+// paciente), mas cada documento do Firestore tem um teto de 1MB — por isso o
+// limite de ~700KB por arquivo aqui (com folga para o restante do registro).
+const ANEXO_MAX_BYTES = 700*1024;
+// Teto à parte para a SOMA dos arquivos ainda não salvos desta consulta: eles
+// ficam juntos, temporariamente, num único rascunho (pacientes/{id}/
+// rascunhoAnexos/atual) até clicar em "Adicionar ao prontuário" — por isso
+// aqui o limite é menor que o de um arquivo já salvo (que vira documento
+// próprio). Depois de salvo, cada anexo some desse rascunho e vira seu
+// próprio documento, liberando espaço para a próxima consulta.
+const ANEXO_MAX_TOTAL_PENDENTE_BYTES = 650*1024;
 function renderAnexosPendentes(){
   const el=document.getElementById('anexos-list');
   if(!el) return;
-  el.innerHTML = anexosPendentes.length ? anexosPendentes.map((a,i)=>`<span class="badge" style="margin:2px 4px 2px 0;"><a href="${esc(a.url)}" target="_blank" rel="noopener" style="color:inherit;">${esc(a.nome)}</a> <a href="#" onclick="removeAnexoPendente(${i});return false;" style="color:var(--danger);text-decoration:none;">✕</a></span>`).join('') : '';
+  el.innerHTML = anexosPendentes.length ? anexosPendentes.map((a,i)=>`<span class="badge" style="margin:2px 4px 2px 0;"><a href="${esc(a.dados||a.url||'#')}" target="_blank" rel="noopener" style="color:inherit;">${esc(a.nome)}</a> <a href="#" onclick="removeAnexoPendente(${i});return false;" style="color:var(--danger);text-decoration:none;">✕</a></span>`).join('') : '';
 }
-function removeAnexoPendente(i){ anexosPendentes.splice(i,1); renderAnexosPendentes(); agendarSalvarRascunho(); }
+function removeAnexoPendente(i){ anexosPendentes.splice(i,1); renderAnexosPendentes(); salvarRascunhoAnexos(); }
 async function anexarArquivo(){
   const input=document.getElementById('anexo-file');
   const statusEl=document.getElementById('anexo-status');
   const arquivo = input.files[0];
   if(!arquivo) return;
-  if(!storage){
-    statusEl.textContent='Armazenamento de arquivos (Firebase Storage) não está disponível. Verifique se foi ativado no Firebase Console.';
+  if(!selectedPacId){ statusEl.textContent='Selecione um paciente antes de anexar arquivos.'; statusEl.style.display='block'; input.value=''; return; }
+  if(arquivo.size > ANEXO_MAX_BYTES){
+    statusEl.textContent=`Arquivo muito grande (${Math.round(arquivo.size/1024)}KB) — o limite é ${Math.round(ANEXO_MAX_BYTES/1024)}KB por arquivo (os anexos ficam guardados no banco de dados, sem custo). Tente comprimir o PDF ou reduzir a qualidade da digitalização.`;
     statusEl.style.display='block';
     input.value='';
     return;
   }
-  if(!selectedPacId){ statusEl.textContent='Selecione um paciente antes de anexar arquivos.'; statusEl.style.display='block'; input.value=''; return; }
-  statusEl.textContent='Enviando arquivo...';
+  const somaPendenteAtual = anexosPendentes.reduce((s,a)=> s+(a.tamanho||0), 0);
+  if(somaPendenteAtual + arquivo.size > ANEXO_MAX_TOTAL_PENDENTE_BYTES){
+    statusEl.textContent=`Os arquivos ainda não salvos desta consulta já somam ${Math.round(somaPendenteAtual/1024)}KB — o total permitido antes de clicar em "Adicionar ao prontuário" é ${Math.round(ANEXO_MAX_TOTAL_PENDENTE_BYTES/1024)}KB. Clique em "Adicionar ao prontuário" para salvar esta consulta (liberando espaço) ou remova algum anexo antes de incluir outro.`;
+    statusEl.style.display='block';
+    input.value='';
+    return;
+  }
+  statusEl.textContent='Processando arquivo...';
   statusEl.style.display='block';
   try{
-    const path = 'prontuario/'+selectedPacId+'/'+Date.now()+'_'+sanitizeNomeArquivo(arquivo.name);
-    const ref = storage.ref().child(path);
-    await ref.put(arquivo);
-    const url = await ref.getDownloadURL();
-    anexosPendentes.push({ nome: arquivo.name, url, path });
+    const dados = await new Promise((resolve,reject)=>{
+      const leitor=new FileReader();
+      leitor.onload=()=>resolve(leitor.result);
+      leitor.onerror=()=>reject(leitor.error);
+      leitor.readAsDataURL(arquivo);
+    });
+    anexosPendentes.push({ nome: arquivo.name, tipo: arquivo.type||'application/octet-stream', dados, tamanho: arquivo.size });
     renderAnexosPendentes();
-    agendarSalvarRascunho();
+    salvarRascunhoAnexos();
     statusEl.style.display='none';
   }catch(e){
     console.error(e);
-    statusEl.textContent='Falha ao enviar o arquivo. Tente novamente.';
+    statusEl.textContent='Falha ao processar o arquivo. Tente novamente.';
     statusEl.style.display='block';
   }
   input.value='';
@@ -6085,14 +6109,28 @@ async function addEvolucao(){
     pad: parseFloat(document.getElementById('vs-pa-diast').value)||null,
     fc: parseFloat(document.getElementById('vs-fc').value)||null
   };
-  const anexos=anexosPendentes.slice();
+  const anexosEmMemoria=anexosPendentes.slice();
   const psiquiatria=coletarPsiquiatria();
-  if(!anamnese && !laboratorio && !imagem && !diagnosticos.length && !examesImagem.length && !sinaisVitais && !escalas.length && !retornoSugerido && !anexos.length && !temPsiquiatria(psiquiatria)) return;
+  if(!anamnese && !laboratorio && !imagem && !diagnosticos.length && !examesImagem.length && !sinaisVitais && !escalas.length && !retornoSugerido && !anexosEmMemoria.length && !temPsiquiatria(psiquiatria)) return;
   if(!selectedPacId) return;
+  // Cada anexo vira seu próprio documento em pacientes/{id}/anexos (guarda o
+  // PDF em base64 ali, não no documento principal do paciente) — assim o
+  // histórico de consultas não cresce sem limite nem corre risco de esbarrar
+  // no teto de 1MB por documento do Firestore mesmo depois de muitos anos de
+  // atendimento. Na evolução fica só uma referência leve (nome + id do anexo).
+  const meuUidAgora=(auth.currentUser?auth.currentUser.uid:null);
+  const anexos=[];
+  for(const a of anexosEmMemoria){
+    const anexoRef = await db.collection('pacientes/'+selectedPacId+'/anexos').add({
+      nome: a.nome, tipo: a.tipo||'application/octet-stream', dados: a.dados, tamanho: a.tamanho||null,
+      autor: meuNome, autorUid: meuUidAgora, criadoEm: new Date().toISOString()
+    });
+    anexos.push({ nome: a.nome, anexoId: anexoRef.id, tipo: a.tipo||null, tamanho: a.tamanho||null });
+  }
   const ref=db.doc('pacientes/'+selectedPacId);
   const snap=await ref.get();
   const evolucoes=(snap.data().evolucoes||[]);
-  evolucoes.push({data:new Date().toISOString().slice(0,16).replace('T',' '), anamnese, laboratorio, imagem, diagnosticos, examesImagem, sinaisVitais, vitaisNum, escalas, retornoSugerido:retornoSugerido||null, anexos, psiquiatria, autor:meuNome, autorUid:(auth.currentUser?auth.currentUser.uid:null)});
+  evolucoes.push({data:new Date().toISOString().slice(0,16).replace('T',' '), anamnese, laboratorio, imagem, diagnosticos, examesImagem, sinaisVitais, vitaisNum, escalas, retornoSugerido:retornoSugerido||null, anexos, psiquiatria, autor:meuNome, autorUid:meuUidAgora});
   await ref.update({evolucoes, rascunho:null, rascunhoAutor:null, rascunhoAt:null, proximoRetorno: retornoSugerido||null});
   registrarAuditoria('prontuario', `Evolução adicionada para ${patients[selectedPacId]?patients[selectedPacId].nome:selectedPacId}`);
   ['pac-anamnese','pac-imagem','pac-retorno'].forEach(id=>document.getElementById(id).value='');
@@ -6103,6 +6141,7 @@ async function addEvolucao(){
   limparSinaisVitais();
   escalasColetadas=[]; ocultarTodasEscalas(); document.getElementById('escalas-resultado').innerHTML='';
   anexosPendentes=[]; renderAnexosPendentes();
+  if(anexosEmMemoria.length) limparRascunhoAnexos(selectedPacId);
   limparPsiquiatria();
 }
 let rascunhoBloqueado=false, rascunhoTimer=null;
@@ -6142,8 +6181,14 @@ function coletarRascunho(){
     cid: cidSelecionados.slice(),
     examesImagem: imgExamesSelecionados.slice(),
     escalas: escalasColetadas.slice(),
-    psiquiatria: coletarPsiquiatria(),
-    anexosPendentes: anexosPendentes.slice()
+    psiquiatria: coletarPsiquiatria()
+    // Anexos pendentes NÃO entram aqui de propósito: eles carregam o PDF em
+    // base64 (até algumas centenas de KB cada) e este objeto é salvo dentro do
+    // MESMO documento do paciente que guarda todo o histórico de evoluções —
+    // somar tudo isso correria o risco de estourar o limite de 1MB por
+    // documento do Firestore à medida que o histórico cresce. O rascunho dos
+    // anexos é salvo à parte, em pacientes/{id}/rascunhoAnexos (ver
+    // salvarRascunhoAnexos/carregarRascunhoAnexos), com seu próprio teto.
   };
 }
 function agendarSalvarRascunho(){
@@ -6211,8 +6256,53 @@ function carregarRascunho(p){
   document.getElementById('vs-peso').value=v.peso||'';
   document.getElementById('vs-altura').value=v.altura||'';
   calcIMCevo();
-  anexosPendentes=(r.anexosPendentes||[]).slice();
-  renderAnexosPendentes();
+  // Anexos pendentes são restaurados à parte (pacientes/{id}/rascunhoAnexos),
+  // não daqui — ver carregarRascunhoAnexos(), chamada em selectPaciente().
+}
+// Rascunho dos arquivos anexados ainda não salvos — guardado num documento
+// PRÓPRIO (pacientes/{id}/rascunhoAnexos/atual), separado do documento
+// principal do paciente, para nunca competir com o histórico de evoluções
+// pelo limite de 1MB por documento do Firestore (ver nota em coletarRascunho).
+async function salvarRascunhoAnexos(){
+  if(!selectedPacId) return;
+  try{
+    await db.doc('pacientes/'+selectedPacId+'/rascunhoAnexos/atual').set({
+      anexos: anexosPendentes.map(a=>({nome:a.nome, tipo:a.tipo||null, dados:a.dados, tamanho:a.tamanho||null})),
+      atualizadoEm: new Date().toISOString(),
+      autorUid: (auth.currentUser?auth.currentUser.uid:null)
+    });
+  }catch(e){ console.error('Falha ao salvar rascunho de anexos', e); }
+}
+async function carregarRascunhoAnexos(pacienteId){
+  anexosPendentes=[];
+  if(!pacienteId) return;
+  try{
+    const snap=await db.doc('pacientes/'+pacienteId+'/rascunhoAnexos/atual').get();
+    if(snap.exists && snap.data() && Array.isArray(snap.data().anexos)){
+      anexosPendentes = snap.data().anexos.slice();
+    }
+  }catch(e){ console.error('Falha ao carregar rascunho de anexos', e); }
+  if(selectedPacId===pacienteId) renderAnexosPendentes();
+}
+// Abre um anexo JÁ SALVO (gravado como seu próprio documento em
+// pacientes/{id}/anexos/{anexoId} dentro de addEvolucao) — busca o conteúdo
+// (base64) só na hora do clique, já que a evolução guarda apenas a referência
+// leve (nome + anexoId), nunca o arquivo inteiro.
+async function abrirAnexoSalvo(pacienteId, anexoId){
+  try{
+    const snap=await db.doc('pacientes/'+pacienteId+'/anexos/'+anexoId).get();
+    if(!snap.exists || !snap.data() || !snap.data().dados){ alert('Não foi possível carregar este anexo.'); return; }
+    const win=window.open();
+    if(win){ win.location.href = snap.data().dados; }
+    else { alert('Permita pop-ups para abrir o anexo, ou tente novamente.'); }
+  }catch(e){
+    console.error('Falha ao abrir anexo salvo:', e);
+    alert('Não foi possível carregar este anexo agora.');
+  }
+}
+async function limparRascunhoAnexos(pacienteId){
+  try{ await db.doc('pacientes/'+pacienteId+'/rascunhoAnexos/atual').set({anexos:[], atualizadoEm:new Date().toISOString()}); }
+  catch(e){ console.error('Falha ao limpar rascunho de anexos', e); }
 }
 function aplicarBloqueioRascunho(p){
   const meuNome=(document.getElementById('meuNome').value||'').trim();

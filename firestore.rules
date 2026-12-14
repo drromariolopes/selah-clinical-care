@@ -204,6 +204,31 @@ service cloud.firestore {
       allow delete: if souAdmin();
     }
 
+    // Arquivos de exame anexados (guardados em base64 aqui, não no Firebase
+    // Storage — o plano gratuito, Spark, não permite mais ativar o Storage
+    // sem migrar para o Blaze, mesmo dentro da cota grátis). Cada anexo já
+    // salvo é seu PRÓPRIO documento (não entope o /pacientes/{id} principal,
+    // que carrega o histórico de evoluções, e cada documento do Firestore
+    // tem um teto de 1MB). Mesma trava de acesso do prontuário (vinculados).
+    function podeVerAnexosDoPaciente(pacienteId) {
+      return souMedico() && (vejoQualquerPaciente() ||
+        request.auth.uid in get(/databases/$(database)/documents/pacientes/$(pacienteId)).data.get('vinculados', []));
+    }
+    match /pacientes/{pacienteId}/anexos/{anexoId} {
+      allow read: if podeVerAnexosDoPaciente(pacienteId);
+      // Só cria (nunca altera/apaga) — mesmo princípio de imutabilidade das
+      // evoluções: um anexo já salvo faz parte do histórico clínico.
+      allow create: if podeVerAnexosDoPaciente(pacienteId)
+        && request.resource.data.get('autorUid', null) == request.auth.uid;
+      allow update, delete: if false;
+    }
+    // Rascunho temporário dos arquivos AINDA NÃO salvos desta consulta —
+    // documento único por paciente (sempre o id fixo "atual"), sobrescrito a
+    // cada anexo adicionado/removido, e limpo assim que a consulta é salva.
+    match /pacientes/{pacienteId}/rascunhoAnexos/{docId} {
+      allow read, write: if podeVerAnexosDoPaciente(pacienteId) && docId=='atual';
+    }
+
     // Índice mínimo CPF/CI -> id do paciente, usado só para detectar "este
     // documento já existe" na hora do cadastro, sem expor nenhum dado
     // clínico/pessoal (nome, telefone etc. nunca entram aqui — só o id).
