@@ -681,7 +681,7 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
             <label data-i18n style="display:block;font-weight:600;margin-bottom:4px;">Anexar exame em PDF (preenche automaticamente)</label>
             <input type="file" id="exame-pdf-file" accept="application/pdf" onchange="lerPdfExameEPreencher()">
             <div id="exame-pdf-status" class="meta" style="display:none;margin-top:6px;"></div>
-            <div class="meta" data-i18n style="margin-top:4px;">Funciona para PDFs digitais (gerados pelo próprio laboratório). Não funciona em exames escaneados ou fotografados (sem OCR). Sempre confira os valores preenchidos antes de salvar — a leitura automática pode errar.</div>
+            <div class="meta" data-i18n style="margin-top:4px;">Funciona com PDFs digitais (mais rápido e confiável) e também com exames escaneados ou fotografados, usando leitura por OCR no próprio navegador — pode ser mais lento e menos preciso. Sempre confira os valores preenchidos antes de salvar — a leitura automática pode errar.</div>
           </div>
           <input id="lab-search" placeholder="Buscar exame (ex: glicose, TSH, hemograma)" data-i18n-ph oninput="renderLabList()" style="margin-bottom:6px;">
           <a href="#" data-i18n onclick="document.getElementById('lab-search').value='hemograma'; renderLabList(); return false;" style="display:inline-block;color:var(--primary);font-size:.82rem;margin-bottom:8px;">Ver hemograma completo (todos os campos)</a>
@@ -1282,6 +1282,9 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
      automaticamente os valores de laboratório a partir de um PDF digital (não
      funciona em exames escaneados/fotografados, que não têm texto embutido). -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<!-- Tesseract.js: OCR 100% no navegador (gratuito, sem backend), usado só quando o PDF
+     anexado é uma imagem escaneada/fotografada e não tem texto embutido para o pdf.js ler. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.2/tesseract.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
@@ -1674,7 +1677,7 @@ const DICIONARIO_ES = {
   "Usuário": "Usuario",
   "Usuário (sem espaços)": "Usuario (sin espacios)",
   "Anexar exame em PDF (preenche automaticamente)": "Adjuntar examen en PDF (completa automáticamente)",
-  "Funciona para PDFs digitais (gerados pelo próprio laboratório). Não funciona em exames escaneados ou fotografados (sem OCR). Sempre confira os valores preenchidos antes de salvar — a leitura automática pode errar.": "Funciona para PDFs digitales (generados por el propio laboratorio). No funciona en exámenes escaneados o fotografiados (sin OCR). Siempre revise los valores completados antes de guardar — la lectura automática puede fallar.",
+  "Funciona com PDFs digitais (mais rápido e confiável) e também com exames escaneados ou fotografados, usando leitura por OCR no próprio navegador — pode ser mais lento e menos preciso. Sempre confira os valores preenchidos antes de salvar — a leitura automática pode errar.": "Funciona con PDFs digitales (más rápido y confiable) y también con exámenes escaneados o fotografiados, usando lectura por OCR en el propio navegador — puede ser más lento y menos preciso. Siempre revise los valores completados antes de guardar — la lectura automática puede fallar.",
   "Valores de laboratório": "Valores de laboratorio",
   "Ver hemograma completo (todos os campos)": "Ver hemograma completo (todos los campos)",
   "Ver questionário completo": "Ver cuestionario completo",
@@ -4647,16 +4650,45 @@ async function lerPdfExameEPreencher(){
     pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     const buf=await arquivo.arrayBuffer();
     const pdf=await pdfjsLib.getDocument({data:buf}).promise;
-    let linhas=[];
+    let linhas=[]; const paginas=[];
     for(let p=1;p<=pdf.numPages;p++){
       const page=await pdf.getPage(p);
+      paginas.push(page);
       const textContent=await page.getTextContent();
       linhas=linhas.concat(agruparLinhasPdf(textContent));
     }
+    let viaOcr=false;
     const temTexto=linhas.join('').replace(/\s/g,'').length>20;
     if(!temTexto){
-      statusEl.textContent='Este PDF parece ser uma imagem escaneada (sem texto para ler) — não foi possível preencher automaticamente. Digite os valores manualmente abaixo.';
-      input.value=''; return;
+      // PDF sem texto embutido = provavelmente uma imagem escaneada/fotografada.
+      // Faz OCR página por página, 100% no navegador (Tesseract.js), sem enviar
+      // o arquivo a nenhum servidor e sem custo — mas é mais lento e menos
+      // preciso que ler o texto digital direto, por isso o aviso na tela.
+      if(typeof Tesseract==='undefined'){
+        statusEl.textContent='Este PDF parece ser uma imagem escaneada e o leitor de OCR não carregou agora (sem conexão?). Digite os valores manualmente abaixo.';
+        input.value=''; return;
+      }
+      viaOcr=true;
+      statusEl.textContent='Este PDF parece ser uma imagem escaneada — lendo com OCR no navegador, isso pode levar até 1 minuto…';
+      linhas=[];
+      const worker=await Tesseract.createWorker('por');
+      try{
+        for(const page of paginas){
+          const viewport=page.getViewport({scale:2});
+          const canvas=document.createElement('canvas');
+          canvas.width=viewport.width; canvas.height=viewport.height;
+          await page.render({canvasContext:canvas.getContext('2d'), viewport}).promise;
+          const resultado=await worker.recognize(canvas);
+          const texto=(resultado&&resultado.data&&resultado.data.text)||'';
+          linhas=linhas.concat(texto.split('\n').map(l=>l.trim()).filter(Boolean));
+        }
+      } finally {
+        try{ await worker.terminate(); }catch(e){}
+      }
+      if(linhas.join('').replace(/\s/g,'').length<10){
+        statusEl.textContent='Não foi possível reconhecer texto nem com OCR neste PDF escaneado (qualidade da digitalização?). Digite os valores manualmente abaixo.';
+        input.value=''; return;
+      }
     }
     const indice=montarIndiceAliasesExames();
     let preenchidos=0; const jaPreenchidosNesta=new Set();
@@ -4678,10 +4710,10 @@ async function lerPdfExameEPreencher(){
     renderLabList();
     agendarSalvarRascunho();
     if(preenchidos>0){
-      statusEl.textContent=`${preenchidos} exame(s) preenchido(s) automaticamente a partir do PDF. Revise os valores abaixo antes de salvar — a leitura automática pode conter erros.`;
-      registrarAuditoria('exames','Preenchimento automático de valores de laboratório a partir de PDF anexado ('+preenchidos+' exame(s)).');
+      statusEl.textContent=(viaOcr?'Lido por OCR (imagem escaneada). ':'')+`${preenchidos} exame(s) preenchido(s) automaticamente a partir do PDF. Revise os valores abaixo antes de salvar — a leitura automática pode conter erros${viaOcr?' (o OCR costuma errar mais do que a leitura de um PDF digital)':''}.`;
+      registrarAuditoria('exames','Preenchimento automático de valores de laboratório a partir de PDF anexado'+(viaOcr?' via OCR':'')+' ('+preenchidos+' exame(s)).');
     } else {
-      statusEl.textContent='Não foi possível reconhecer nenhum exame conhecido neste PDF. Digite os valores manualmente abaixo.';
+      statusEl.textContent=(viaOcr?'O OCR leu o PDF escaneado, mas não reconheceu nenhum exame conhecido (qualidade da imagem?). ':'Não foi possível reconhecer nenhum exame conhecido neste PDF. ')+'Digite os valores manualmente abaixo.';
     }
   }catch(e){
     console.error('Falha ao ler PDF de exame:', e);
