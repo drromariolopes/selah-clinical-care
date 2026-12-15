@@ -1,6 +1,13 @@
 {
-  "atualizadoEm": "2026-12-14T08:15:20.218Z",
+  "atualizadoEm": "2026-12-15T07:51:22.430Z",
   "oficiais": [
+    {
+      "titulo": "PAHO launches regional roadmap to strengthen action on air quality and health",
+      "link": "https://www.paho.org/en/news/14-12-2026-paho-launches-regional-roadmap-strengthen-action-air-quality-and-health",
+      "fonte": "OPAS/PAHO (Américas, incl. Brasil)",
+      "data": "Mon, 14 Dec 2026 20:18:09 +0000",
+      "imagem": "https://www.paho.org/sites/default/files/styles/max_650x650/public/2026/12/road-map-ai-quality-collage.jpg?itok=UK581Vvu"
+    },
     {
       "titulo": "La OPS pide reforzar la vacunación ante la expansión de la fiebre amarilla hacia nuevas zonas de las Américas",
       "link": "https://www.paho.org/es/noticias/11-12-2026-ops-pide-reforzar-vacunacion-ante-expansion-fiebre-amarilla-hacia-nuevas-zonas",
@@ -70,13 +77,6 @@
       "fonte": "OPAS/PAHO (Américas, incl. Brasil)",
       "data": "Tue, 08 Dec 2026 16:00:44 +0000",
       "imagem": "https://www.paho.org/sites/default/files/styles/max_650x650/public/2026/12/grasas-trans-1250-833.jpg?itok=SGmifKai"
-    },
-    {
-      "titulo": "Organismos internacionales lanzan proyecto PIVOT para anticipar amenazas sanitarias y fortalecer la prevención de futuras pandemias en América Latina y el Caribe",
-      "link": "https://www.paho.org/es/noticias/4-12-2026-organismos-internacionales-lanzan-proyecto-pivot-para-anticipar-amenazas",
-      "fonte": "OPAS/PAHO (Américas, incl. Brasil)",
-      "data": "Fri, 04 Dec 2026 19:39:27 +0000",
-      "imagem": "https://www.paho.org/sites/default/files/styles/max_650x650/public/2026/12/261204-news-pivot-launch-pan-900x600.jpg?itok=-3c83JHa"
     },
     {
       "titulo": "Outbreak of Shiga Toxin-Producing Escherichia coli O157:H7 Infections Associated with Untreated Recreational Water - California, June-July 2025",
@@ -164,12 +164,6 @@
           "data": "2026 Dec 8"
         },
         {
-          "titulo": "Screening for adverse childhood experiences in pediatric clinical settings: a scoping review of tools, implementation strategies, and evidence gaps.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43140119/",
-          "fonte": "PubMed · BMC pediatrics",
-          "data": "2026 Sep 15"
-        },
-        {
           "titulo": "Substance Use and Youth Involved in the Juvenile Legal System: Clinical Considerations for the Pediatrician.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43138478/",
           "fonte": "PubMed · Pediatric annals",
@@ -180,12 +174,36 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43138477/",
           "fonte": "PubMed · Pediatric annals",
           "data": "2026 Dec"
+        },
+        {
+          "titulo": "Neurodevelopmental Disabilities and the Juvenile Legal System: Practical Guidance for Pediatric Clinicians.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43138473/",
+          "fonte": "PubMed · Pediatric annals",
+          "data": "2026 Dec"
         }
       ]
     },
     "cirurgia": {
       "nome": "Cirurgia",
       "itens": [
+        {
+          "titulo": "The influence of different types of intraocular lenses on the development of posterior capsular opacification: a systematic review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43173462/",
+          "fonte": "PubMed · BMC ophthalmology",
+          "data": "2026 Sep 22"
+        },
+        {
+          "titulo": "SGLT2 inhibitors and post-ablation atrial fibrillation recurrence and cardiac remodeling in patients with atrial fibrillation and type 2 diabetes mellitus: a cohort study and meta-analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43173364/",
+          "fonte": "PubMed · BMC cardiovascular disorders",
+          "data": "2026 Sep 23"
+        },
+        {
+          "titulo": "[Enhanced rehabilitation for surgical gastrointestinal emergencies: a study on actual enrollment rates in Amiens (Poprauc)].",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43172847/",
+          "fonte": "PubMed · Revue de l'infirmiere",
+          "data": "2026 Dec"
+        },
         {
           "titulo": "Cephalomedullary Nailing for the Treatment of Trochanteric Femur Fractures With Special Reference to Anteromedial Cortical Support Reduction: Technical Tips to Improve Postoperative Stability and Clinical Outcomes.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43172680/",
@@ -203,24 +221,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43172282/",
           "fonte": "PubMed · Medicine",
           "data": "2026 Dec 11"
-        },
-        {
-          "titulo": "Pregnancy despite an intact septate hymen after non-penetrative intercourse: A case report with literature review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43172280/",
-          "fonte": "PubMed · Medicine",
-          "data": "2026 Dec 11"
-        },
-        {
-          "titulo": "Endovascular stent graft repair for traumatic peripheral artery injury in a critically Ill patient: A case report and review of the literature.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43172278/",
-          "fonte": "PubMed · Medicine",
-          "data": "2026 Dec 11"
-        },
-        {
-          "titulo": "Extracorporeal membrane oxygenation and blood purification treat cardiogenic shock due to diphenhydramine overdose: A case report and literature review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43172264/",
-          "fonte": "PubMed · Medicine",
-          "data": "2026 Dec 11"
         }
       ]
     },
@@ -231,6 +231,12 @@
           "titulo": "The Asia Oceania Federation of Obstetrics and Gynaecology (AOFOG) Statement on Optimizing Caesarean Delivery Rates.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43082010/",
           "fonte": "PubMed · The journal of obstetrics and gynaecology research",
+          "data": "2026 Dec"
+        },
+        {
+          "titulo": "Translational science in modern gynecologic oncology trials.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43019614/",
+          "fonte": "PubMed · Gynecologic oncology",
           "data": "2026 Dec"
         },
         {
@@ -246,22 +252,16 @@
           "data": "2026 Nov 1"
         },
         {
+          "titulo": "Defining quality care in gynecologic cancers: A Society of Gynecologic Oncology review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/42966331/",
+          "fonte": "PubMed · Gynecologic oncology",
+          "data": "2026 Dec"
+        },
+        {
           "titulo": "Part 2: Impact of cardiovascular disease and health disparities in the obstetric population.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/42932974/",
           "fonte": "PubMed · Advances in physiology education",
           "data": "2026 Dec 1"
-        },
-        {
-          "titulo": "Comprehensive Centers of Excellence for Women's Cardiovascular Care: A Science Advisory From the American Heart Association, American Academy of Pediatrics, American College of Obstetricians and Gynecologists, and Society for Maternal-Fetal Medicine.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/42929153/",
-          "fonte": "PubMed · Circulation",
-          "data": "2026 Dec"
-        },
-        {
-          "titulo": "A Female-Specific Life Course Approach to the Prevention and Management of Cardiovascular Disease: A Presidential Advisory From the American Heart Association, American Academy of Pediatrics, American College of Obstetricians and Gynecologists, and Society for Maternal-Fetal Medicine.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/42929148/",
-          "fonte": "PubMed · Circulation",
-          "data": "2026 Dec"
         }
       ]
     },
@@ -340,10 +340,10 @@
           "data": "2026 Dec 10"
         },
         {
-          "titulo": "Integrated systems from small molecule modulators to next generation cell engineering: the emerging frontier in immuno oncology.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43167869/",
-          "fonte": "PubMed · Cell communication and signaling : CCS",
-          "data": "2026 Sep 15"
+          "titulo": "Central Nervous System Cancers, Version 4.2026, NCCN Clinical Practice Guidelines In Oncology.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43165961/",
+          "fonte": "PubMed · Journal of the National Comprehensive Cancer Network : JNCCN",
+          "data": "2026 Dec"
         }
       ]
     },
