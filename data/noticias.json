@@ -1,6 +1,13 @@
 {
-  "atualizadoEm": "2026-12-15T07:51:22.430Z",
+  "atualizadoEm": "2026-12-16T06:51:51.087Z",
   "oficiais": [
+    {
+      "titulo": "Surveillance Summaries: Cryptosporidiosis Outbreak Transmission Patterns - United States, 2018-2024",
+      "link": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=342778&c=767114",
+      "fonte": "CDC · MMWR (EUA)",
+      "data": "Tue, 15 Dec 2026 18:00:00 GMT",
+      "imagem": ""
+    },
     {
       "titulo": "PAHO launches regional roadmap to strengthen action on air quality and health",
       "link": "https://www.paho.org/en/news/14-12-2026-paho-launches-regional-roadmap-strengthen-action-air-quality-and-health",
@@ -79,13 +86,6 @@
       "imagem": "https://www.paho.org/sites/default/files/styles/max_650x650/public/2026/12/grasas-trans-1250-833.jpg?itok=SGmifKai"
     },
     {
-      "titulo": "Outbreak of Shiga Toxin-Producing Escherichia coli O157:H7 Infections Associated with Untreated Recreational Water - California, June-July 2025",
-      "link": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=342778&c=766975",
-      "fonte": "CDC · MMWR (EUA)",
-      "data": "Thu, 03 Dec 2026 18:00:00 GMT",
-      "imagem": ""
-    },
-    {
       "titulo": "Circulating vaccine-derived poliovirus type 1 – Syrian Arab Republic",
       "link": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON628",
       "fonte": "OMS · Disease Outbreak News (mundo)",
@@ -117,12 +117,6 @@
           "data": "2026 Oct"
         },
         {
-          "titulo": "Trauma anaesthesia in Aotearoa New Zealand: an opportunity for greater multidisciplinary integration.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43165801/",
-          "fonte": "PubMed · The New Zealand medical journal",
-          "data": "2026 Dec 11"
-        },
-        {
           "titulo": "What Is the Prevalence of Chronic Wounds Among Patients Presenting to Emergency Departments? A Systematic Review.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43162178/",
           "fonte": "PubMed · International wound journal",
@@ -139,12 +133,24 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43147917/",
           "fonte": "PubMed · Circulation",
           "data": "2026 Dec 8"
+        },
+        {
+          "titulo": "Stroke in women: risk factors and emergency department management.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43147024/",
+          "fonte": "PubMed · Emergency medicine practice",
+          "data": "2026 Dec 15"
         }
       ]
     },
     "pediatria": {
       "nome": "Pediatria",
       "itens": [
+        {
+          "titulo": "Multimodal Preoperative Care in Paediatric Surgery: Prehabilitation and Medical Optimisation-A Narrative Review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43174867/",
+          "fonte": "PubMed · Nutrients",
+          "data": "2026 Nov 22"
+        },
         {
           "titulo": "[Narrative medicine in pediatrics: a feasibility study at the pediatrics division of the Bordeaux University Hospital].",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43167034/",
@@ -174,12 +180,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43138477/",
           "fonte": "PubMed · Pediatric annals",
           "data": "2026 Dec"
-        },
-        {
-          "titulo": "Neurodevelopmental Disabilities and the Juvenile Legal System: Practical Guidance for Pediatric Clinicians.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43138473/",
-          "fonte": "PubMed · Pediatric annals",
-          "data": "2026 Dec"
         }
       ]
     },
@@ -187,40 +187,40 @@
       "nome": "Cirurgia",
       "itens": [
         {
-          "titulo": "The influence of different types of intraocular lenses on the development of posterior capsular opacification: a systematic review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43173462/",
-          "fonte": "PubMed · BMC ophthalmology",
-          "data": "2026 Sep 22"
+          "titulo": "DuoStim and AMH-Guided Strategies in Poor Responders: A Molecular and Clinical Perspective.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43176254/",
+          "fonte": "PubMed · International journal of molecular sciences",
+          "data": "2026 Nov 28"
         },
         {
-          "titulo": "SGLT2 inhibitors and post-ablation atrial fibrillation recurrence and cardiac remodeling in patients with atrial fibrillation and type 2 diabetes mellitus: a cohort study and meta-analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43173364/",
-          "fonte": "PubMed · BMC cardiovascular disorders",
-          "data": "2026 Sep 23"
+          "titulo": "Mesenchymal Stromal/Stem Cell-Derived Extracellular Vesicles for Spinal Cord Injury: Scar Remodeling, Axonal Repair, and Clinical Translation.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43176176/",
+          "fonte": "PubMed · International journal of molecular sciences",
+          "data": "2026 Nov 26"
         },
         {
-          "titulo": "[Enhanced rehabilitation for surgical gastrointestinal emergencies: a study on actual enrollment rates in Amiens (Poprauc)].",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43172847/",
-          "fonte": "PubMed · Revue de l'infirmiere",
-          "data": "2026 Dec"
+          "titulo": "Stem Cell Therapy for Orthopedic Sport-Related Injuries and Chronic Conditions.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43176048/",
+          "fonte": "PubMed · International journal of molecular sciences",
+          "data": "2026 Nov 24"
         },
         {
-          "titulo": "Cephalomedullary Nailing for the Treatment of Trochanteric Femur Fractures With Special Reference to Anteromedial Cortical Support Reduction: Technical Tips to Improve Postoperative Stability and Clinical Outcomes.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43172680/",
-          "fonte": "PubMed · Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
-          "data": "2026 Dec 1"
+          "titulo": "Systemic-to-Lesion Immunomodulation by Intravenous Stem Cell and Extracellular Vesicle Therapy in Spinal Cord Injury.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43176030/",
+          "fonte": "PubMed · International journal of molecular sciences",
+          "data": "2026 Nov 24"
         },
         {
-          "titulo": "Assessing the Effects of Preoperative Optimization Using GLP-1 Agonists on Perioperative Outcomes After Spinal Surgery: A Systematic Review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43172671/",
-          "fonte": "PubMed · Journal of the American Academy of Orthopaedic Surgeons. Global research & reviews",
-          "data": "2026 Dec 1"
+          "titulo": "Microbiome-Epigenome Crosstalk and Early-Life Molecular Memory: From Pregnancy Complications to Neonatal Adaptation.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43175951/",
+          "fonte": "PubMed · International journal of molecular sciences",
+          "data": "2026 Nov 21"
         },
         {
-          "titulo": "Preoperative CT recognition of perforated Meckel's diverticulitis in an elderly patient: A case report and review of recent literature on elderly patients.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43172282/",
-          "fonte": "PubMed · Medicine",
-          "data": "2026 Dec 11"
+          "titulo": "Vitamin C to Prevent Organ Dysfunction After Cardiac Surgery: A Scoping Review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43175036/",
+          "fonte": "PubMed · Nutrients",
+          "data": "2026 Dec 4"
         }
       ]
     },
@@ -287,12 +287,6 @@
           "data": "2026 Nov 30"
         },
         {
-          "titulo": "Cross-national clinical exchange in child psychiatry across cultural contexts and mental health systems: a scoping review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43145421/",
-          "fonte": "PubMed · BMC medical education",
-          "data": "2026 Sep 16"
-        },
-        {
           "titulo": "[Dynamical systems theory in psychiatry].",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43138590/",
           "fonte": "PubMed · Medecine sciences : M/S",
@@ -303,12 +297,24 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43138478/",
           "fonte": "PubMed · Pediatric annals",
           "data": "2026 Dec"
+        },
+        {
+          "titulo": "Sexual and Reproductive Health Care for Youth Involved in the Juvenile Legal System: Special Considerations Across Community Clinical Touchpoints.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43138474/",
+          "fonte": "PubMed · Pediatric annals",
+          "data": "2026 Dec"
         }
       ]
     },
     "clinica": {
       "nome": "Clínica Médica",
       "itens": [
+        {
+          "titulo": "Bringing Ferroptosis to the Haematology Clinic: Therapeutic Strategies, Biomarkers, and Methodological Caveats.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43176003/",
+          "fonte": "PubMed · International journal of molecular sciences",
+          "data": "2026 Nov 23"
+        },
         {
           "titulo": "Translation of Artificial Intelligence in Colonoscopy.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43171328/",
@@ -338,12 +344,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43170459/",
           "fonte": "PubMed · Journal of the American College of Cardiology",
           "data": "2026 Dec 10"
-        },
-        {
-          "titulo": "Central Nervous System Cancers, Version 4.2026, NCCN Clinical Practice Guidelines In Oncology.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43165961/",
-          "fonte": "PubMed · Journal of the National Comprehensive Cancer Network : JNCCN",
-          "data": "2026 Dec"
         }
       ]
     },
@@ -389,62 +389,5 @@
       ]
     }
   },
-  "carreiraNoticias": [
-    {
-      "titulo": "Revalida 2026/2: divulgado resultado definitivo da primeira etapa",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-divulgado-resultado-definitivo-da-primeira-etapa",
-      "fonte": "INEP · Revalida",
-      "data": "2026-12-04",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-divulgado-resultado-definitivo-da-primeira-etapa/portal-03-07-ii.png/@@images/c154115c-a273-4c81-a8ef-3a7ac1cf22d5.png"
-    },
-    {
-      "titulo": "Enamed 2026: Inep divulga resultados e gabarito definitivo",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-inep-divulga-resultados-e-gabarito-definitivo",
-      "fonte": "INEP · ENAMED",
-      "data": "2026-12-04",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-inep-divulga-resultados-e-gabarito-definitivo/portal-16-06-1.png/@@images/f7221ece-563c-4853-a0a4-9db863f8cb17.png"
-    },
-    {
-      "titulo": "Inep anuncia segunda etapa do Revalida para 14 de março de 2027",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/inep-anuncia-segunda-etapa-do-revalida-para-14-de-marco-de-2027",
-      "fonte": "INEP · Revalida",
-      "data": "2026-11-12",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/inep-anuncia-segunda-etapa-do-revalida-para-14-de-marco-de-2027/portal-10-07-ii.png/@@images/6715524e-3e8c-4884-8bc3-66b63fc64727.png"
-    },
-    {
-      "titulo": "Lula sanciona lei do Enamed como requisito para exercer medicina",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/lula-sanciona-lei-do-enamed-como-requisito-para-exercer-medicina",
-      "fonte": "INEP · ENAMED",
-      "data": "2026-11-06",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/lula-sanciona-lei-do-enamed-como-requisito-para-exercer-medicina/lula-sanciona-lei-do-enamed-1.jpeg/@@images/a7e45c6f-5ed6-48ae-99a8-020647e9f4a3.jpeg"
-    },
-    {
-      "titulo": "Enamed 2026: Inep divulga gabarito preliminar da reaplicação",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-inep-divulga-gabarito-preliminar-da-reaplicacao-da-prova",
-      "fonte": "INEP · ENAMED",
-      "data": "2026-10-20",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-inep-divulga-gabarito-preliminar-da-reaplicacao-da-prova/portal-14-05.png/@@images/2f162bb7-1e33-439c-8943-e708fc35ef7b.png"
-    },
-    {
-      "titulo": "Revalida 2026/2: resultado de pedidos que dão direito à isenção sai em 19/10",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-resultado-de-pedidos-que-dao-direito-a-isencao-sai-em-19-10",
-      "fonte": "INEP · Revalida",
-      "data": "2026-10-16",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-resultado-de-pedidos-que-dao-direito-a-isencao-sai-em-19-10/portal-10-07-v1.png/@@images/e3d5777a-e54f-49f2-b916-3d16d61aa84e.png"
-    },
-    {
-      "titulo": "Reaplicação do Enamed 2026 acontece neste domingo (18)",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/reaplicacao-do-enamed-2026-acontece-neste-domingo-18",
-      "fonte": "INEP · ENAMED",
-      "data": "2026-10-16",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/reaplicacao-do-enamed-2026-acontece-neste-domingo-18/portal-16-06-1.png/@@images/83c3741c-695e-47d4-9762-effb4f3b4afe.png"
-    },
-    {
-      "titulo": "Revalida 2026/2: resultado da análise da documentação da 1ª etapa está disponível",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-resultado-da-analise-da-documentacao-da-1a-etapa-esta-disponivel",
-      "fonte": "INEP · Revalida",
-      "data": "2026-10-09",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-resultado-da-analise-da-documentacao-da-1a-etapa-esta-disponivel/portal-10-07-ii.png/@@images/22250922-d8b0-40e7-a501-ad209501893b.png"
-    }
-  ]
+  "carreiraNoticias": []
 }
