@@ -2176,6 +2176,7 @@ const ICONE_CARREIRA_MALETA = '<svg viewBox="0 0 24 24" fill="none" stroke="curr
 const LINKS_CARREIRA = [
   { titulo:'Revalida (INEP) — notícias oficiais', fonte:'Brasil · gov.br/inep', descricao:'Etapas, resultados e cronograma do exame de revalidação de diploma médico estrangeiro.', link:'https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida', icone:ICONE_CARREIRA_DIPLOMA },
   { titulo:'ENAMED (INEP) — notícias oficiais', fonte:'Brasil · gov.br/inep', descricao:'Exame Nacional de Avaliação da Formação Médica.', link:'https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed', icone:ICONE_CARREIRA_DIPLOMA },
+  { titulo:'Programa Mais Médicos — informes oficiais', fonte:'Brasil · Ministério da Saúde', descricao:'Editais, convocatórias e balanços do programa de provimento médico do SUS.', link:'https://www.gov.br/saude/pt-br/composicao/sgtes/mais-medicos', icone:ICONE_CARREIRA_MALETA },
   { titulo:'CONAREM — normativas e convocatórias', fonte:'Paraguai · Instituto Nacional de Salud', descricao:'Residências médicas no Paraguai: editais, cronogramas e circulares oficiais.', link:'https://ins.gov.py/conarem-normativas/', icone:ICONE_CARREIRA_PREDIO },
   { titulo:'Concurso Nacional Unificado — editais', fonte:'Brasil · gov.br/gestão', descricao:'Editais de concursos públicos federais, incluindo vagas na área da saúde.', link:'https://www.gov.br/gestao/pt-br/concursonacional/editais', icone:ICONE_CARREIRA_MALETA },
   { titulo:'Llamados a concurso (DNCP)', fonte:'Paraguai · Dirección Nacional de Contrataciones Públicas', descricao:'Convocatórias públicas, incluindo contratação de profissionais de saúde.', link:'https://contrataciones.gov.py/', icone:ICONE_CARREIRA_MALETA }
@@ -2261,7 +2262,7 @@ function renderNoticiasView(){
       return {id:id, nome:(noticiasDados.especialidades[id]&&noticiasDados.especialidades[id].nome)||id};
     })
   ).concat([{id:'carreira', nome:'Carreira: CONAREM e Concursos Públicos', estatico:true}]);
-  grupos.splice(1, 0, {id:'revalida', nome:'Revalida / ENAMED — Últimas notícias'});
+  grupos.splice(1, 0, {id:'revalida', nome:'Revalida / ENAMED / Mais Médicos — Últimas notícias'});
   const totalGeral = (noticiasDados.oficiais||[]).length + (noticiasDados.carreiraNoticias||[]).length + grupos.slice(2,-1).reduce(function(s,g){ return s+((noticiasDados.especialidades[g.id]&&noticiasDados.especialidades[g.id].itens)||[]).length; },0) + LINKS_CARREIRA.length;
   const tabsHtml = '<button type="button" class="noticias-tab'+(noticiaFiltroAtivo==='todas'?' ativa':'')+'" onclick="filtrarNoticias(\'todas\')">'+ICONE_NOTICIA_TODAS+'Todas<span class="contagem">('+totalGeral+')</span></button>' +
     grupos.map(function(g){
@@ -2283,7 +2284,7 @@ function renderNoticiasView(){
         '<div class="links-carreira">'+listaCarreira+'</div></div>';
     }
     const itens = g.id==='oficiais' ? (noticiasDados.oficiais||[]) : (g.id==='revalida' ? (noticiasDados.carreiraNoticias||[]) : ((noticiasDados.especialidades[g.id]&&noticiasDados.especialidades[g.id].itens)||[]));
-    const vazioMsg = g.id==='revalida' ? 'Sem notícias novas do Revalida/ENAMED no momento — confira a página oficial na aba "Carreira".' : 'Sem novidades nesta categoria no momento.';
+    const vazioMsg = g.id==='revalida' ? 'Sem notícias novas do Revalida/ENAMED/Mais Médicos no momento — confira a página oficial na aba "Carreira".' : 'Sem novidades nesta categoria no momento.';
     const lista = itens.length ? itens.map(function(it){
       const recente = ehNoticiaRecente(it.data) ? '<span class="tag-recente">Recente</span>' : '';
       // No Revalida/ENAMED usamos uma ilustração genérica fixa (não é foto real da notícia)
@@ -2315,7 +2316,7 @@ function renderNoticiasView(){
     return '<div class="noticias-secao'+(g.id==='oficiais'?' alerta':'')+(g.id==='revalida'?' revalida':'')+'">'+tituloSecao+'<div class="noticias-lista">'+anuncios+lista+'</div></div>';
   }).join('');
   el.innerHTML = '<h1>Notícias e Protocolos Clínicos</h1>' +
-    '<div class="noticias-atualizado">Atualizado automaticamente em '+escHtml(quando)+' · fontes: PubMed/NCBI, OMS, OPAS/PAHO, CDC (MMWR) e INEP (Revalida/ENAMED)</div>' +
+    '<div class="noticias-atualizado">Atualizado automaticamente em '+escHtml(quando)+' · fontes: PubMed/NCBI, OMS, OPAS/PAHO, CDC (MMWR), INEP (Revalida/ENAMED) e Agência Senado (Mais Médicos)</div>' +
     '<div class="noticias-tabs">'+tabsHtml+'</div>' +
     '<div>'+secoesHtml+'</div>';
 }
@@ -6869,11 +6870,16 @@ function sanitizeNomeArquivo(s){
   const semAcento = (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'');
   return semAcento.replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,60);
 }
-// Número de prontuário estável do paciente: derivado do próprio ID do
-// documento no Firestore (já único e definitivo), não um contador separado —
-// evita condição de corrida entre cadastros simultâneos e não exige migração
-// de dados antigos, pois funciona para qualquer paciente já existente.
+// Número de prontuário do paciente: baseado no documento cadastrado (CPF,
+// para pacientes no Brasil, ou C.I., para pacientes no Paraguai), para que
+// o mesmo documento sempre gere o mesmo número de prontuário — garantindo
+// um único prontuário por pessoa, mesmo que ela apareça em mais de um
+// cadastro. Se o paciente ainda não tem CPF nem C.I. cadastrado, cai de
+// volta no ID do documento no Firestore (único e definitivo), para nunca
+// ficar sem número.
 function numeroProntuario(p){
+  const documento = ((p&&(p.cpf||p.ci))||'').replace(/[^a-zA-Z0-9]/g,'').toUpperCase();
+  if(documento) return 'PRONT-' + documento;
   const base = ((p&&p.id)||'').replace(/[^a-zA-Z0-9]/g,'').toUpperCase();
   return 'PRONT-' + (base ? base.slice(0,8) : '00000000');
 }
