@@ -392,6 +392,13 @@ a.btn{display:inline-block;text-decoration:none;box-sizing:border-box;}
 
   <!-- INÍCIO (dashboard) -->
   <div class="panel clinico-only" id="panel-inicio">
+    <div class="card" style="width:100%;">
+      <h3 style="font-size:.95rem;margin:0 0 10px;" data-i18n>Pesquisar no Google</h3>
+      <form onsubmit="pesquisarGoogleInicio(event)" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input type="text" id="inicio-busca-google" data-i18n-ph placeholder="Digite o que deseja pesquisar..." style="flex:1;min-width:200px;">
+        <button type="submit" class="btn small" data-i18n>🔎 Pesquisar</button>
+      </form>
+    </div>
     <div class="card">
       <h3 style="font-size:.95rem;margin:0 0 10px;" data-i18n>Resumo do dia</h3>
       <div id="dash-resumo" style="display:flex;gap:16px;flex-wrap:wrap;"></div>
@@ -1623,6 +1630,9 @@ const DICIONARIO_ES = {
   "Hipótese diagnóstica complementar (CID-11)": "Hipótesis diagnóstica complementaria (CIE-11)",
   "🔎 Pesquisar CID-11 no Google (site oficial da OMS)": "🔎 Buscar CIE-11 en Google (sitio oficial de la OMS)",
   "A pesquisa abre em uma nova aba, restrita ao site oficial da OMS (icd.who.int), usando o texto digitado acima (ou, se vazio, uma busca geral pela CID-11). O código e a descrição encontrados devem ser copiados manualmente para o campo acima.": "La búsqueda se abre en una nueva pestaña, restringida al sitio oficial de la OMS (icd.who.int), usando el texto escrito arriba (o, si está vacío, una búsqueda general de la CIE-11). El código y la descripción encontrados deben copiarse manualmente al campo de arriba.",
+  "Pesquisar no Google": "Buscar en Google",
+  "🔎 Pesquisar": "🔎 Buscar",
+  "Digite o que deseja pesquisar...": "Escriba lo que desea buscar...",
   "Plano terapêutico": "Plan terapéutico",
   "Esqueci minha senha": "Olvidé mi contraseña",
   "Estado civil": "Estado civil",
@@ -4884,6 +4894,16 @@ let cidSelecionados=[];
 // continua sendo de digitação livre (abaixo), com um atalho de pesquisa no
 // Google restrito ao site oficial da OMS (icd.who.int) para ajudar a
 // localizar o código certo.
+// Pesquisa direto no Google a partir do painel "Início": abre o resultado
+// em uma nova aba, sem sair do SELAH, seguindo o mesmo padrão já usado na
+// pesquisa de CID-11 acima.
+function pesquisarGoogleInicio(ev){
+  if(ev && ev.preventDefault) ev.preventDefault();
+  const termo=(document.getElementById('inicio-busca-google').value||'').trim();
+  if(!termo) return false;
+  window.open('https://www.google.com/search?q='+encodeURIComponent(termo), '_blank', 'noopener');
+  return false;
+}
 function pesquisarCid11Google(){
   const termo=(document.getElementById('pac-cid11').value||'').trim();
   const q=encodeURIComponent('site:icd.who.int '+(termo? termo+' ' : '')+'CID-11');
