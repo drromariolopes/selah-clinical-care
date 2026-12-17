@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-16T06:51:51.087Z",
+  "atualizadoEm": "2026-12-17T06:52:42.451Z",
   "oficiais": [
     {
       "titulo": "Surveillance Summaries: Cryptosporidiosis Outbreak Transmission Patterns - United States, 2018-2024",
@@ -164,6 +164,12 @@
           "data": "2026 Dec"
         },
         {
+          "titulo": "Clinical Boundaries and Appropriate Use of Lung Ultrasound in Pediatrics: A Delphi Study.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43162190/",
+          "fonte": "PubMed · Pediatric pulmonology",
+          "data": "2026 Dec"
+        },
+        {
           "titulo": "Evidence and value of pediatric robotic surgery: an umbrella review and claim-calibration analysis.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43149834/",
           "fonte": "PubMed · Journal of robotic surgery",
@@ -174,12 +180,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43138478/",
           "fonte": "PubMed · Pediatric annals",
           "data": "2026 Dec"
-        },
-        {
-          "titulo": "A Primary Care Pediatrician's Approach to Vegetarian and Vegan Diets.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43138477/",
-          "fonte": "PubMed · Pediatric annals",
-          "data": "2026 Dec"
         }
       ]
     },
@@ -187,40 +187,40 @@
       "nome": "Cirurgia",
       "itens": [
         {
-          "titulo": "DuoStim and AMH-Guided Strategies in Poor Responders: A Molecular and Clinical Perspective.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43176254/",
-          "fonte": "PubMed · International journal of molecular sciences",
-          "data": "2026 Nov 28"
+          "titulo": "Who truly benefits from perioperative immunotherapy in resectable gastric cancer? Biomarkers, clinical features, and dynamic treatment selection.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43178833/",
+          "fonte": "PubMed · Frontiers in immunology",
+          "data": "2026"
         },
         {
-          "titulo": "Mesenchymal Stromal/Stem Cell-Derived Extracellular Vesicles for Spinal Cord Injury: Scar Remodeling, Axonal Repair, and Clinical Translation.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43176176/",
-          "fonte": "PubMed · International journal of molecular sciences",
-          "data": "2026 Nov 26"
+          "titulo": "Local vs systemic complement inhibition to ameliorate ischaemia-reperfusion injury in kidney transplantation.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43178441/",
+          "fonte": "PubMed · Frontiers in immunology",
+          "data": "2026"
         },
         {
-          "titulo": "Stem Cell Therapy for Orthopedic Sport-Related Injuries and Chronic Conditions.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43176048/",
-          "fonte": "PubMed · International journal of molecular sciences",
-          "data": "2026 Nov 24"
+          "titulo": "Immune surveillance failure in acute myeloid leukemia: mechanisms of escape and therapeutic restoration.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43178425/",
+          "fonte": "PubMed · Frontiers in immunology",
+          "data": "2026"
         },
         {
-          "titulo": "Systemic-to-Lesion Immunomodulation by Intravenous Stem Cell and Extracellular Vesicle Therapy in Spinal Cord Injury.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43176030/",
-          "fonte": "PubMed · International journal of molecular sciences",
-          "data": "2026 Nov 24"
+          "titulo": "Blood pressure management after reperfusion therapy in acute ischemic stroke: a systematic review and network meta-analysis of randomized controlled trials.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43178182/",
+          "fonte": "PubMed · Frontiers in neurology",
+          "data": "2026"
         },
         {
-          "titulo": "Microbiome-Epigenome Crosstalk and Early-Life Molecular Memory: From Pregnancy Complications to Neonatal Adaptation.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43175951/",
-          "fonte": "PubMed · International journal of molecular sciences",
-          "data": "2026 Nov 21"
+          "titulo": "Global landscape and shifting paradigms of graft-versus-host disease prophylaxis: a registry-based systematic review of clinical trials from 2006 to 2025.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43178086/",
+          "fonte": "PubMed · Frontiers in immunology",
+          "data": "2026"
         },
         {
-          "titulo": "Vitamin C to Prevent Organ Dysfunction After Cardiac Surgery: A Scoping Review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43175036/",
-          "fonte": "PubMed · Nutrients",
-          "data": "2026 Dec 4"
+          "titulo": "Targeting the NLRP3 Inflammasome in Liver Transplantation with Extended Criteria Donors: Molecular Regulation and Emerging Therapies.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43176663/",
+          "fonte": "PubMed · Cells",
+          "data": "2026 Dec 7"
         }
       ]
     },
@@ -389,5 +389,62 @@
       ]
     }
   },
-  "carreiraNoticias": []
+  "carreiraNoticias": [
+    {
+      "titulo": "Enamed 2026 aponta melhoria na qualidade da formação médica no Brasil",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-aponta-melhoria-na-qualidade-da-formacao-medica-no-brasil",
+      "fonte": "INEP · ENAMED",
+      "data": "2026-12-16",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-aponta-melhoria-na-qualidade-da-formacao-medica-no-brasil/enamed-1.jpeg/@@images/4da4927c-25a2-4140-9b41-a6f043ed7041.jpeg"
+    },
+    {
+      "titulo": "Revalida 2026/2: divulgado resultado definitivo da primeira etapa",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-divulgado-resultado-definitivo-da-primeira-etapa",
+      "fonte": "INEP · Revalida",
+      "data": "2026-12-04",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-divulgado-resultado-definitivo-da-primeira-etapa/portal-03-07-ii.png/@@images/c154115c-a273-4c81-a8ef-3a7ac1cf22d5.png"
+    },
+    {
+      "titulo": "Enamed 2026: Inep divulga resultados e gabarito definitivo",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-inep-divulga-resultados-e-gabarito-definitivo",
+      "fonte": "INEP · ENAMED",
+      "data": "2026-12-04",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-inep-divulga-resultados-e-gabarito-definitivo/portal-16-06-1.png/@@images/f7221ece-563c-4853-a0a4-9db863f8cb17.png"
+    },
+    {
+      "titulo": "Inep anuncia segunda etapa do Revalida para 14 de março de 2027",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/inep-anuncia-segunda-etapa-do-revalida-para-14-de-marco-de-2027",
+      "fonte": "INEP · Revalida",
+      "data": "2026-11-12",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/inep-anuncia-segunda-etapa-do-revalida-para-14-de-marco-de-2027/portal-10-07-ii.png/@@images/6715524e-3e8c-4884-8bc3-66b63fc64727.png"
+    },
+    {
+      "titulo": "Lula sanciona lei do Enamed como requisito para exercer medicina",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/lula-sanciona-lei-do-enamed-como-requisito-para-exercer-medicina",
+      "fonte": "INEP · ENAMED",
+      "data": "2026-11-06",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/lula-sanciona-lei-do-enamed-como-requisito-para-exercer-medicina/lula-sanciona-lei-do-enamed-1.jpeg/@@images/a7e45c6f-5ed6-48ae-99a8-020647e9f4a3.jpeg"
+    },
+    {
+      "titulo": "Enamed 2026: Inep divulga gabarito preliminar da reaplicação",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-inep-divulga-gabarito-preliminar-da-reaplicacao-da-prova",
+      "fonte": "INEP · ENAMED",
+      "data": "2026-10-20",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-inep-divulga-gabarito-preliminar-da-reaplicacao-da-prova/portal-14-05.png/@@images/2f162bb7-1e33-439c-8943-e708fc35ef7b.png"
+    },
+    {
+      "titulo": "Revalida 2026/2: resultado de pedidos que dão direito à isenção sai em 19/10",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-resultado-de-pedidos-que-dao-direito-a-isencao-sai-em-19-10",
+      "fonte": "INEP · Revalida",
+      "data": "2026-10-16",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-resultado-de-pedidos-que-dao-direito-a-isencao-sai-em-19-10/portal-10-07-v1.png/@@images/e3d5777a-e54f-49f2-b916-3d16d61aa84e.png"
+    },
+    {
+      "titulo": "Revalida 2026/2: resultado da análise da documentação da 1ª etapa está disponível",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-resultado-da-analise-da-documentacao-da-1a-etapa-esta-disponivel",
+      "fonte": "INEP · Revalida",
+      "data": "2026-10-09",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-resultado-da-analise-da-documentacao-da-1a-etapa-esta-disponivel/portal-10-07-ii.png/@@images/22250922-d8b0-40e7-a501-ad209501893b.png"
+    }
+  ]
 }
