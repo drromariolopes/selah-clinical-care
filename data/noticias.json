@@ -1,6 +1,27 @@
 {
-  "atualizadoEm": "2026-12-17T06:52:42.451Z",
+  "atualizadoEm": "2026-12-18T06:52:40.189Z",
   "oficiais": [
+    {
+      "titulo": "Erratum: Vol. 75, No. SS-2",
+      "link": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=342778&c=767136",
+      "fonte": "CDC · MMWR (EUA)",
+      "data": "Thu, 17 Dec 2026 18:15:00 GMT",
+      "imagem": ""
+    },
+    {
+      "titulo": "Coccidioidomycosis (Valley Fever) Outbreak Among Construction Workers at a Solar Farm Construction Site - California, August 2024-April 2025",
+      "link": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=342778&c=767135",
+      "fonte": "CDC · MMWR (EUA)",
+      "data": "Thu, 17 Dec 2026 18:00:00 GMT",
+      "imagem": ""
+    },
+    {
+      "titulo": "Hepatitis C Outbreak Associated with Injectable Drug Diversion by an Infected Health Care Provider - New York City, 2024",
+      "link": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=342778&c=767134",
+      "fonte": "CDC · MMWR (EUA)",
+      "data": "Thu, 17 Dec 2026 18:00:00 GMT",
+      "imagem": ""
+    },
     {
       "titulo": "Surveillance Summaries: Cryptosporidiosis Outbreak Transmission Patterns - United States, 2018-2024",
       "link": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=342778&c=767114",
@@ -51,32 +72,11 @@
       "imagem": ""
     },
     {
-      "titulo": "Prevalence of Diabetic Retinopathy Assessments Among Adults with Diabetes - United States, 2022-2024",
-      "link": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=342778&c=767035",
-      "fonte": "CDC · MMWR (EUA)",
-      "data": "Thu, 10 Dec 2026 18:00:00 GMT",
-      "imagem": ""
-    },
-    {
-      "titulo": "Postexposure Prophylaxis for Bacillus anthracis Exposure Associated with Cow Necropsy - Utah, February 2026",
-      "link": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=342778&c=767034",
-      "fonte": "CDC · MMWR (EUA)",
-      "data": "Thu, 10 Dec 2026 18:00:00 GMT",
-      "imagem": ""
-    },
-    {
       "titulo": "PAHO warns dengue risk persists despite decline in cases, urges preparedness for potential El Niño impacts",
       "link": "https://www.paho.org/en/news/9-12-2026-paho-warns-dengue-risk-persists-despite-decline-cases-urges-preparedness-potential",
       "fonte": "OPAS/PAHO (Américas, incl. Brasil)",
       "data": "Wed, 09 Dec 2026 15:58:11 +0000",
       "imagem": "https://www.paho.org/sites/default/files/styles/max_650x650/public/2026/12/vigilancia.jpg?itok=opNcj4pE"
-    },
-    {
-      "titulo": "Surveillance Summaries: Pertussis Surveillance - United States, 2010-2025",
-      "link": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=342778&c=767031",
-      "fonte": "CDC · MMWR (EUA)",
-      "data": "Tue, 08 Dec 2026 18:00:00 GMT",
-      "imagem": ""
     },
     {
       "titulo": "Bermuda adopts ban on partially hydrogenated oils, advancing Caribbean efforts to protect heart health",
@@ -105,6 +105,18 @@
       "nome": "Medicina de Emergência",
       "itens": [
         {
+          "titulo": "Acute pharmacologic treatment versus observation for severe asymptomatic hypertension in emergency and acute care settings: a systematic review of short-term outcomes.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43193926/",
+          "fonte": "PubMed · BMC emergency medicine",
+          "data": "2026 Sep 24"
+        },
+        {
+          "titulo": "The Real-World Effects of Apps for Alerting Volunteer Responders in Out-of-Hospital Cardiac Arrest: Scoping Review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43185910/",
+          "fonte": "PubMed · JMIR cardio",
+          "data": "2026 Dec 14"
+        },
+        {
           "titulo": "High-flow nasal cannula versus conventional oxygen therapy in acute respiratory failure: An updated systematic review and meta-analysis of randomized controlled trials.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43172284/",
           "fonte": "PubMed · Medicine",
@@ -127,24 +139,18 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43156900/",
           "fonte": "PubMed · Frontiers in public health",
           "data": "2026"
-        },
-        {
-          "titulo": "2026 International Liaison Committee on Resuscitation Consensus on Science With Treatment Recommendations: Summary from the Basic Life Support; Advanced Life Support; Pediatric Life Support; Neonatal Life Support; Education, Implementation, and Teams; and First Aid Task Forces.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43147917/",
-          "fonte": "PubMed · Circulation",
-          "data": "2026 Dec 8"
-        },
-        {
-          "titulo": "Stroke in women: risk factors and emergency department management.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43147024/",
-          "fonte": "PubMed · Emergency medicine practice",
-          "data": "2026 Dec 15"
         }
       ]
     },
     "pediatria": {
       "nome": "Pediatria",
       "itens": [
+        {
+          "titulo": "Using Artificial Intelligence in Pediatric Nephrology: A Review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43193079/",
+          "fonte": "PubMed · Advances in kidney disease and health",
+          "data": "2026 Nov"
+        },
         {
           "titulo": "Multimodal Preoperative Care in Paediatric Surgery: Prehabilitation and Medical Optimisation-A Narrative Review.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43174867/",
@@ -174,12 +180,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43149834/",
           "fonte": "PubMed · Journal of robotic surgery",
           "data": "2026 Dec 8"
-        },
-        {
-          "titulo": "Substance Use and Youth Involved in the Juvenile Legal System: Clinical Considerations for the Pediatrician.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43138478/",
-          "fonte": "PubMed · Pediatric annals",
-          "data": "2026 Dec"
         }
       ]
     },
@@ -187,40 +187,40 @@
       "nome": "Cirurgia",
       "itens": [
         {
-          "titulo": "Who truly benefits from perioperative immunotherapy in resectable gastric cancer? Biomarkers, clinical features, and dynamic treatment selection.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43178833/",
+          "titulo": "Cerebral vasospasm following glioma surgery: a case report and systematic review of literature.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43197221/",
+          "fonte": "PubMed · Neurosurgical review",
+          "data": "2026 Dec 16"
+        },
+        {
+          "titulo": "Delphi Consensus Statement: Management of Common Invasive Fungal Infections in Adult Solid Organ Transplant Recipients in India.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43197149/",
+          "fonte": "PubMed · Mycopathologia",
+          "data": "2026 Dec 16"
+        },
+        {
+          "titulo": "[Benign prostatic hyperplasia: presenting symptoms, diagnosis, and approach to medical and surgical treatments].",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43196782/",
+          "fonte": "PubMed · Harefuah",
+          "data": "2026 Dec"
+        },
+        {
+          "titulo": "Feasibility and challenges of umbilical cord blood mononuclear cell therapy for autism spectrum disorder.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43195901/",
           "fonte": "PubMed · Frontiers in immunology",
           "data": "2026"
         },
         {
-          "titulo": "Local vs systemic complement inhibition to ameliorate ischaemia-reperfusion injury in kidney transplantation.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43178441/",
-          "fonte": "PubMed · Frontiers in immunology",
-          "data": "2026"
+          "titulo": "Endovascular Rectal Artery Embolisation for Symptomatic Goligher Grade II-III Internal Haemorrhoids: A Systematic Review of Clinical Outcomes, Technical Approaches, and Patient Selection.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43194731/",
+          "fonte": "PubMed · Annali italiani di chirurgia",
+          "data": "2026 Dec 10"
         },
         {
-          "titulo": "Immune surveillance failure in acute myeloid leukemia: mechanisms of escape and therapeutic restoration.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43178425/",
-          "fonte": "PubMed · Frontiers in immunology",
-          "data": "2026"
-        },
-        {
-          "titulo": "Blood pressure management after reperfusion therapy in acute ischemic stroke: a systematic review and network meta-analysis of randomized controlled trials.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43178182/",
-          "fonte": "PubMed · Frontiers in neurology",
-          "data": "2026"
-        },
-        {
-          "titulo": "Global landscape and shifting paradigms of graft-versus-host disease prophylaxis: a registry-based systematic review of clinical trials from 2006 to 2025.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43178086/",
-          "fonte": "PubMed · Frontiers in immunology",
-          "data": "2026"
-        },
-        {
-          "titulo": "Targeting the NLRP3 Inflammasome in Liver Transplantation with Extended Criteria Donors: Molecular Regulation and Emerging Therapies.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43176663/",
-          "fonte": "PubMed · Cells",
-          "data": "2026 Dec 7"
+          "titulo": "Failure to Rescue in Major Hepatobiliary and Pancreatic Surgery: Rescue Biology, System Capability, and an Interpretive Framework.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43194728/",
+          "fonte": "PubMed · Annali italiani di chirurgia",
+          "data": "2026 Dec 10"
         }
       ]
     },
@@ -269,6 +269,24 @@
       "nome": "Psiquiatria e Saúde Mental",
       "itens": [
         {
+          "titulo": "Ethical governance of digital and structured intraoperative family updates: a scoping review of consent, privacy, transparency and trust.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43194051/",
+          "fonte": "PubMed · BMC medical ethics",
+          "data": "2026 Sep 26"
+        },
+        {
+          "titulo": "[Between Survival and Recovery: Psychosomatic Aspects of Intensive Care Medicine].",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43188366/",
+          "fonte": "PubMed · Psychotherapie, Psychosomatik, medizinische Psychologie",
+          "data": "2026 Dec"
+        },
+        {
+          "titulo": "Between Silence and Safety: Forest Therapy, Embodiment, and Mental Health in Integrative Psychiatry.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43187872/",
+          "fonte": "PubMed · Current psychiatry reports",
+          "data": "2026 Dec 15"
+        },
+        {
           "titulo": "Künstliche Intelligenz in der Schweizer Psychotherapielandschaft: Eine Umfrage und narrative Einordnung / Artificial Intelligence in the Swiss Psychotherapy Landscape: A Survey and Narrative Overview.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43168388/",
           "fonte": "PubMed · Zeitschrift fur Psychosomatische Medizin und Psychotherapie",
@@ -285,24 +303,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43145746/",
           "fonte": "PubMed · The South African journal of communication disorders = Die Suid-Afrikaanse tydskrif vir Kommunikasieafwykings",
           "data": "2026 Nov 30"
-        },
-        {
-          "titulo": "[Dynamical systems theory in psychiatry].",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43138590/",
-          "fonte": "PubMed · Medecine sciences : M/S",
-          "data": "2026 Nov"
-        },
-        {
-          "titulo": "Substance Use and Youth Involved in the Juvenile Legal System: Clinical Considerations for the Pediatrician.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43138478/",
-          "fonte": "PubMed · Pediatric annals",
-          "data": "2026 Dec"
-        },
-        {
-          "titulo": "Sexual and Reproductive Health Care for Youth Involved in the Juvenile Legal System: Special Considerations Across Community Clinical Touchpoints.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43138474/",
-          "fonte": "PubMed · Pediatric annals",
-          "data": "2026 Dec"
         }
       ]
     },
@@ -310,40 +310,40 @@
       "nome": "Clínica Médica",
       "itens": [
         {
-          "titulo": "Bringing Ferroptosis to the Haematology Clinic: Therapeutic Strategies, Biomarkers, and Methodological Caveats.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43176003/",
-          "fonte": "PubMed · International journal of molecular sciences",
-          "data": "2026 Nov 23"
+          "titulo": "Radiation Oncology in Nepal: Bridging the Gap Between Cancer Burden and Equitable Access.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43197985/",
+          "fonte": "PubMed · JCO global oncology",
+          "data": "2026 Dec"
         },
         {
-          "titulo": "Translation of Artificial Intelligence in Colonoscopy.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43171328/",
-          "fonte": "PubMed · Digestion",
-          "data": "2026 Dec 10"
+          "titulo": "Natural Language Processing and Large Language Models in Nephrology.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43193081/",
+          "fonte": "PubMed · Advances in kidney disease and health",
+          "data": "2026 Nov"
         },
         {
-          "titulo": "The use of virtual care in classical hematology to overcome geographic and resource limitations.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43171206/",
-          "fonte": "PubMed · Hematology. American Society of Hematology. Education Program",
-          "data": "2026 Dec 11"
+          "titulo": "Using Artificial Intelligence in Pediatric Nephrology: A Review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43193079/",
+          "fonte": "PubMed · Advances in kidney disease and health",
+          "data": "2026 Nov"
         },
         {
-          "titulo": "Building hematology capacity globally.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43171185/",
-          "fonte": "PubMed · Hematology. American Society of Hematology. Education Program",
-          "data": "2026 Dec 11"
+          "titulo": "The Evolution of Digital Twins in Nephrology-Critical Care: A Narrative Review of Emerging Technologies and Clinical Applications.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43193077/",
+          "fonte": "PubMed · Advances in kidney disease and health",
+          "data": "2026 Nov"
         },
         {
-          "titulo": "The future of artificial intelligence in hematology: harnessing large language models for learning and practice.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43171183/",
-          "fonte": "PubMed · Hematology. American Society of Hematology. Education Program",
-          "data": "2026 Dec 11"
+          "titulo": "[S1 Guideline of the German Society of Neurogastroenterology and Motility (DGNM): Nutritional Management of Disorders of Gut-Brain Interaction (DGBI) - A Symptom-Oriented, Evidence-Based Approach to Clinical Practice].",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43192559/",
+          "fonte": "PubMed · Zeitschrift fur Gastroenterologie",
+          "data": "2026 Dec"
         },
         {
-          "titulo": "2026 ACC/AHA/AAFP/AANP/ACCP/ACOG/AMA/ASPC/PCNA Guideline on the Primary Prevention of Cardiovascular Disease: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43170459/",
+          "titulo": "2026 AHA/ACC/AMSSM/HRS/PACES/SCMR Guideline for the Management of Hypertrophic Cardiomyopathy: A Report of the American Heart Association/American College of Cardiology Joint Committee on Clinical Practice Guidelines.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43191139/",
           "fonte": "PubMed · Journal of the American College of Cardiology",
-          "data": "2026 Dec 10"
+          "data": "2026 Dec 14"
         }
       ]
     },
@@ -355,6 +355,12 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43171626/",
           "fonte": "PubMed · Critical care science",
           "data": "2026"
+        },
+        {
+          "titulo": "[Extending the working lives of older workers - the role of occupational health services].",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43162234/",
+          "fonte": "PubMed · Medycyna pracy",
+          "data": "2026 Dec 15"
         },
         {
           "titulo": "2026 ESAIC consensus document: end of life care, palliative medicine, and the anaesthetist. Paper 1: an ethical overview: In collaboration with the European Geriatric Medicine Society.",
@@ -379,17 +385,25 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43021743/",
           "fonte": "PubMed · Gut and liver",
           "data": "2026 Nov 15"
-        },
-        {
-          "titulo": "Promoting physical, mental, and social health during adolescence: a position statement and recommendations.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43006798/",
-          "fonte": "PubMed · Gynecological endocrinology : the official journal of the International Society of Gynecological Endocrinology",
-          "data": "2026 Dec 31"
         }
       ]
     }
   },
   "carreiraNoticias": [
+    {
+      "titulo": "Universidades federais lideram em medicina com conceito 4 ou 5",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/universidades-federais-lideram-em-medicina-com-conceito-4-ou-5",
+      "fonte": "INEP · ENAMED",
+      "data": "2026-12-17",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/universidades-federais-lideram-em-medicina-com-conceito-4-ou-5/portal-19-6-enamed.png/@@images/d01e216f-d396-49b2-9bab-29656cc081a3.png"
+    },
+    {
+      "titulo": "Prounistas e cotistas têm desempenho acima da média no Enamed",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/prounistas-e-cotistas-tem-desempenho-acima-da-media-no-enamed",
+      "fonte": "INEP · ENAMED",
+      "data": "2026-12-17",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/prounistas-e-cotistas-tem-desempenho-acima-da-media-no-enamed/portal-imagem-17-12-1.jpeg/@@images/89317556-d3f8-47af-87e3-952f363ca93b.jpeg"
+    },
     {
       "titulo": "Enamed 2026 aponta melhoria na qualidade da formação médica no Brasil",
       "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-aponta-melhoria-na-qualidade-da-formacao-medica-no-brasil",
@@ -417,20 +431,6 @@
       "fonte": "INEP · Revalida",
       "data": "2026-11-12",
       "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/inep-anuncia-segunda-etapa-do-revalida-para-14-de-marco-de-2027/portal-10-07-ii.png/@@images/6715524e-3e8c-4884-8bc3-66b63fc64727.png"
-    },
-    {
-      "titulo": "Lula sanciona lei do Enamed como requisito para exercer medicina",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/lula-sanciona-lei-do-enamed-como-requisito-para-exercer-medicina",
-      "fonte": "INEP · ENAMED",
-      "data": "2026-11-06",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/lula-sanciona-lei-do-enamed-como-requisito-para-exercer-medicina/lula-sanciona-lei-do-enamed-1.jpeg/@@images/a7e45c6f-5ed6-48ae-99a8-020647e9f4a3.jpeg"
-    },
-    {
-      "titulo": "Enamed 2026: Inep divulga gabarito preliminar da reaplicação",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-inep-divulga-gabarito-preliminar-da-reaplicacao-da-prova",
-      "fonte": "INEP · ENAMED",
-      "data": "2026-10-20",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-inep-divulga-gabarito-preliminar-da-reaplicacao-da-prova/portal-14-05.png/@@images/2f162bb7-1e33-439c-8943-e708fc35ef7b.png"
     },
     {
       "titulo": "Revalida 2026/2: resultado de pedidos que dão direito à isenção sai em 19/10",
