@@ -1,6 +1,13 @@
 {
-  "atualizadoEm": "2026-12-18T06:52:40.189Z",
+  "atualizadoEm": "2026-12-19T06:45:17.573Z",
   "oficiais": [
+    {
+      "titulo": "2026: Diez acontecimientos que marcaron la salud en las Américas",
+      "link": "https://www.paho.org/es/noticias/17-12-2026-2026-diez-acontecimientos-que-marcaron-salud-americas",
+      "fonte": "OPAS/PAHO (Américas, incl. Brasil)",
+      "data": "Thu, 17 Dec 2026 20:58:18 +0000",
+      "imagem": "https://www.paho.org/sites/default/files/styles/max_650x650/public/2026/12/banner-fin-ano-2026.jpg?itok=Mg2Gk2xY"
+    },
     {
       "titulo": "Erratum: Vol. 75, No. SS-2",
       "link": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=342778&c=767136",
@@ -79,13 +86,6 @@
       "imagem": "https://www.paho.org/sites/default/files/styles/max_650x650/public/2026/12/vigilancia.jpg?itok=opNcj4pE"
     },
     {
-      "titulo": "Bermuda adopts ban on partially hydrogenated oils, advancing Caribbean efforts to protect heart health",
-      "link": "https://www.paho.org/en/news/8-12-2026-bermuda-adopts-ban-partially-hydrogenated-oils-advancing-caribbean-efforts-protect",
-      "fonte": "OPAS/PAHO (Américas, incl. Brasil)",
-      "data": "Tue, 08 Dec 2026 16:00:44 +0000",
-      "imagem": "https://www.paho.org/sites/default/files/styles/max_650x650/public/2026/12/grasas-trans-1250-833.jpg?itok=SGmifKai"
-    },
-    {
       "titulo": "Circulating vaccine-derived poliovirus type 1 – Syrian Arab Republic",
       "link": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON628",
       "fonte": "OMS · Disease Outbreak News (mundo)",
@@ -105,6 +105,24 @@
       "nome": "Medicina de Emergência",
       "itens": [
         {
+          "titulo": "Three-step cardiogenic shock management in the emergency department.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43203060/",
+          "fonte": "PubMed · Einstein (Sao Paulo, Brazil)",
+          "data": "2026"
+        },
+        {
+          "titulo": "Mapping Paediatric Emergency Care Readiness in Rural and Metropolitan Australia: A Desktop Policy Review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43200639/",
+          "fonte": "PubMed · The Australian journal of rural health",
+          "data": "2026 Dec"
+        },
+        {
+          "titulo": "Sex differences in ventilatory support across acute and chronic settings: a scoping review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43198980/",
+          "fonte": "PubMed · European respiratory review : an official journal of the European Respiratory Society",
+          "data": "2026 Oct"
+        },
+        {
           "titulo": "Acute pharmacologic treatment versus observation for severe asymptomatic hypertension in emergency and acute care settings: a systematic review of short-term outcomes.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43193926/",
           "fonte": "PubMed · BMC emergency medicine",
@@ -121,30 +139,18 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43172284/",
           "fonte": "PubMed · Medicine",
           "data": "2026 Dec 11"
-        },
-        {
-          "titulo": "An update on emergency management of diabetic ketoacidosis (DKA) among children and adolescent.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43168026/",
-          "fonte": "PubMed · JPMA. The Journal of the Pakistan Medical Association",
-          "data": "2026 Oct"
-        },
-        {
-          "titulo": "What Is the Prevalence of Chronic Wounds Among Patients Presenting to Emergency Departments? A Systematic Review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43162178/",
-          "fonte": "PubMed · International wound journal",
-          "data": "2026 Dec"
-        },
-        {
-          "titulo": "Telehealth as an alternative pathway for low-acuity acute care: clinical appropriateness, economic value, patient acceptance, and public-health implications.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43156900/",
-          "fonte": "PubMed · Frontiers in public health",
-          "data": "2026"
         }
       ]
     },
     "pediatria": {
       "nome": "Pediatria",
       "itens": [
+        {
+          "titulo": "Mapping Paediatric Emergency Care Readiness in Rural and Metropolitan Australia: A Desktop Policy Review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43200639/",
+          "fonte": "PubMed · The Australian journal of rural health",
+          "data": "2026 Dec"
+        },
         {
           "titulo": "Using Artificial Intelligence in Pediatric Nephrology: A Review.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43193079/",
@@ -174,12 +180,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43162190/",
           "fonte": "PubMed · Pediatric pulmonology",
           "data": "2026 Dec"
-        },
-        {
-          "titulo": "Evidence and value of pediatric robotic surgery: an umbrella review and claim-calibration analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43149834/",
-          "fonte": "PubMed · Journal of robotic surgery",
-          "data": "2026 Dec 8"
         }
       ]
     },
@@ -187,40 +187,40 @@
       "nome": "Cirurgia",
       "itens": [
         {
-          "titulo": "Cerebral vasospasm following glioma surgery: a case report and systematic review of literature.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43197221/",
-          "fonte": "PubMed · Neurosurgical review",
-          "data": "2026 Dec 16"
+          "titulo": "[Endoscopic resection of colorectal neoplasia].",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43211626/",
+          "fonte": "PubMed · Deutsche medizinische Wochenschrift (1946)",
+          "data": "2027 Jan"
         },
         {
-          "titulo": "Delphi Consensus Statement: Management of Common Invasive Fungal Infections in Adult Solid Organ Transplant Recipients in India.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43197149/",
-          "fonte": "PubMed · Mycopathologia",
-          "data": "2026 Dec 16"
+          "titulo": "[Interventional endoscopy in barrett's esophagus].",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43211625/",
+          "fonte": "PubMed · Deutsche medizinische Wochenschrift (1946)",
+          "data": "2027 Jan"
         },
         {
-          "titulo": "[Benign prostatic hyperplasia: presenting symptoms, diagnosis, and approach to medical and surgical treatments].",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43196782/",
-          "fonte": "PubMed · Harefuah",
-          "data": "2026 Dec"
+          "titulo": "Comparison of the efficacy and safety of remimazolam and propofol for gastrointestinal endoscopy in adult patients: A meta-analysis of randomized controlled trials.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43210621/",
+          "fonte": "PubMed · Medicine",
+          "data": "2026 Dec 18"
         },
         {
-          "titulo": "Feasibility and challenges of umbilical cord blood mononuclear cell therapy for autism spectrum disorder.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43195901/",
-          "fonte": "PubMed · Frontiers in immunology",
+          "titulo": "Neuro H-MAP: a hypermobility multisystem assessment pathway for clinical reasoning in neurosurgical evaluation.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43208234/",
+          "fonte": "PubMed · Frontiers in neurology",
           "data": "2026"
         },
         {
-          "titulo": "Endovascular Rectal Artery Embolisation for Symptomatic Goligher Grade II-III Internal Haemorrhoids: A Systematic Review of Clinical Outcomes, Technical Approaches, and Patient Selection.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43194731/",
-          "fonte": "PubMed · Annali italiani di chirurgia",
-          "data": "2026 Dec 10"
+          "titulo": "Low Versus High Ligation of the Inferior Mesenteric Artery and Symptomatic Anastomotic Leakage in Rectal Cancer: An Updated Systematic Review and Meta-Analysis of Randomised Trials.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43207117/",
+          "fonte": "PubMed · Colorectal disease : the official journal of the Association of Coloproctology of Great Britain and Ireland",
+          "data": "2026 Dec"
         },
         {
-          "titulo": "Failure to Rescue in Major Hepatobiliary and Pancreatic Surgery: Rescue Biology, System Capability, and an Interpretive Framework.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43194728/",
-          "fonte": "PubMed · Annali italiani di chirurgia",
-          "data": "2026 Dec 10"
+          "titulo": "Cost and cost-effectiveness of cervical precancerous lesion treatment in low- and middle-income countries: a systematic review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43207047/",
+          "fonte": "PubMed · Systematic reviews",
+          "data": "2026 Sep 29"
         }
       ]
     },
@@ -275,6 +275,12 @@
           "data": "2026 Sep 26"
         },
         {
+          "titulo": "From psychoanalysis to psychoplastogens: The intellectual legacy and future of research at The Menninger Clinic.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43191511/",
+          "fonte": "PubMed · Bulletin of the Menninger Clinic",
+          "data": "2026 Fall"
+        },
+        {
           "titulo": "[Between Survival and Recovery: Psychosomatic Aspects of Intensive Care Medicine].",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43188366/",
           "fonte": "PubMed · Psychotherapie, Psychosomatik, medizinische Psychologie",
@@ -297,12 +303,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43156188/",
           "fonte": "PubMed · European psychiatry : the journal of the Association of European Psychiatrists",
           "data": "2026 Dec 9"
-        },
-        {
-          "titulo": "Regulatory guidelines for telehealth in rehabilitation.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43145746/",
-          "fonte": "PubMed · The South African journal of communication disorders = Die Suid-Afrikaanse tydskrif vir Kommunikasieafwykings",
-          "data": "2026 Nov 30"
         }
       ]
     },
@@ -310,46 +310,52 @@
       "nome": "Clínica Médica",
       "itens": [
         {
+          "titulo": "[Gastrointestinal Bleeding].",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43211627/",
+          "fonte": "PubMed · Deutsche medizinische Wochenschrift (1946)",
+          "data": "2027 Jan"
+        },
+        {
+          "titulo": "Adaptive biological information networks in reproductive endocrinology: toward an information-centric framework of reproductive adaptation.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43200982/",
+          "fonte": "PubMed · Frontiers in endocrinology",
+          "data": "2026"
+        },
+        {
+          "titulo": "Do try this at home: a practical primer on local large language models for rheumatologists.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43198997/",
+          "fonte": "PubMed · RMD open",
+          "data": "2026 Dec 14"
+        },
+        {
           "titulo": "Radiation Oncology in Nepal: Bridging the Gap Between Cancer Burden and Equitable Access.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43197985/",
           "fonte": "PubMed · JCO global oncology",
           "data": "2026 Dec"
         },
         {
-          "titulo": "Natural Language Processing and Large Language Models in Nephrology.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43193081/",
-          "fonte": "PubMed · Advances in kidney disease and health",
+          "titulo": "Artificial Intelligence in Gastrointestinal Precision Medicine: A Critical Appraisal Through the Lens of Inflammatory Bowel Disease.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43195854/",
+          "fonte": "PubMed · Saudi medical journal",
           "data": "2026 Nov"
         },
         {
-          "titulo": "Using Artificial Intelligence in Pediatric Nephrology: A Review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43193079/",
+          "titulo": "Reinforcement Learning in Kidney Care.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43193084/",
           "fonte": "PubMed · Advances in kidney disease and health",
           "data": "2026 Nov"
-        },
-        {
-          "titulo": "The Evolution of Digital Twins in Nephrology-Critical Care: A Narrative Review of Emerging Technologies and Clinical Applications.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43193077/",
-          "fonte": "PubMed · Advances in kidney disease and health",
-          "data": "2026 Nov"
-        },
-        {
-          "titulo": "[S1 Guideline of the German Society of Neurogastroenterology and Motility (DGNM): Nutritional Management of Disorders of Gut-Brain Interaction (DGBI) - A Symptom-Oriented, Evidence-Based Approach to Clinical Practice].",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43192559/",
-          "fonte": "PubMed · Zeitschrift fur Gastroenterologie",
-          "data": "2026 Dec"
-        },
-        {
-          "titulo": "2026 AHA/ACC/AMSSM/HRS/PACES/SCMR Guideline for the Management of Hypertrophic Cardiomyopathy: A Report of the American Heart Association/American College of Cardiology Joint Committee on Clinical Practice Guidelines.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43191139/",
-          "fonte": "PubMed · Journal of the American College of Cardiology",
-          "data": "2026 Dec 14"
         }
       ]
     },
     "outras": {
       "nome": "Outras Áreas da Medicina",
       "itens": [
+        {
+          "titulo": "[Chinese expert guideline for the diagnosis and treatment of antineutrophil cytoplasmic antibody-associated vasculitis (2026)].",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43199204/",
+          "fonte": "PubMed · Zhonghua nei ke za zhi",
+          "data": "2026 Dec 1"
+        },
         {
           "titulo": "AMIB Guidelines on circulatory shock: evaluation, monitoring, and hemodynamic assessment.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43171626/",
@@ -379,12 +385,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43051708/",
           "fonte": "PubMed · The French journal of urology",
           "data": "2026 Nov"
-        },
-        {
-          "titulo": "Clinical Practice Guideline of Korean Pancreatobiliary Association for Autoimmune Pancreatitis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43021743/",
-          "fonte": "PubMed · Gut and liver",
-          "data": "2026 Nov 15"
         }
       ]
     }
