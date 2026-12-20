@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-19T06:45:17.573Z",
+  "atualizadoEm": "2026-12-20T06:47:27.508Z",
   "oficiais": [
     {
       "titulo": "2026: Diez acontecimientos que marcaron la salud en las Américas",
@@ -105,6 +105,12 @@
       "nome": "Medicina de Emergência",
       "itens": [
         {
+          "titulo": "Factors associated with uncompleted emergency department care: a systematic review and meta-analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43206742/",
+          "fonte": "PubMed · BMC emergency medicine",
+          "data": "2026 Sep 29"
+        },
+        {
           "titulo": "Three-step cardiogenic shock management in the emergency department.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43203060/",
           "fonte": "PubMed · Einstein (Sao Paulo, Brazil)",
@@ -133,12 +139,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43185910/",
           "fonte": "PubMed · JMIR cardio",
           "data": "2026 Dec 14"
-        },
-        {
-          "titulo": "High-flow nasal cannula versus conventional oxygen therapy in acute respiratory failure: An updated systematic review and meta-analysis of randomized controlled trials.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43172284/",
-          "fonte": "PubMed · Medicine",
-          "data": "2026 Dec 11"
         }
       ]
     },
@@ -199,28 +199,28 @@
           "data": "2027 Jan"
         },
         {
+          "titulo": "Diagnosis and management of acute coronary syndromes in Africa: An expert consensus statement.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43210651/",
+          "fonte": "PubMed · Cardiovascular journal of Africa",
+          "data": "2026 Nov 20"
+        },
+        {
           "titulo": "Comparison of the efficacy and safety of remimazolam and propofol for gastrointestinal endoscopy in adult patients: A meta-analysis of randomized controlled trials.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43210621/",
           "fonte": "PubMed · Medicine",
           "data": "2026 Dec 18"
         },
         {
-          "titulo": "Neuro H-MAP: a hypermobility multisystem assessment pathway for clinical reasoning in neurosurgical evaluation.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43208234/",
-          "fonte": "PubMed · Frontiers in neurology",
-          "data": "2026"
+          "titulo": "Thyroid hemiagenesis: Case report and reflections on treatment.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43210597/",
+          "fonte": "PubMed · Medicine",
+          "data": "2026 Dec 18"
         },
         {
-          "titulo": "Low Versus High Ligation of the Inferior Mesenteric Artery and Symptomatic Anastomotic Leakage in Rectal Cancer: An Updated Systematic Review and Meta-Analysis of Randomised Trials.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43207117/",
-          "fonte": "PubMed · Colorectal disease : the official journal of the Association of Coloproctology of Great Britain and Ireland",
-          "data": "2026 Dec"
-        },
-        {
-          "titulo": "Cost and cost-effectiveness of cervical precancerous lesion treatment in low- and middle-income countries: a systematic review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43207047/",
-          "fonte": "PubMed · Systematic reviews",
-          "data": "2026 Sep 29"
+          "titulo": "Multimedia interventions for perioperative anxiety: A systematic review and meta-analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43210594/",
+          "fonte": "PubMed · Medicine",
+          "data": "2026 Dec 18"
         }
       ]
     },
