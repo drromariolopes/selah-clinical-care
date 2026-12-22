@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-21T07:17:41.635Z",
+  "atualizadoEm": "2026-12-22T06:57:24.706Z",
   "oficiais": [
     {
       "titulo": "2026: Diez acontecimientos que marcaron la salud en las Américas",
@@ -105,6 +105,18 @@
       "nome": "Medicina de Emergência",
       "itens": [
         {
+          "titulo": "Artificial intelligence for early detection and prevention of ventilator-induced lung injury: a scoping review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43218526/",
+          "fonte": "PubMed · Critical care (London, England)",
+          "data": "2026 Sep 30"
+        },
+        {
+          "titulo": "Early detection of sepsis in emergency department and prehospital settings using artificial intelligence: a scoping review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43212456/",
+          "fonte": "PubMed · BMC infectious diseases",
+          "data": "2026 Dec 17"
+        },
+        {
           "titulo": "Factors associated with uncompleted emergency department care: a systematic review and meta-analysis.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43206742/",
           "fonte": "PubMed · BMC emergency medicine",
@@ -127,24 +139,18 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43198980/",
           "fonte": "PubMed · European respiratory review : an official journal of the European Respiratory Society",
           "data": "2026 Oct"
-        },
-        {
-          "titulo": "Acute pharmacologic treatment versus observation for severe asymptomatic hypertension in emergency and acute care settings: a systematic review of short-term outcomes.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43193926/",
-          "fonte": "PubMed · BMC emergency medicine",
-          "data": "2026 Sep 24"
-        },
-        {
-          "titulo": "The Real-World Effects of Apps for Alerting Volunteer Responders in Out-of-Hospital Cardiac Arrest: Scoping Review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43185910/",
-          "fonte": "PubMed · JMIR cardio",
-          "data": "2026 Dec 14"
         }
       ]
     },
     "pediatria": {
       "nome": "Pediatria",
       "itens": [
+        {
+          "titulo": "Pediatric robotic airway surgery: current practices and analogous approaches.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43218686/",
+          "fonte": "PubMed · Journal of robotic surgery",
+          "data": "2026 Dec 21"
+        },
         {
           "titulo": "Mapping Paediatric Emergency Care Readiness in Rural and Metropolitan Australia: A Desktop Policy Review.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43200639/",
@@ -174,12 +180,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43166998/",
           "fonte": "PubMed · Seminars in pediatric neurology",
           "data": "2026 Dec"
-        },
-        {
-          "titulo": "Clinical Boundaries and Appropriate Use of Lung Ultrasound in Pediatrics: A Delphi Study.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43162190/",
-          "fonte": "PubMed · Pediatric pulmonology",
-          "data": "2026 Dec"
         }
       ]
     },
@@ -187,40 +187,40 @@
       "nome": "Cirurgia",
       "itens": [
         {
-          "titulo": "[Endoscopic resection of colorectal neoplasia].",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43211626/",
-          "fonte": "PubMed · Deutsche medizinische Wochenschrift (1946)",
-          "data": "2027 Jan"
+          "titulo": "Acute Limb Ischaemia in Patients With Cancer: A Narrative Review of Mechanisms, Revascularization and Antithrombotic Management.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43221830/",
+          "fonte": "PubMed · European journal of clinical investigation",
+          "data": "2026 Dec"
         },
         {
-          "titulo": "[Interventional endoscopy in barrett's esophagus].",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43211625/",
-          "fonte": "PubMed · Deutsche medizinische Wochenschrift (1946)",
-          "data": "2027 Jan"
+          "titulo": "Bibliometrics of international scientific biomedical publications relating to robotic digestive surgery (MEDLINE: 2015-2024).",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43218970/",
+          "fonte": "PubMed · The Libyan journal of medicine",
+          "data": "2026 Dec 31"
         },
         {
-          "titulo": "Diagnosis and management of acute coronary syndromes in Africa: An expert consensus statement.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43210651/",
-          "fonte": "PubMed · Cardiovascular journal of Africa",
-          "data": "2026 Nov 20"
+          "titulo": "Keratinized Mucosa Width and Long-Term Implant Outcomes: A Systematic Review and Individual Participant Data Meta-Analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43218794/",
+          "fonte": "PubMed · Clinical implant dentistry and related research",
+          "data": "2026 Dec"
         },
         {
-          "titulo": "Comparison of the efficacy and safety of remimazolam and propofol for gastrointestinal endoscopy in adult patients: A meta-analysis of randomized controlled trials.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43210621/",
-          "fonte": "PubMed · Medicine",
-          "data": "2026 Dec 18"
+          "titulo": "Robot-assisted minimally invasive hematoma evacuation for spontaneous supratentorial intracerebral hemorrhage: a systematic review and single-arm meta-analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43218691/",
+          "fonte": "PubMed · Journal of robotic surgery",
+          "data": "2026 Dec 21"
         },
         {
-          "titulo": "Thyroid hemiagenesis: Case report and reflections on treatment.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43210597/",
-          "fonte": "PubMed · Medicine",
-          "data": "2026 Dec 18"
+          "titulo": "Pediatric robotic airway surgery: current practices and analogous approaches.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43218686/",
+          "fonte": "PubMed · Journal of robotic surgery",
+          "data": "2026 Dec 21"
         },
         {
-          "titulo": "Multimedia interventions for perioperative anxiety: A systematic review and meta-analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43210594/",
-          "fonte": "PubMed · Medicine",
-          "data": "2026 Dec 18"
+          "titulo": "Concomitant tricuspid valve intervention during minimally invasive mitral valve surgery, including robotic approaches: a systematic review and meta-analysis of perioperative outcomes.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43218684/",
+          "fonte": "PubMed · Journal of robotic surgery",
+          "data": "2026 Dec 21"
         }
       ]
     },
@@ -310,6 +310,18 @@
       "nome": "Clínica Médica",
       "itens": [
         {
+          "titulo": "[Radiomics and artificial intelligence in oncology imaging: current status, challenges and clinical perspectives].",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43217821/",
+          "fonte": "PubMed · Magyar onkologia",
+          "data": "2026 Dec 20"
+        },
+        {
+          "titulo": "2025 Recommendations of the Brazilian society of Rheumatology for the non-pharmacological treatment of knee osteoarthritis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43212639/",
+          "fonte": "PubMed · Advances in rheumatology (London, England)",
+          "data": "2026 Sep 25"
+        },
+        {
           "titulo": "[Gastrointestinal Bleeding].",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43211627/",
           "fonte": "PubMed · Deutsche medizinische Wochenschrift (1946)",
@@ -332,18 +344,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43197985/",
           "fonte": "PubMed · JCO global oncology",
           "data": "2026 Dec"
-        },
-        {
-          "titulo": "Artificial Intelligence in Gastrointestinal Precision Medicine: A Critical Appraisal Through the Lens of Inflammatory Bowel Disease.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43195854/",
-          "fonte": "PubMed · Saudi medical journal",
-          "data": "2026 Nov"
-        },
-        {
-          "titulo": "Reinforcement Learning in Kidney Care.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43193084/",
-          "fonte": "PubMed · Advances in kidney disease and health",
-          "data": "2026 Nov"
         }
       ]
     },
@@ -375,15 +375,15 @@
           "data": "2027 Jan 1"
         },
         {
+          "titulo": "Asia-Pacific clinical practice guidelines for the use of long-acting growth hormone in pediatric growth disorders: addressing regional formulations, expanded indications, and real-world evidence.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43123278/",
+          "fonte": "PubMed · World journal of pediatrics : WJP",
+          "data": "2026 Dec"
+        },
+        {
           "titulo": "[PAPPS expert group: Lifestyle recommendations 2026].",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43057964/",
           "fonte": "PubMed · Atencion primaria",
-          "data": "2026 Nov"
-        },
-        {
-          "titulo": "French AFU Cancer Committee Guidelines - Update 2026-2028: Prostate cancer - Diagnosis and management of localized disease.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43051708/",
-          "fonte": "PubMed · The French journal of urology",
           "data": "2026 Nov"
         }
       ]
