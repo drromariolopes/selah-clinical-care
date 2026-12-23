@@ -1,6 +1,13 @@
 {
-  "atualizadoEm": "2026-12-22T06:57:24.706Z",
+  "atualizadoEm": "2026-12-23T06:56:57.192Z",
   "oficiais": [
+    {
+      "titulo": "El Niño: PAHO warns health risks could increase across the Americas in 2027",
+      "link": "https://www.paho.org/en/news/22-12-2026-nino-paho-warns-health-risks-could-increase-across-americas-2027",
+      "fonte": "OPAS/PAHO (Américas, incl. Brasil)",
+      "data": "Tue, 22 Dec 2026 16:09:00 +0000",
+      "imagem": "https://www.paho.org/sites/default/files/styles/max_650x650/public/2026/12/inundaciones-ecuador-4nov-2026credito-bomberos-ecuador.jpeg?itok=QY58RK4w"
+    },
     {
       "titulo": "2026: Diez acontecimientos que marcaron la salud en las Américas",
       "link": "https://www.paho.org/es/noticias/17-12-2026-2026-diez-acontecimientos-que-marcaron-salud-americas",
@@ -79,13 +86,6 @@
       "imagem": ""
     },
     {
-      "titulo": "PAHO warns dengue risk persists despite decline in cases, urges preparedness for potential El Niño impacts",
-      "link": "https://www.paho.org/en/news/9-12-2026-paho-warns-dengue-risk-persists-despite-decline-cases-urges-preparedness-potential",
-      "fonte": "OPAS/PAHO (Américas, incl. Brasil)",
-      "data": "Wed, 09 Dec 2026 15:58:11 +0000",
-      "imagem": "https://www.paho.org/sites/default/files/styles/max_650x650/public/2026/12/vigilancia.jpg?itok=opNcj4pE"
-    },
-    {
       "titulo": "Circulating vaccine-derived poliovirus type 1 – Syrian Arab Republic",
       "link": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON628",
       "fonte": "OMS · Disease Outbreak News (mundo)",
@@ -104,6 +104,18 @@
     "emergencia": {
       "nome": "Medicina de Emergência",
       "itens": [
+        {
+          "titulo": "Trauma retrieval, transfer and triage as interconnected emergency care pathways within organised trauma systems: A scoping review and evidence map.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43228435/",
+          "fonte": "PubMed · BMJ open",
+          "data": "2026 Dec 21"
+        },
+        {
+          "titulo": "High-flow nasal cannula versus conventional oxygen therapy in adults with acute hypoxemic respiratory failure: an updated systematic review, meta-analysis and trial sequential analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43224272/",
+          "fonte": "PubMed · BMC pulmonary medicine",
+          "data": "2026 Oct 3"
+        },
         {
           "titulo": "Artificial intelligence for early detection and prevention of ventilator-induced lung injury: a scoping review.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43218526/",
@@ -127,18 +139,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43203060/",
           "fonte": "PubMed · Einstein (Sao Paulo, Brazil)",
           "data": "2026"
-        },
-        {
-          "titulo": "Mapping Paediatric Emergency Care Readiness in Rural and Metropolitan Australia: A Desktop Policy Review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43200639/",
-          "fonte": "PubMed · The Australian journal of rural health",
-          "data": "2026 Dec"
-        },
-        {
-          "titulo": "Sex differences in ventilatory support across acute and chronic settings: a scoping review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43198980/",
-          "fonte": "PubMed · European respiratory review : an official journal of the European Respiratory Society",
-          "data": "2026 Oct"
         }
       ]
     },
@@ -187,40 +187,40 @@
       "nome": "Cirurgia",
       "itens": [
         {
-          "titulo": "Acute Limb Ischaemia in Patients With Cancer: A Narrative Review of Mechanisms, Revascularization and Antithrombotic Management.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43221830/",
-          "fonte": "PubMed · European journal of clinical investigation",
+          "titulo": "Qualitative meta-synthesis of the telemedicine experiences of patients seeking abortion care.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43227187/",
+          "fonte": "PubMed · PloS one",
+          "data": "2026"
+        },
+        {
+          "titulo": "Early Rhythm Control and the Role of Ablation in Atrial Fibrillation - When, for Whom, and How.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43227009/",
+          "fonte": "PubMed · NEJM evidence",
+          "data": "2027 Jan"
+        },
+        {
+          "titulo": "Artificial intelligence in intrapartum care.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43226983/",
+          "fonte": "PubMed · Science progress",
+          "data": "2026 Oct-Dec"
+        },
+        {
+          "titulo": "Radiofrequency Ablation for Greater Trochanteric Pain Syndrome: Current Evidence and Future Directions.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43226387/",
+          "fonte": "PubMed · Pain physician",
           "data": "2026 Dec"
         },
         {
-          "titulo": "Bibliometrics of international scientific biomedical publications relating to robotic digestive surgery (MEDLINE: 2015-2024).",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43218970/",
-          "fonte": "PubMed · The Libyan journal of medicine",
-          "data": "2026 Dec 31"
-        },
-        {
-          "titulo": "Keratinized Mucosa Width and Long-Term Implant Outcomes: A Systematic Review and Individual Participant Data Meta-Analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43218794/",
-          "fonte": "PubMed · Clinical implant dentistry and related research",
+          "titulo": "Early Interventional Treatments for the Prevention of Postherpetic Neuralgia: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43226385/",
+          "fonte": "PubMed · Pain physician",
           "data": "2026 Dec"
         },
         {
-          "titulo": "Robot-assisted minimally invasive hematoma evacuation for spontaneous supratentorial intracerebral hemorrhage: a systematic review and single-arm meta-analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43218691/",
-          "fonte": "PubMed · Journal of robotic surgery",
-          "data": "2026 Dec 21"
-        },
-        {
-          "titulo": "Pediatric robotic airway surgery: current practices and analogous approaches.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43218686/",
-          "fonte": "PubMed · Journal of robotic surgery",
-          "data": "2026 Dec 21"
-        },
-        {
-          "titulo": "Concomitant tricuspid valve intervention during minimally invasive mitral valve surgery, including robotic approaches: a systematic review and meta-analysis of perioperative outcomes.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43218684/",
-          "fonte": "PubMed · Journal of robotic surgery",
-          "data": "2026 Dec 21"
+          "titulo": "Number Needed to Treat as a Metric for Evaluating the Effectiveness of Interventional Pain Management Procedures: A Critical Methodological and Analytical Review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43226381/",
+          "fonte": "PubMed · Pain physician",
+          "data": "2026 Dec"
         }
       ]
     },
@@ -269,6 +269,18 @@
       "nome": "Psiquiatria e Saúde Mental",
       "itens": [
         {
+          "titulo": "Toward a Life-Cycle Psychoanalytic Education and Identity: Building on the Anna Freud Tradition.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43227322/",
+          "fonte": "PubMed · Psychoanalytic review",
+          "data": "2026 Dec"
+        },
+        {
+          "titulo": "Animal experiments in preclinical biological psychiatry and psychopharmacology: Current status and future prospects.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43196257/",
+          "fonte": "PubMed · Laboratory animals",
+          "data": "2026 Dec"
+        },
+        {
           "titulo": "Ethical governance of digital and structured intraoperative family updates: a scoping review of consent, privacy, transparency and trust.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43194051/",
           "fonte": "PubMed · BMC medical ethics",
@@ -291,18 +303,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43187872/",
           "fonte": "PubMed · Current psychiatry reports",
           "data": "2026 Dec 15"
-        },
-        {
-          "titulo": "Künstliche Intelligenz in der Schweizer Psychotherapielandschaft: Eine Umfrage und narrative Einordnung / Artificial Intelligence in the Swiss Psychotherapy Landscape: A Survey and Narrative Overview.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43168388/",
-          "fonte": "PubMed · Zeitschrift fur Psychosomatische Medizin und Psychotherapie",
-          "data": "2026 Dec"
-        },
-        {
-          "titulo": "Medical Assistance in Dying (MAiD) on primary psychiatric grounds: Legislation, clinical practice, and lessons learned across European Psychiatric Association (EPA) member states.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43156188/",
-          "fonte": "PubMed · European psychiatry : the journal of the Association of European Psychiatrists",
-          "data": "2026 Dec 9"
         }
       ]
     },
