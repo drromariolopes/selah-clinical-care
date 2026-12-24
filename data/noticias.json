@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-23T06:56:57.192Z",
+  "atualizadoEm": "2026-12-24T06:57:36.184Z",
   "oficiais": [
     {
       "titulo": "El Niño: PAHO warns health risks could increase across the Americas in 2027",
@@ -105,6 +105,24 @@
       "nome": "Medicina de Emergência",
       "itens": [
         {
+          "titulo": "Recommendations for cardiac screening and management of cardiovascular conditions in adult professional football players: a FIFA consensus statement.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43234471/",
+          "fonte": "PubMed · British journal of sports medicine",
+          "data": "2026 Dec 23"
+        },
+        {
+          "titulo": "Lung-Protective Ventilation in Children: A Scoping Review of Driving Pressure and Mechanical Power Metrics.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43233363/",
+          "fonte": "PubMed · Critical care explorations",
+          "data": "2026 Dec 1"
+        },
+        {
+          "titulo": "The effects of preventive nursing for neonates with respiratory distress syndrome: A meta-analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43231196/",
+          "fonte": "PubMed · Clinical and investigative medicine. Medecine clinique et experimentale",
+          "data": "2026 Dec"
+        },
+        {
           "titulo": "Trauma retrieval, transfer and triage as interconnected emergency care pathways within organised trauma systems: A scoping review and evidence map.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43228435/",
           "fonte": "PubMed · BMJ open",
@@ -121,24 +139,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43218526/",
           "fonte": "PubMed · Critical care (London, England)",
           "data": "2026 Sep 30"
-        },
-        {
-          "titulo": "Early detection of sepsis in emergency department and prehospital settings using artificial intelligence: a scoping review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43212456/",
-          "fonte": "PubMed · BMC infectious diseases",
-          "data": "2026 Dec 17"
-        },
-        {
-          "titulo": "Factors associated with uncompleted emergency department care: a systematic review and meta-analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43206742/",
-          "fonte": "PubMed · BMC emergency medicine",
-          "data": "2026 Sep 29"
-        },
-        {
-          "titulo": "Three-step cardiogenic shock management in the emergency department.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43203060/",
-          "fonte": "PubMed · Einstein (Sao Paulo, Brazil)",
-          "data": "2026"
         }
       ]
     },
@@ -187,39 +187,39 @@
       "nome": "Cirurgia",
       "itens": [
         {
-          "titulo": "Qualitative meta-synthesis of the telemedicine experiences of patients seeking abortion care.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43227187/",
-          "fonte": "PubMed · PloS one",
-          "data": "2026"
+          "titulo": "[Research Advancements in Liquid Embolic Agents for Endovascular Embolization].",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43234438/",
+          "fonte": "PubMed · Zhongguo yi liao qi xie za zhi = Chinese journal of medical instrumentation",
+          "data": "2026 Nov 30"
         },
         {
-          "titulo": "Early Rhythm Control and the Role of Ablation in Atrial Fibrillation - When, for Whom, and How.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43227009/",
-          "fonte": "PubMed · NEJM evidence",
-          "data": "2027 Jan"
+          "titulo": "Contrast-enhanced ultrasound versus blue dye with or without radioisotope for sentinel lymph node mapping and metastasis assessment in early-stage breast cancer: a systematic review and meta-analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43233455/",
+          "fonte": "PubMed · Medical ultrasonography",
+          "data": "2026 Oct 13"
         },
         {
-          "titulo": "Artificial intelligence in intrapartum care.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43226983/",
+          "titulo": "Surgical treatment for papillary thyroid cancer: hemithyroidectomy or total thyroidectomy? Results of an updated systematic review and meta-analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43231430/",
+          "fonte": "PubMed · Endocrine",
+          "data": "2026 Dec 23"
+        },
+        {
+          "titulo": "Pharmacological induction and the risk of amniotic fluid embolism and disseminated intravascular coagulation: a meta-analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43231394/",
+          "fonte": "PubMed · Journal of obstetrics and gynaecology : the journal of the Institute of Obstetrics and Gynaecology",
+          "data": "2027 Dec"
+        },
+        {
+          "titulo": "3D digital holographic imaging mixed reality technology in robot-assisted partial nephrectomy: A narrative review of the optimal assistant in the era of precision surgery.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43231331/",
           "fonte": "PubMed · Science progress",
           "data": "2026 Oct-Dec"
         },
         {
-          "titulo": "Radiofrequency Ablation for Greater Trochanteric Pain Syndrome: Current Evidence and Future Directions.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43226387/",
-          "fonte": "PubMed · Pain physician",
-          "data": "2026 Dec"
-        },
-        {
-          "titulo": "Early Interventional Treatments for the Prevention of Postherpetic Neuralgia: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43226385/",
-          "fonte": "PubMed · Pain physician",
-          "data": "2026 Dec"
-        },
-        {
-          "titulo": "Number Needed to Treat as a Metric for Evaluating the Effectiveness of Interventional Pain Management Procedures: A Critical Methodological and Analytical Review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43226381/",
-          "fonte": "PubMed · Pain physician",
+          "titulo": "Heparin resistance across the mechanical circulatory support continuum: Shared mechanisms, device-specific expression, and a unified management framework.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43231070/",
+          "fonte": "PubMed · The journal of extra-corporeal technology",
           "data": "2026 Dec"
         }
       ]
@@ -227,6 +227,12 @@
     "go": {
       "nome": "Ginecologia e Obstetrícia",
       "itens": [
+        {
+          "titulo": "Pragmatic trials in Gynecologic Oncology: bridging the divide from the clinical trial sphere to the real world.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43087112/",
+          "fonte": "PubMed · Current opinion in obstetrics & gynecology",
+          "data": "2027 Feb 1"
+        },
         {
           "titulo": "The Asia Oceania Federation of Obstetrics and Gynaecology (AOFOG) Statement on Optimizing Caesarean Delivery Rates.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43082010/",
@@ -256,12 +262,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/42966331/",
           "fonte": "PubMed · Gynecologic oncology",
           "data": "2026 Dec"
-        },
-        {
-          "titulo": "Part 2: Impact of cardiovascular disease and health disparities in the obstetric population.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/42932974/",
-          "fonte": "PubMed · Advances in physiology education",
-          "data": "2026 Dec 1"
         }
       ]
     },
@@ -310,6 +310,18 @@
       "nome": "Clínica Médica",
       "itens": [
         {
+          "titulo": "Index Selection Methods in External Control Arms: A Narrative Review of Methods and a Secondary Analysis of a Systematic Review of Hemato-Oncology Externally Controlled Studies.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43233426/",
+          "fonte": "PubMed · JCO clinical cancer informatics",
+          "data": "2026 Oct-Dec"
+        },
+        {
+          "titulo": "Quality of clinical practice guidelines on precision oncology in biliary tract cancers: a systematic review using AGREE II and AGREE-REX.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43229022/",
+          "fonte": "PubMed · BMC cancer",
+          "data": "2026 Oct 14"
+        },
+        {
           "titulo": "[Radiomics and artificial intelligence in oncology imaging: current status, challenges and clinical perspectives].",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43217821/",
           "fonte": "PubMed · Magyar onkologia",
@@ -332,18 +344,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43200982/",
           "fonte": "PubMed · Frontiers in endocrinology",
           "data": "2026"
-        },
-        {
-          "titulo": "Do try this at home: a practical primer on local large language models for rheumatologists.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43198997/",
-          "fonte": "PubMed · RMD open",
-          "data": "2026 Dec 14"
-        },
-        {
-          "titulo": "Radiation Oncology in Nepal: Bridging the Gap Between Cancer Burden and Equitable Access.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43197985/",
-          "fonte": "PubMed · JCO global oncology",
-          "data": "2026 Dec"
         }
       ]
     },
