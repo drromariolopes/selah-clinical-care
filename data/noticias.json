@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-24T06:57:36.184Z",
+  "atualizadoEm": "2026-12-25T06:59:19.322Z",
   "oficiais": [
     {
       "titulo": "El Niño: PAHO warns health risks could increase across the Americas in 2027",
@@ -84,26 +84,18 @@
       "fonte": "CDC · MMWR (EUA)",
       "data": "Thu, 10 Dec 2026 18:00:00 GMT",
       "imagem": ""
-    },
-    {
-      "titulo": "Circulating vaccine-derived poliovirus type 1 – Syrian Arab Republic",
-      "link": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON628",
-      "fonte": "OMS · Disease Outbreak News (mundo)",
-      "data": "2026-11-23T15:53:09Z",
-      "imagem": "/images/default-source/fallback/header-logos/h-logo-blue1820eae93c154e37b2588ab90fdbc17e.svg?sfvrsn=aaed4f35_20"
-    },
-    {
-      "titulo": "Sudan virus disease – Uganda",
-      "link": "https://www.who.int/emergencies/disease-outbreak-news/item/2025-DON555",
-      "fonte": "OMS · Disease Outbreak News (mundo)",
-      "data": "2025-02-01T10:10:31Z",
-      "imagem": "/images/default-source/fallback/header-logos/h-logo-blue1820eae93c154e37b2588ab90fdbc17e.svg?sfvrsn=aaed4f35_20"
     }
   ],
   "especialidades": {
     "emergencia": {
       "nome": "Medicina de Emergência",
       "itens": [
+        {
+          "titulo": "[International evolution of respiratory support strategies for very preterm infants and evidence from China: from technology introduction to strategic innovation].",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43235791/",
+          "fonte": "PubMed · Zhongguo dang dai er ke za zhi = Chinese journal of contemporary pediatrics",
+          "data": "2026 Dec 15"
+        },
         {
           "titulo": "Recommendations for cardiac screening and management of cardiovascular conditions in adult professional football players: a FIFA consensus statement.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43234471/",
@@ -133,12 +125,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43224272/",
           "fonte": "PubMed · BMC pulmonary medicine",
           "data": "2026 Oct 3"
-        },
-        {
-          "titulo": "Artificial intelligence for early detection and prevention of ventilator-induced lung injury: a scoping review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43218526/",
-          "fonte": "PubMed · Critical care (London, England)",
-          "data": "2026 Sep 30"
         }
       ]
     },
@@ -187,40 +173,40 @@
       "nome": "Cirurgia",
       "itens": [
         {
-          "titulo": "[Research Advancements in Liquid Embolic Agents for Endovascular Embolization].",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43234438/",
-          "fonte": "PubMed · Zhongguo yi liao qi xie za zhi = Chinese journal of medical instrumentation",
-          "data": "2026 Nov 30"
-        },
-        {
-          "titulo": "Contrast-enhanced ultrasound versus blue dye with or without radioisotope for sentinel lymph node mapping and metastasis assessment in early-stage breast cancer: a systematic review and meta-analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43233455/",
-          "fonte": "PubMed · Medical ultrasonography",
-          "data": "2026 Oct 13"
-        },
-        {
-          "titulo": "Surgical treatment for papillary thyroid cancer: hemithyroidectomy or total thyroidectomy? Results of an updated systematic review and meta-analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43231430/",
-          "fonte": "PubMed · Endocrine",
-          "data": "2026 Dec 23"
-        },
-        {
-          "titulo": "Pharmacological induction and the risk of amniotic fluid embolism and disseminated intravascular coagulation: a meta-analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43231394/",
-          "fonte": "PubMed · Journal of obstetrics and gynaecology : the journal of the Institute of Obstetrics and Gynaecology",
-          "data": "2027 Dec"
-        },
-        {
-          "titulo": "3D digital holographic imaging mixed reality technology in robot-assisted partial nephrectomy: A narrative review of the optimal assistant in the era of precision surgery.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43231331/",
-          "fonte": "PubMed · Science progress",
-          "data": "2026 Oct-Dec"
-        },
-        {
-          "titulo": "Heparin resistance across the mechanical circulatory support continuum: Shared mechanisms, device-specific expression, and a unified management framework.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43231070/",
-          "fonte": "PubMed · The journal of extra-corporeal technology",
+          "titulo": "The role of endoscopy in familial adenomatous polyposis: diagnosis, surveillance, and treatment.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43241054/",
+          "fonte": "PubMed · Best practice & research. Clinical gastroenterology",
           "data": "2026 Dec"
+        },
+        {
+          "titulo": "Endoscopic bariatric and metabolic therapies for metabolic dysfunction-associated steatohepatitis: From weight loss to liver direct outcomes. Is it possible to include them as a therapeutic option?",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43241051/",
+          "fonte": "PubMed · Best practice & research. Clinical gastroenterology",
+          "data": "2026 Dec"
+        },
+        {
+          "titulo": "Knowing the guidelines is not enough: Barriers to the implementation of gastrointestinal endoscopy guidelines in clinical practice.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43241050/",
+          "fonte": "PubMed · Best practice & research. Clinical gastroenterology",
+          "data": "2026 Dec"
+        },
+        {
+          "titulo": "Ampullary cancer: Endoscopic and surgical approach.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43241047/",
+          "fonte": "PubMed · Best practice & research. Clinical gastroenterology",
+          "data": "2026 Dec"
+        },
+        {
+          "titulo": "Subscapularis Tendon Tears: Management from Acute to Chronic, Partial to Full.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43239873/",
+          "fonte": "PubMed · JBJS reviews",
+          "data": "2026 Dec 1"
+        },
+        {
+          "titulo": "Planned vs. Achieved Implant Positioning Accuracy of Patient-Specific Acetabular Components in Revision Total Hip Arthroplasty: A Systematic Review and Meta-Analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43239868/",
+          "fonte": "PubMed · JBJS reviews",
+          "data": "2026 Dec 1"
         }
       ]
     },
@@ -310,46 +296,52 @@
       "nome": "Clínica Médica",
       "itens": [
         {
+          "titulo": "OVERCOMING ADVERSITY: THE FUKUSHIMA NUCLEAR ACCIDENT AND THE FUTURE OF RADIOTHERANOSTICS.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43239829/",
+          "fonte": "PubMed · Problemy radiatsiinoi medytsyny ta radiobiolohii",
+          "data": "2026 Dec"
+        },
+        {
+          "titulo": "IMMUNORADIOBIOLOGY IN THE SCOPE OF TRANSLATIONAL ONCOLOGY: FROM HISTORICAL PREREQUISITES TO PERSONALIZED THERAPY (literature review).",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43239807/",
+          "fonte": "PubMed · Problemy radiatsiinoi medytsyny ta radiobiolohii",
+          "data": "2026 Dec"
+        },
+        {
+          "titulo": "Supportive Cancer Care in Canada: An Acupuncturist's Perspective on Working with Oncology Patients in Private Practice.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43238057/",
+          "fonte": "PubMed · Current oncology (Toronto, Ont.)",
+          "data": "2026 Dec 11"
+        },
+        {
+          "titulo": "Implications for Functional Capacity, Frailty, and Prognosis with Exercise-Based Interventions in Cardio-Oncology Patients.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43238003/",
+          "fonte": "PubMed · Current oncology (Toronto, Ont.)",
+          "data": "2026 Nov 25"
+        },
+        {
+          "titulo": "[Development, current status, and future of the discipline of pediatric endocrinology and inherited metabolic diseases].",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43235792/",
+          "fonte": "PubMed · Zhongguo dang dai er ke za zhi = Chinese journal of contemporary pediatrics",
+          "data": "2026 Dec 15"
+        },
+        {
           "titulo": "Index Selection Methods in External Control Arms: A Narrative Review of Methods and a Secondary Analysis of a Systematic Review of Hemato-Oncology Externally Controlled Studies.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43233426/",
           "fonte": "PubMed · JCO clinical cancer informatics",
           "data": "2026 Oct-Dec"
-        },
-        {
-          "titulo": "Quality of clinical practice guidelines on precision oncology in biliary tract cancers: a systematic review using AGREE II and AGREE-REX.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43229022/",
-          "fonte": "PubMed · BMC cancer",
-          "data": "2026 Oct 14"
-        },
-        {
-          "titulo": "[Radiomics and artificial intelligence in oncology imaging: current status, challenges and clinical perspectives].",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43217821/",
-          "fonte": "PubMed · Magyar onkologia",
-          "data": "2026 Dec 20"
-        },
-        {
-          "titulo": "2025 Recommendations of the Brazilian society of Rheumatology for the non-pharmacological treatment of knee osteoarthritis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43212639/",
-          "fonte": "PubMed · Advances in rheumatology (London, England)",
-          "data": "2026 Sep 25"
-        },
-        {
-          "titulo": "[Gastrointestinal Bleeding].",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43211627/",
-          "fonte": "PubMed · Deutsche medizinische Wochenschrift (1946)",
-          "data": "2027 Jan"
-        },
-        {
-          "titulo": "Adaptive biological information networks in reproductive endocrinology: toward an information-centric framework of reproductive adaptation.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43200982/",
-          "fonte": "PubMed · Frontiers in endocrinology",
-          "data": "2026"
         }
       ]
     },
     "outras": {
       "nome": "Outras Áreas da Medicina",
       "itens": [
+        {
+          "titulo": "Diagnosis, assessment, and therapeutic approach to autism spectrum disorder: recommendation from the Brazilian Child Neurology Society (SBNi) and Brazilian Academy of Neurology (ABN).",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43240895/",
+          "fonte": "PubMed · Arquivos de neuro-psiquiatria",
+          "data": "2026 Dec"
+        },
         {
           "titulo": "[Chinese expert guideline for the diagnosis and treatment of antineutrophil cytoplasmic antibody-associated vasculitis (2026)].",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43199204/",
@@ -379,12 +371,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43123278/",
           "fonte": "PubMed · World journal of pediatrics : WJP",
           "data": "2026 Dec"
-        },
-        {
-          "titulo": "[PAPPS expert group: Lifestyle recommendations 2026].",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43057964/",
-          "fonte": "PubMed · Atencion primaria",
-          "data": "2026 Nov"
         }
       ]
     }
