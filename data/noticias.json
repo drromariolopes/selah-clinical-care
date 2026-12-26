@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-25T06:59:19.322Z",
+  "atualizadoEm": "2026-12-26T06:50:09.025Z",
   "oficiais": [
     {
       "titulo": "El Niño: PAHO warns health risks could increase across the Americas in 2027",
@@ -173,6 +173,30 @@
       "nome": "Cirurgia",
       "itens": [
         {
+          "titulo": "Outcomes Following Pulmonary Resection in Oligometastatic Non-Small Cell Lung Cancer: A Meta-Analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43241769/",
+          "fonte": "PubMed · Thoracic cancer",
+          "data": "2026 Dec"
+        },
+        {
+          "titulo": "Binocular Vision Disorders Following Non-Strabismus Ocular Surgery: Mechanisms, Risk Factors, and Management.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43241432/",
+          "fonte": "PubMed · Turkish journal of ophthalmology",
+          "data": "2026 Dec 25"
+        },
+        {
+          "titulo": "Recent advances in nonopioids and adjuncts for pain control in postsurgical patients.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43241425/",
+          "fonte": "PubMed · Current opinion in critical care",
+          "data": "2027 Feb 1"
+        },
+        {
+          "titulo": "[Advances in gene-edited pigs for agricultural and medical applications].",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43241319/",
+          "fonte": "PubMed · Sheng wu gong cheng xue bao = Chinese journal of biotechnology",
+          "data": "2026 Dec 25"
+        },
+        {
           "titulo": "The role of endoscopy in familial adenomatous polyposis: diagnosis, surveillance, and treatment.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43241054/",
           "fonte": "PubMed · Best practice & research. Clinical gastroenterology",
@@ -183,30 +207,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43241051/",
           "fonte": "PubMed · Best practice & research. Clinical gastroenterology",
           "data": "2026 Dec"
-        },
-        {
-          "titulo": "Knowing the guidelines is not enough: Barriers to the implementation of gastrointestinal endoscopy guidelines in clinical practice.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43241050/",
-          "fonte": "PubMed · Best practice & research. Clinical gastroenterology",
-          "data": "2026 Dec"
-        },
-        {
-          "titulo": "Ampullary cancer: Endoscopic and surgical approach.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43241047/",
-          "fonte": "PubMed · Best practice & research. Clinical gastroenterology",
-          "data": "2026 Dec"
-        },
-        {
-          "titulo": "Subscapularis Tendon Tears: Management from Acute to Chronic, Partial to Full.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43239873/",
-          "fonte": "PubMed · JBJS reviews",
-          "data": "2026 Dec 1"
-        },
-        {
-          "titulo": "Planned vs. Achieved Implant Positioning Accuracy of Patient-Specific Acetabular Components in Revision Total Hip Arthroplasty: A Systematic Review and Meta-Analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43239868/",
-          "fonte": "PubMed · JBJS reviews",
-          "data": "2026 Dec 1"
         }
       ]
     },
@@ -267,12 +267,6 @@
           "data": "2026 Dec"
         },
         {
-          "titulo": "Ethical governance of digital and structured intraoperative family updates: a scoping review of consent, privacy, transparency and trust.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43194051/",
-          "fonte": "PubMed · BMC medical ethics",
-          "data": "2026 Sep 26"
-        },
-        {
           "titulo": "From psychoanalysis to psychoplastogens: The intellectual legacy and future of research at The Menninger Clinic.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43191511/",
           "fonte": "PubMed · Bulletin of the Menninger Clinic",
@@ -289,6 +283,12 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43187872/",
           "fonte": "PubMed · Current psychiatry reports",
           "data": "2026 Dec 15"
+        },
+        {
+          "titulo": "Künstliche Intelligenz in der Schweizer Psychotherapielandschaft: Eine Umfrage und narrative Einordnung / Artificial Intelligence in the Swiss Psychotherapy Landscape: A Survey and Narrative Overview.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43168388/",
+          "fonte": "PubMed · Zeitschrift fur Psychosomatische Medizin und Psychotherapie",
+          "data": "2026 Dec"
         }
       ]
     },
