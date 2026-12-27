@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-26T06:50:09.025Z",
+  "atualizadoEm": "2026-12-27T06:49:48.209Z",
   "oficiais": [
     {
       "titulo": "El Niño: PAHO warns health risks could increase across the Americas in 2027",
@@ -84,6 +84,20 @@
       "fonte": "CDC · MMWR (EUA)",
       "data": "Thu, 10 Dec 2026 18:00:00 GMT",
       "imagem": ""
+    },
+    {
+      "titulo": "Circulating vaccine-derived poliovirus type 1 – Syrian Arab Republic",
+      "link": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON628",
+      "fonte": "OMS · Disease Outbreak News (mundo)",
+      "data": "2026-11-23T15:53:09Z",
+      "imagem": "/images/default-source/fallback/header-logos/h-logo-blue1820eae93c154e37b2588ab90fdbc17e.svg?sfvrsn=aaed4f35_20"
+    },
+    {
+      "titulo": "Sudan virus disease – Uganda",
+      "link": "https://www.who.int/emergencies/disease-outbreak-news/item/2025-DON555",
+      "fonte": "OMS · Disease Outbreak News (mundo)",
+      "data": "2025-02-01T10:10:31Z",
+      "imagem": "/images/default-source/fallback/header-logos/h-logo-blue1820eae93c154e37b2588ab90fdbc17e.svg?sfvrsn=aaed4f35_20"
     }
   ],
   "especialidades": {
@@ -173,39 +187,39 @@
       "nome": "Cirurgia",
       "itens": [
         {
-          "titulo": "Outcomes Following Pulmonary Resection in Oligometastatic Non-Small Cell Lung Cancer: A Meta-Analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43241769/",
-          "fonte": "PubMed · Thoracic cancer",
-          "data": "2026 Dec"
-        },
-        {
-          "titulo": "Binocular Vision Disorders Following Non-Strabismus Ocular Surgery: Mechanisms, Risk Factors, and Management.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43241432/",
-          "fonte": "PubMed · Turkish journal of ophthalmology",
-          "data": "2026 Dec 25"
-        },
-        {
-          "titulo": "Recent advances in nonopioids and adjuncts for pain control in postsurgical patients.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43241425/",
-          "fonte": "PubMed · Current opinion in critical care",
+          "titulo": "The emerging role of artificial intelligence in cardiac transplantation.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43242701/",
+          "fonte": "PubMed · Current opinion in organ transplantation",
           "data": "2027 Feb 1"
         },
         {
-          "titulo": "[Advances in gene-edited pigs for agricultural and medical applications].",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43241319/",
-          "fonte": "PubMed · Sheng wu gong cheng xue bao = Chinese journal of biotechnology",
-          "data": "2026 Dec 25"
+          "titulo": "Current Opinion in Organ Transplantation: screening and management of cardiac allograft vasculopathy.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43242700/",
+          "fonte": "PubMed · Current opinion in organ transplantation",
+          "data": "2027 Feb 1"
         },
         {
-          "titulo": "The role of endoscopy in familial adenomatous polyposis: diagnosis, surveillance, and treatment.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43241054/",
-          "fonte": "PubMed · Best practice & research. Clinical gastroenterology",
+          "titulo": "Exercise intolerance after heart transplantation: pathophysiology, physiologic assessment, and rehabilitation.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43242699/",
+          "fonte": "PubMed · Current opinion in organ transplantation",
+          "data": "2027 Feb 1"
+        },
+        {
+          "titulo": "AI-Enhanced External-to-Internal Respiratory Motion Mapping for Robot-Assisted Thoracoabdominal Interventions: A Narrative Review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43242583/",
+          "fonte": "PubMed · The international journal of medical robotics + computer assisted surgery : MRCAS",
           "data": "2026 Dec"
         },
         {
-          "titulo": "Endoscopic bariatric and metabolic therapies for metabolic dysfunction-associated steatohepatitis: From weight loss to liver direct outcomes. Is it possible to include them as a therapeutic option?",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43241051/",
-          "fonte": "PubMed · Best practice & research. Clinical gastroenterology",
+          "titulo": "Optical Coherence Tomography in Kidney Transplantation: Current Role and Future Potential.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43242262/",
+          "fonte": "PubMed · Clinical transplantation",
+          "data": "2026 Dec"
+        },
+        {
+          "titulo": "Outcomes Following Pulmonary Resection in Oligometastatic Non-Small Cell Lung Cancer: A Meta-Analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43241769/",
+          "fonte": "PubMed · Thoracic cancer",
           "data": "2026 Dec"
         }
       ]
@@ -296,6 +310,12 @@
       "nome": "Clínica Médica",
       "itens": [
         {
+          "titulo": "Patient Involvement in Neurogastroenterology and Motility: From Invited Guests to Equal Partners.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43242341/",
+          "fonte": "PubMed · Neurogastroenterology and motility",
+          "data": "2026 Dec"
+        },
+        {
           "titulo": "OVERCOMING ADVERSITY: THE FUKUSHIMA NUCLEAR ACCIDENT AND THE FUTURE OF RADIOTHERANOSTICS.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43239829/",
           "fonte": "PubMed · Problemy radiatsiinoi medytsyny ta radiobiolohii",
@@ -324,12 +344,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43235792/",
           "fonte": "PubMed · Zhongguo dang dai er ke za zhi = Chinese journal of contemporary pediatrics",
           "data": "2026 Dec 15"
-        },
-        {
-          "titulo": "Index Selection Methods in External Control Arms: A Narrative Review of Methods and a Secondary Analysis of a Systematic Review of Hemato-Oncology Externally Controlled Studies.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43233426/",
-          "fonte": "PubMed · JCO clinical cancer informatics",
-          "data": "2026 Oct-Dec"
         }
       ]
     },
