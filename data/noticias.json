@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-27T06:49:48.209Z",
+  "atualizadoEm": "2026-12-28T07:18:50.037Z",
   "oficiais": [
     {
       "titulo": "El Niño: PAHO warns health risks could increase across the Americas in 2027",
@@ -187,6 +187,30 @@
       "nome": "Cirurgia",
       "itens": [
         {
+          "titulo": "[Contemporary diagnosis and treatment of Graves' orbitopathy].",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43243609/",
+          "fonte": "PubMed · Orvosi hetilap",
+          "data": "2026 Dec 27"
+        },
+        {
+          "titulo": "Regional Citrate Anticoagulation for Continuous Kidney Replacement Therapy: Evidence, Safety Monitoring, and Clinical Implementation.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43243561/",
+          "fonte": "PubMed · Medical science monitor : international medical journal of experimental and clinical research",
+          "data": "2026 Dec 27"
+        },
+        {
+          "titulo": "Surgical Treatment Options for Isolated Medial Compartment Knee Osteoarthritis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43243477/",
+          "fonte": "PubMed · JBJS reviews",
+          "data": "2026 Dec 1"
+        },
+        {
+          "titulo": "Posterior Cervical Surgery for Degenerative Cervical Myelopathy: Laminoplasty vs. Fusion.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43243474/",
+          "fonte": "PubMed · JBJS reviews",
+          "data": "2026 Dec 1"
+        },
+        {
           "titulo": "The emerging role of artificial intelligence in cardiac transplantation.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43242701/",
           "fonte": "PubMed · Current opinion in organ transplantation",
@@ -197,30 +221,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43242700/",
           "fonte": "PubMed · Current opinion in organ transplantation",
           "data": "2027 Feb 1"
-        },
-        {
-          "titulo": "Exercise intolerance after heart transplantation: pathophysiology, physiologic assessment, and rehabilitation.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43242699/",
-          "fonte": "PubMed · Current opinion in organ transplantation",
-          "data": "2027 Feb 1"
-        },
-        {
-          "titulo": "AI-Enhanced External-to-Internal Respiratory Motion Mapping for Robot-Assisted Thoracoabdominal Interventions: A Narrative Review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43242583/",
-          "fonte": "PubMed · The international journal of medical robotics + computer assisted surgery : MRCAS",
-          "data": "2026 Dec"
-        },
-        {
-          "titulo": "Optical Coherence Tomography in Kidney Transplantation: Current Role and Future Potential.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43242262/",
-          "fonte": "PubMed · Clinical transplantation",
-          "data": "2026 Dec"
-        },
-        {
-          "titulo": "Outcomes Following Pulmonary Resection in Oligometastatic Non-Small Cell Lung Cancer: A Meta-Analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43241769/",
-          "fonte": "PubMed · Thoracic cancer",
-          "data": "2026 Dec"
         }
       ]
     },
@@ -269,6 +269,12 @@
       "nome": "Psiquiatria e Saúde Mental",
       "itens": [
         {
+          "titulo": "Psychopathology and political power: Perspectives on mental incapacity in governmental leadership from forensic psychiatry to constitutional law.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43243620/",
+          "fonte": "PubMed · Psychiatria Danubina",
+          "data": "2026 Nov"
+        },
+        {
           "titulo": "Toward a Life-Cycle Psychoanalytic Education and Identity: Building on the Anna Freud Tradition.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43227322/",
           "fonte": "PubMed · Psychoanalytic review",
@@ -297,12 +303,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43187872/",
           "fonte": "PubMed · Current psychiatry reports",
           "data": "2026 Dec 15"
-        },
-        {
-          "titulo": "Künstliche Intelligenz in der Schweizer Psychotherapielandschaft: Eine Umfrage und narrative Einordnung / Artificial Intelligence in the Swiss Psychotherapy Landscape: A Survey and Narrative Overview.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43168388/",
-          "fonte": "PubMed · Zeitschrift fur Psychosomatische Medizin und Psychotherapie",
-          "data": "2026 Dec"
         }
       ]
     },
