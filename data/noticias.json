@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-28T07:18:50.037Z",
+  "atualizadoEm": "2026-12-29T07:14:04.643Z",
   "oficiais": [
     {
       "titulo": "El Niño: PAHO warns health risks could increase across the Americas in 2027",
@@ -146,6 +146,18 @@
       "nome": "Pediatria",
       "itens": [
         {
+          "titulo": "The Safety of Cosmetic Procedures in Pediatric Dermatology: A Systematic Review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43248713/",
+          "fonte": "PubMed · Saudi medical journal",
+          "data": "2027 Jan"
+        },
+        {
+          "titulo": "Rethinking the economic impact of pediatric food as medicine: from healthcare savings to community ownership.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43244711/",
+          "fonte": "PubMed · Current opinion in pediatrics",
+          "data": "2027 Feb 1"
+        },
+        {
           "titulo": "Pediatric robotic airway surgery: current practices and analogous approaches.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43218686/",
           "fonte": "PubMed · Journal of robotic surgery",
@@ -168,18 +180,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43174867/",
           "fonte": "PubMed · Nutrients",
           "data": "2026 Nov 22"
-        },
-        {
-          "titulo": "[Narrative medicine in pediatrics: a feasibility study at the pediatrics division of the Bordeaux University Hospital].",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43167034/",
-          "fonte": "PubMed · Soins; la revue de reference infirmiere",
-          "data": "2026 Dec"
-        },
-        {
-          "titulo": "Changing concepts in the genetics of craniosynostosis: A pediatric neurology perspective.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43166998/",
-          "fonte": "PubMed · Seminars in pediatric neurology",
-          "data": "2026 Dec"
         }
       ]
     },
@@ -187,40 +187,40 @@
       "nome": "Cirurgia",
       "itens": [
         {
-          "titulo": "[Contemporary diagnosis and treatment of Graves' orbitopathy].",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43243609/",
-          "fonte": "PubMed · Orvosi hetilap",
-          "data": "2026 Dec 27"
+          "titulo": "ESCMID/ESOT guidelines on vaccination of adult solid organ transplant recipients.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43249628/",
+          "fonte": "PubMed · Transplant international : official journal of the European Society for Organ Transplantation",
+          "data": "2026"
         },
         {
-          "titulo": "Regional Citrate Anticoagulation for Continuous Kidney Replacement Therapy: Evidence, Safety Monitoring, and Clinical Implementation.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43243561/",
-          "fonte": "PubMed · Medical science monitor : international medical journal of experimental and clinical research",
-          "data": "2026 Dec 27"
+          "titulo": "NIR-II Fluorescence Probes and Imaging Platforms for Precision Surgery of Urological Tumors: Translational Opportunities and Challenges.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43249199/",
+          "fonte": "PubMed · International journal of nanomedicine",
+          "data": "2026"
         },
         {
-          "titulo": "Surgical Treatment Options for Isolated Medial Compartment Knee Osteoarthritis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43243477/",
-          "fonte": "PubMed · JBJS reviews",
-          "data": "2026 Dec 1"
+          "titulo": "Risk Assessment and Nursing Management for Patients with Cardiovascular Comorbidities Undergoing Non-Cardiac Surgery.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43248781/",
+          "fonte": "PubMed · Clinical interventions in aging",
+          "data": "2026"
         },
         {
-          "titulo": "Posterior Cervical Surgery for Degenerative Cervical Myelopathy: Laminoplasty vs. Fusion.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43243474/",
-          "fonte": "PubMed · JBJS reviews",
-          "data": "2026 Dec 1"
+          "titulo": "Association between device-derived daily step counts and patient-reported outcomes after total hip and knee arthroplasty: a systematic review and meta-analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43248075/",
+          "fonte": "PubMed · Frontiers in public health",
+          "data": "2026"
         },
         {
-          "titulo": "The emerging role of artificial intelligence in cardiac transplantation.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43242701/",
-          "fonte": "PubMed · Current opinion in organ transplantation",
-          "data": "2027 Feb 1"
+          "titulo": "Perioperative immunotherapy for intrahepatic cholangiocarcinoma: immune resistance, emerging biomarkers and surgical translation.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43247498/",
+          "fonte": "PubMed · Frontiers in immunology",
+          "data": "2026"
         },
         {
-          "titulo": "Current Opinion in Organ Transplantation: screening and management of cardiac allograft vasculopathy.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43242700/",
-          "fonte": "PubMed · Current opinion in organ transplantation",
-          "data": "2027 Feb 1"
+          "titulo": "The immune ecology of residual disease in acute myeloid leukemia: niche protection, immune editing, and relapse evolution.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43247423/",
+          "fonte": "PubMed · Frontiers in immunology",
+          "data": "2026"
         }
       ]
     },
@@ -269,6 +269,12 @@
       "nome": "Psiquiatria e Saúde Mental",
       "itens": [
         {
+          "titulo": "Autism Spectrum Disorder without intellectual disability in criminal justice settings: Forensic psychiatric implications. A narrative review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43244634/",
+          "fonte": "PubMed · Psychiatrike = Psychiatriki",
+          "data": "2026 Dec 16"
+        },
+        {
           "titulo": "Psychopathology and political power: Perspectives on mental incapacity in governmental leadership from forensic psychiatry to constitutional law.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43243620/",
           "fonte": "PubMed · Psychiatria Danubina",
@@ -297,24 +303,12 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43188366/",
           "fonte": "PubMed · Psychotherapie, Psychosomatik, medizinische Psychologie",
           "data": "2026 Dec"
-        },
-        {
-          "titulo": "Between Silence and Safety: Forest Therapy, Embodiment, and Mental Health in Integrative Psychiatry.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43187872/",
-          "fonte": "PubMed · Current psychiatry reports",
-          "data": "2026 Dec 15"
         }
       ]
     },
     "clinica": {
       "nome": "Clínica Médica",
       "itens": [
-        {
-          "titulo": "Patient Involvement in Neurogastroenterology and Motility: From Invited Guests to Equal Partners.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43242341/",
-          "fonte": "PubMed · Neurogastroenterology and motility",
-          "data": "2026 Dec"
-        },
         {
           "titulo": "OVERCOMING ADVERSITY: THE FUKUSHIMA NUCLEAR ACCIDENT AND THE FUTURE OF RADIOTHERANOSTICS.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43239829/",
@@ -344,6 +338,12 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43235792/",
           "fonte": "PubMed · Zhongguo dang dai er ke za zhi = Chinese journal of contemporary pediatrics",
           "data": "2026 Dec 15"
+        },
+        {
+          "titulo": "Index Selection Methods in External Control Arms: A Narrative Review of Methods and a Secondary Analysis of a Systematic Review of Hemato-Oncology Externally Controlled Studies.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43233426/",
+          "fonte": "PubMed · JCO clinical cancer informatics",
+          "data": "2026 Oct-Dec"
         }
       ]
     },
