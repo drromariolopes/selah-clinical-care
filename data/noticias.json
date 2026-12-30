@@ -1,6 +1,27 @@
 {
-  "atualizadoEm": "2026-12-29T07:14:04.643Z",
+  "atualizadoEm": "2026-12-30T06:59:14.043Z",
   "oficiais": [
+    {
+      "titulo": "QuickStats: Percentage of Adults Aged ≥18 Years with Any Difficulty Seeing Even When Wearing Glasses or Contact Lenses, by Age Group - United States, 2025",
+      "link": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=342778&c=767393",
+      "fonte": "CDC · MMWR (EUA)",
+      "data": "Tue, 29 Dec 2026 18:00:00 GMT",
+      "imagem": ""
+    },
+    {
+      "titulo": "Emergency Department Visits Related to Anxiety and Depression - United States, 2022-2025",
+      "link": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=342778&c=767392",
+      "fonte": "CDC · MMWR (EUA)",
+      "data": "Tue, 29 Dec 2026 18:00:00 GMT",
+      "imagem": ""
+    },
+    {
+      "titulo": "Injuries and Deaths Related to Pedal Bicycles, Electric Bicycles, and Electric Scooters - Washington, 2020-2025",
+      "link": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=342778&c=767391",
+      "fonte": "CDC · MMWR (EUA)",
+      "data": "Tue, 29 Dec 2026 18:00:00 GMT",
+      "imagem": ""
+    },
     {
       "titulo": "El Niño: PAHO warns health risks could increase across the Americas in 2027",
       "link": "https://www.paho.org/en/news/22-12-2026-nino-paho-warns-health-risks-could-increase-across-americas-2027",
@@ -37,13 +58,6 @@
       "imagem": ""
     },
     {
-      "titulo": "Surveillance Summaries: Cryptosporidiosis Outbreak Transmission Patterns - United States, 2018-2024",
-      "link": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=342778&c=767114",
-      "fonte": "CDC · MMWR (EUA)",
-      "data": "Tue, 15 Dec 2026 18:00:00 GMT",
-      "imagem": ""
-    },
-    {
       "titulo": "PAHO launches regional roadmap to strengthen action on air quality and health",
       "link": "https://www.paho.org/en/news/14-12-2026-paho-launches-regional-roadmap-strengthen-action-air-quality-and-health",
       "fonte": "OPAS/PAHO (Américas, incl. Brasil)",
@@ -72,20 +86,6 @@
       "imagem": "https://www.paho.org/sites/default/files/styles/max_650x650/public/2026/12/migrantes-1250px.jpg?itok=HZiXzEoo"
     },
     {
-      "titulo": "QuickStats: Percentage of Residential Care Communities That Use Electronic Health Records, by Number of Beds - United States, 2018, 2020, 2022, and 2025",
-      "link": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=342778&c=767037",
-      "fonte": "CDC · MMWR (EUA)",
-      "data": "Thu, 10 Dec 2026 18:00:00 GMT",
-      "imagem": ""
-    },
-    {
-      "titulo": "Severe Pertussis - United States, 2016-2024",
-      "link": "https://tools.cdc.gov/api/embed/downloader/download.asp?m=342778&c=767036",
-      "fonte": "CDC · MMWR (EUA)",
-      "data": "Thu, 10 Dec 2026 18:00:00 GMT",
-      "imagem": ""
-    },
-    {
       "titulo": "Circulating vaccine-derived poliovirus type 1 – Syrian Arab Republic",
       "link": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON628",
       "fonte": "OMS · Disease Outbreak News (mundo)",
@@ -104,6 +104,18 @@
     "emergencia": {
       "nome": "Medicina de Emergência",
       "itens": [
+        {
+          "titulo": "Hospital Emergency and Disaster Preparedness in Qatar: A Systematic Literature Review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43251880/",
+          "fonte": "PubMed · Disaster medicine and public health preparedness",
+          "data": "2026 Dec 29"
+        },
+        {
+          "titulo": "Pediatric Myocarditis: Diagnosis and Management in the Emergency Department.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43251625/",
+          "fonte": "PubMed · Pediatric emergency care",
+          "data": "2027 Jan 1"
+        },
         {
           "titulo": "[International evolution of respiratory support strategies for very preterm infants and evidence from China: from technology introduction to strategic innovation].",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43235791/",
@@ -127,18 +139,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43231196/",
           "fonte": "PubMed · Clinical and investigative medicine. Medecine clinique et experimentale",
           "data": "2026 Dec"
-        },
-        {
-          "titulo": "Trauma retrieval, transfer and triage as interconnected emergency care pathways within organised trauma systems: A scoping review and evidence map.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43228435/",
-          "fonte": "PubMed · BMJ open",
-          "data": "2026 Dec 21"
-        },
-        {
-          "titulo": "High-flow nasal cannula versus conventional oxygen therapy in adults with acute hypoxemic respiratory failure: an updated systematic review, meta-analysis and trial sequential analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43224272/",
-          "fonte": "PubMed · BMC pulmonary medicine",
-          "data": "2026 Oct 3"
         }
       ]
     },
@@ -187,39 +187,39 @@
       "nome": "Cirurgia",
       "itens": [
         {
-          "titulo": "ESCMID/ESOT guidelines on vaccination of adult solid organ transplant recipients.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43249628/",
-          "fonte": "PubMed · Transplant international : official journal of the European Society for Organ Transplantation",
-          "data": "2026"
+          "titulo": "Digital Twin Technology in Postoperative Patient Monitoring, Applications, Nursing Implications, and Research Gaps: Scoping Review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43253216/",
+          "fonte": "PubMed · JMIR nursing",
+          "data": "2026 Dec 29"
         },
         {
-          "titulo": "NIR-II Fluorescence Probes and Imaging Platforms for Precision Surgery of Urological Tumors: Translational Opportunities and Challenges.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43249199/",
-          "fonte": "PubMed · International journal of nanomedicine",
-          "data": "2026"
+          "titulo": "Migration patterns of cemented femoral stems in hip replacement: a systematic review and meta-analysis of clinical radiostereometric analysis cohort studies.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43253025/",
+          "fonte": "PubMed · Acta orthopaedica",
+          "data": "2026 Dec 28"
         },
         {
-          "titulo": "Risk Assessment and Nursing Management for Patients with Cardiovascular Comorbidities Undergoing Non-Cardiac Surgery.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43248781/",
-          "fonte": "PubMed · Clinical interventions in aging",
-          "data": "2026"
+          "titulo": "Modulation of Distributed Brain Networks Through Focal Interventions in Movement Disorders.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43252771/",
+          "fonte": "PubMed · Revista de neurologia",
+          "data": "2026 Dec 7"
         },
         {
-          "titulo": "Association between device-derived daily step counts and patient-reported outcomes after total hip and knee arthroplasty: a systematic review and meta-analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43248075/",
-          "fonte": "PubMed · Frontiers in public health",
-          "data": "2026"
+          "titulo": "Obstetric Anal Sphincter Injury Investigation and Management.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43252741/",
+          "fonte": "PubMed · British journal of hospital medicine (London, England : 2005)",
+          "data": "2026 Dec 22"
         },
         {
-          "titulo": "Perioperative immunotherapy for intrahepatic cholangiocarcinoma: immune resistance, emerging biomarkers and surgical translation.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43247498/",
-          "fonte": "PubMed · Frontiers in immunology",
-          "data": "2026"
+          "titulo": "Transplant Immunology in the 21st Century: Mechanisms, Biomarkers, and Therapeutic Frontiers.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43252688/",
+          "fonte": "PubMed · Frontiers in bioscience (Landmark edition)",
+          "data": "2026 Dec 18"
         },
         {
-          "titulo": "The immune ecology of residual disease in acute myeloid leukemia: niche protection, immune editing, and relapse evolution.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43247423/",
-          "fonte": "PubMed · Frontiers in immunology",
+          "titulo": "Genetics of osteopetrosis: pathogenesis, clinical heterogeneity, and emerging therapies.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43252004/",
+          "fonte": "PubMed · Frontiers in endocrinology",
           "data": "2026"
         }
       ]
