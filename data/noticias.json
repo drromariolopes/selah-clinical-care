@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-30T06:59:14.043Z",
+  "atualizadoEm": "2026-12-31T07:01:47.871Z",
   "oficiais": [
     {
       "titulo": "QuickStats: Percentage of Adults Aged ≥18 Years with Any Difficulty Seeing Even When Wearing Glasses or Contact Lenses, by Age Group - United States, 2025",
@@ -105,6 +105,12 @@
       "nome": "Medicina de Emergência",
       "itens": [
         {
+          "titulo": "Bystander use of automated external defibrillators in OHCA - gender differences, context modifiers, and clinical implications.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43256848/",
+          "fonte": "PubMed · Annals of agricultural and environmental medicine : AAEM",
+          "data": "2026 Dec 17"
+        },
+        {
           "titulo": "Hospital Emergency and Disaster Preparedness in Qatar: A Systematic Literature Review.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43251880/",
           "fonte": "PubMed · Disaster medicine and public health preparedness",
@@ -133,18 +139,18 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43233363/",
           "fonte": "PubMed · Critical care explorations",
           "data": "2026 Dec 1"
-        },
-        {
-          "titulo": "The effects of preventive nursing for neonates with respiratory distress syndrome: A meta-analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43231196/",
-          "fonte": "PubMed · Clinical and investigative medicine. Medecine clinique et experimentale",
-          "data": "2026 Dec"
         }
       ]
     },
     "pediatria": {
       "nome": "Pediatria",
       "itens": [
+        {
+          "titulo": "[The future of neonatology: a critical assessment of its foundations, limitations, and emerging priorities. A narrative review].",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43257976/",
+          "fonte": "PubMed · Revista de la Facultad de Ciencias Medicas (Cordoba, Argentina)",
+          "data": "2026 Dec 17"
+        },
         {
           "titulo": "The Safety of Cosmetic Procedures in Pediatric Dermatology: A Systematic Review.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43248713/",
@@ -174,12 +180,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43193079/",
           "fonte": "PubMed · Advances in kidney disease and health",
           "data": "2026 Nov"
-        },
-        {
-          "titulo": "Multimodal Preoperative Care in Paediatric Surgery: Prehabilitation and Medical Optimisation-A Narrative Review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43174867/",
-          "fonte": "PubMed · Nutrients",
-          "data": "2026 Nov 22"
         }
       ]
     },
@@ -187,40 +187,40 @@
       "nome": "Cirurgia",
       "itens": [
         {
-          "titulo": "Digital Twin Technology in Postoperative Patient Monitoring, Applications, Nursing Implications, and Research Gaps: Scoping Review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43253216/",
-          "fonte": "PubMed · JMIR nursing",
-          "data": "2026 Dec 29"
+          "titulo": "Pericarditis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43258103/",
+          "fonte": "PubMed · The New England journal of medicine",
+          "data": "2026 Dec 31"
         },
         {
-          "titulo": "Migration patterns of cemented femoral stems in hip replacement: a systematic review and meta-analysis of clinical radiostereometric analysis cohort studies.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43253025/",
-          "fonte": "PubMed · Acta orthopaedica",
-          "data": "2026 Dec 28"
+          "titulo": "A Rare Lumbar Intraspinal Gas Cyst Treated by Unilateral Biportal Endoscopy: A Case Report and Literature Review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43257350/",
+          "fonte": "PubMed · Journal of visualized experiments : JoVE",
+          "data": "2026 Dec 1"
         },
         {
-          "titulo": "Modulation of Distributed Brain Networks Through Focal Interventions in Movement Disorders.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43252771/",
-          "fonte": "PubMed · Revista de neurologia",
-          "data": "2026 Dec 7"
+          "titulo": "Mechanisms, Targets, and Clinical Advances of Deep Brain Stimulation in Parkinson's Disease: A Narrative Review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43257237/",
+          "fonte": "PubMed · Journal of visualized experiments : JoVE",
+          "data": "2026 Dec 8"
         },
         {
-          "titulo": "Obstetric Anal Sphincter Injury Investigation and Management.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43252741/",
-          "fonte": "PubMed · British journal of hospital medicine (London, England : 2005)",
+          "titulo": "Multimodal Infection Prevention Bundles in Brain Tumor Surgery: From Antimicrobial Stewardship to Perioperative Quality Improvement-A Narrative Review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43257235/",
+          "fonte": "PubMed · Journal of visualized experiments : JoVE",
           "data": "2026 Dec 22"
         },
         {
-          "titulo": "Transplant Immunology in the 21st Century: Mechanisms, Biomarkers, and Therapeutic Frontiers.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43252688/",
-          "fonte": "PubMed · Frontiers in bioscience (Landmark edition)",
-          "data": "2026 Dec 18"
+          "titulo": "Reconsidering Anastomotic Support to Prevent Biliary Stricture after Choledochojejunostomy.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43257120/",
+          "fonte": "PubMed · Journal of visualized experiments : JoVE",
+          "data": "2026 Nov 27"
         },
         {
-          "titulo": "Genetics of osteopetrosis: pathogenesis, clinical heterogeneity, and emerging therapies.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43252004/",
-          "fonte": "PubMed · Frontiers in endocrinology",
-          "data": "2026"
+          "titulo": "Frostbite management - experience of two centres and review of the literature.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43256847/",
+          "fonte": "PubMed · Annals of agricultural and environmental medicine : AAEM",
+          "data": "2026 Dec 17"
         }
       ]
     },
@@ -269,6 +269,12 @@
       "nome": "Psiquiatria e Saúde Mental",
       "itens": [
         {
+          "titulo": "Psychiatry, pluralistic global mental health and the role of sub-Saharan Africa: a narrative review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43256882/",
+          "fonte": "PubMed · Journal of global health",
+          "data": "2026 Dec 30"
+        },
+        {
           "titulo": "Autism Spectrum Disorder without intellectual disability in criminal justice settings: Forensic psychiatric implications. A narrative review.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43244634/",
           "fonte": "PubMed · Psychiatrike = Psychiatriki",
@@ -291,12 +297,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43196257/",
           "fonte": "PubMed · Laboratory animals",
           "data": "2026 Dec"
-        },
-        {
-          "titulo": "From psychoanalysis to psychoplastogens: The intellectual legacy and future of research at The Menninger Clinic.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43191511/",
-          "fonte": "PubMed · Bulletin of the Menninger Clinic",
-          "data": "2026 Fall"
         },
         {
           "titulo": "[Between Survival and Recovery: Psychosomatic Aspects of Intensive Care Medicine].",
@@ -340,10 +340,10 @@
           "data": "2026 Dec 15"
         },
         {
-          "titulo": "Index Selection Methods in External Control Arms: A Narrative Review of Methods and a Secondary Analysis of a Systematic Review of Hemato-Oncology Externally Controlled Studies.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43233426/",
-          "fonte": "PubMed · JCO clinical cancer informatics",
-          "data": "2026 Oct-Dec"
+          "titulo": "Quality of clinical practice guidelines on precision oncology in biliary tract cancers: a systematic review using AGREE II and AGREE-REX.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43229022/",
+          "fonte": "PubMed · BMC cancer",
+          "data": "2026 Oct 14"
         }
       ]
     },
@@ -391,6 +391,13 @@
   },
   "carreiraNoticias": [
     {
+      "titulo": "Enamed 2027: publicado edital com diretrizes e prazos para instituições de educação superior",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2027-publicado-edital-com-diretrizes-e-prazos-para-instituicoes-de-educacao-superior",
+      "fonte": "INEP · ENAMED",
+      "data": "2026-12-30",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2027-publicado-edital-com-diretrizes-e-prazos-para-instituicoes-de-educacao-superior/whatsapp-image-2026-12-30-at-12-11-25.jpeg/@@images/3befcd6b-3a6e-4a2a-bbe8-e5c9e339e452.jpeg"
+    },
+    {
       "titulo": "Universidades federais lideram em medicina com conceito 4 ou 5",
       "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/universidades-federais-lideram-em-medicina-com-conceito-4-ou-5",
       "fonte": "INEP · ENAMED",
@@ -417,13 +424,6 @@
       "fonte": "INEP · Revalida",
       "data": "2026-12-04",
       "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-divulgado-resultado-definitivo-da-primeira-etapa/portal-03-07-ii.png/@@images/c154115c-a273-4c81-a8ef-3a7ac1cf22d5.png"
-    },
-    {
-      "titulo": "Enamed 2026: Inep divulga resultados e gabarito definitivo",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-inep-divulga-resultados-e-gabarito-definitivo",
-      "fonte": "INEP · ENAMED",
-      "data": "2026-12-04",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-inep-divulga-resultados-e-gabarito-definitivo/portal-16-06-1.png/@@images/f7221ece-563c-4853-a0a4-9db863f8cb17.png"
     },
     {
       "titulo": "Inep anuncia segunda etapa do Revalida para 14 de março de 2027",
