@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-31T07:01:47.871Z",
+  "atualizadoEm": "2027-01-01T07:05:03.067Z",
   "oficiais": [
     {
       "titulo": "QuickStats: Percentage of Adults Aged ≥18 Years with Any Difficulty Seeing Even When Wearing Glasses or Contact Lenses, by Age Group - United States, 2025",
@@ -111,40 +111,52 @@
           "data": "2026 Dec 17"
         },
         {
+          "titulo": "Extracorporeal Life Support and Mechanical Circulatory Support: A Primer for the Critical Care Transport Clinician.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43254439/",
+          "fonte": "PubMed · Air medical journal",
+          "data": "2027 Jan-Feb"
+        },
+        {
+          "titulo": "Education, Simulation-Based Training, and Competency Assessment for Mechanical Circulatory Support Transport Teams.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43254437/",
+          "fonte": "PubMed · Air medical journal",
+          "data": "2027 Jan-Feb"
+        },
+        {
+          "titulo": "Advancing Out-of-Hospital Cardiac Arrest Care: Integrating Artificial Intelligence Into the Delivery and Management of Extracorporeal Cardiopulmonary Resuscitation.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43254435/",
+          "fonte": "PubMed · Air medical journal",
+          "data": "2027 Jan-Feb"
+        },
+        {
+          "titulo": "Bleeding and Transfusion During Interfacility ECMO Transport: A Retrospective Cohort Study.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43254434/",
+          "fonte": "PubMed · Air medical journal",
+          "data": "2027 Jan-Feb"
+        },
+        {
           "titulo": "Hospital Emergency and Disaster Preparedness in Qatar: A Systematic Literature Review.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43251880/",
           "fonte": "PubMed · Disaster medicine and public health preparedness",
           "data": "2026 Dec 29"
-        },
-        {
-          "titulo": "Pediatric Myocarditis: Diagnosis and Management in the Emergency Department.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43251625/",
-          "fonte": "PubMed · Pediatric emergency care",
-          "data": "2027 Jan 1"
-        },
-        {
-          "titulo": "[International evolution of respiratory support strategies for very preterm infants and evidence from China: from technology introduction to strategic innovation].",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43235791/",
-          "fonte": "PubMed · Zhongguo dang dai er ke za zhi = Chinese journal of contemporary pediatrics",
-          "data": "2026 Dec 15"
-        },
-        {
-          "titulo": "Recommendations for cardiac screening and management of cardiovascular conditions in adult professional football players: a FIFA consensus statement.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43234471/",
-          "fonte": "PubMed · British journal of sports medicine",
-          "data": "2026 Dec 23"
-        },
-        {
-          "titulo": "Lung-Protective Ventilation in Children: A Scoping Review of Driving Pressure and Mechanical Power Metrics.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43233363/",
-          "fonte": "PubMed · Critical care explorations",
-          "data": "2026 Dec 1"
         }
       ]
     },
     "pediatria": {
       "nome": "Pediatria",
       "itens": [
+        {
+          "titulo": "Advancing Early Relational Health Since the 2021 American Academy of Pediatrics Policy Statement.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43263217/",
+          "fonte": "PubMed · Pediatrics",
+          "data": "2027 Jan 1"
+        },
+        {
+          "titulo": "A National Research Agenda on Early Relational Health and Clinical Practice Transformation.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43263213/",
+          "fonte": "PubMed · Pediatrics",
+          "data": "2027 Jan 1"
+        },
         {
           "titulo": "[The future of neonatology: a critical assessment of its foundations, limitations, and emerging priorities. A narrative review].",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43257976/",
@@ -168,18 +180,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43218686/",
           "fonte": "PubMed · Journal of robotic surgery",
           "data": "2026 Dec 21"
-        },
-        {
-          "titulo": "Mapping Paediatric Emergency Care Readiness in Rural and Metropolitan Australia: A Desktop Policy Review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43200639/",
-          "fonte": "PubMed · The Australian journal of rural health",
-          "data": "2026 Dec"
-        },
-        {
-          "titulo": "Using Artificial Intelligence in Pediatric Nephrology: A Review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43193079/",
-          "fonte": "PubMed · Advances in kidney disease and health",
-          "data": "2026 Nov"
         }
       ]
     },
@@ -187,40 +187,40 @@
       "nome": "Cirurgia",
       "itens": [
         {
-          "titulo": "Pericarditis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43258103/",
-          "fonte": "PubMed · The New England journal of medicine",
+          "titulo": "Endocarditis risk after Melody and SAPIEN transcatheter pulmonary valve implantation: a systematic review and meta-analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43263610/",
+          "fonte": "PubMed · Open heart",
           "data": "2026 Dec 31"
         },
         {
-          "titulo": "A Rare Lumbar Intraspinal Gas Cyst Treated by Unilateral Biportal Endoscopy: A Case Report and Literature Review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43257350/",
-          "fonte": "PubMed · Journal of visualized experiments : JoVE",
-          "data": "2026 Dec 1"
+          "titulo": "Systematic review of the rate of postoperative periprosthetic fracture around composite beam femoral stems.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43263188/",
+          "fonte": "PubMed · The bone & joint journal",
+          "data": "2027 Jan 1"
         },
         {
-          "titulo": "Mechanisms, Targets, and Clinical Advances of Deep Brain Stimulation in Parkinson's Disease: A Narrative Review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43257237/",
-          "fonte": "PubMed · Journal of visualized experiments : JoVE",
-          "data": "2026 Dec 8"
+          "titulo": "Do people with acute myeloid leukaemia and high-risk myelodysplastic neoplasms benefit from pretransplantation chemotherapy?",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43263161/",
+          "fonte": "PubMed · The Lancet. Haematology",
+          "data": "2027 Jan"
         },
         {
-          "titulo": "Multimodal Infection Prevention Bundles in Brain Tumor Surgery: From Antimicrobial Stewardship to Perioperative Quality Improvement-A Narrative Review.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43257235/",
+          "titulo": "Traditional Chinese Medicine-Based Interventions After Trabeculectomy for Glaucoma: A Systematic Review and Meta-Analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43261999/",
           "fonte": "PubMed · Journal of visualized experiments : JoVE",
-          "data": "2026 Dec 22"
+          "data": "2026 Dec 24"
         },
         {
-          "titulo": "Reconsidering Anastomotic Support to Prevent Biliary Stricture after Choledochojejunostomy.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43257120/",
-          "fonte": "PubMed · Journal of visualized experiments : JoVE",
-          "data": "2026 Nov 27"
+          "titulo": "Cytosine base editing in porcine donor engineering: a critical evidence gap and off-target safety concerns in xenotransplantation.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43260961/",
+          "fonte": "PubMed · Frontiers in immunology",
+          "data": "2026"
         },
         {
-          "titulo": "Frostbite management - experience of two centres and review of the literature.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43256847/",
-          "fonte": "PubMed · Annals of agricultural and environmental medicine : AAEM",
-          "data": "2026 Dec 17"
+          "titulo": "Halting insulitis: the rationale and potential for immune resetting via autologous hematopoietic stem cell transplantation in type 1 diabetes.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43260908/",
+          "fonte": "PubMed · Frontiers in immunology",
+          "data": "2026"
         }
       ]
     },
@@ -287,6 +287,12 @@
           "data": "2026 Nov"
         },
         {
+          "titulo": "ENCePP (European Network of Centres for Pharmacoepidemiology and Pharmacovigilance) Special Series. Data Protection Aspects of Pharmacoepidemiological Research in Europe.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43234587/",
+          "fonte": "PubMed · Pharmacoepidemiology and drug safety",
+          "data": "2027 Jan"
+        },
+        {
           "titulo": "Toward a Life-Cycle Psychoanalytic Education and Identity: Building on the Anna Freud Tradition.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43227322/",
           "fonte": "PubMed · Psychoanalytic review",
@@ -297,18 +303,18 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43196257/",
           "fonte": "PubMed · Laboratory animals",
           "data": "2026 Dec"
-        },
-        {
-          "titulo": "[Between Survival and Recovery: Psychosomatic Aspects of Intensive Care Medicine].",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43188366/",
-          "fonte": "PubMed · Psychotherapie, Psychosomatik, medizinische Psychologie",
-          "data": "2026 Dec"
         }
       ]
     },
     "clinica": {
       "nome": "Clínica Médica",
       "itens": [
+        {
+          "titulo": "Patient-reported outcomes in oncology: four decades of progress, impact, and future directions.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43258582/",
+          "fonte": "PubMed · The Lancet. Oncology",
+          "data": "2027 Jan"
+        },
         {
           "titulo": "OVERCOMING ADVERSITY: THE FUKUSHIMA NUCLEAR ACCIDENT AND THE FUTURE OF RADIOTHERANOSTICS.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43239829/",
@@ -338,12 +344,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43235792/",
           "fonte": "PubMed · Zhongguo dang dai er ke za zhi = Chinese journal of contemporary pediatrics",
           "data": "2026 Dec 15"
-        },
-        {
-          "titulo": "Quality of clinical practice guidelines on precision oncology in biliary tract cancers: a systematic review using AGREE II and AGREE-REX.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43229022/",
-          "fonte": "PubMed · BMC cancer",
-          "data": "2026 Oct 14"
         }
       ]
     },
@@ -363,6 +363,12 @@
           "data": "2026 Dec 1"
         },
         {
+          "titulo": "Evidence-Based Clinical Practice Guidelines on Epidural Stimulation for Chronic Pain: A Consensus Report From a Multispecialty Working Group From the North American Neuromodulation Society.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43179264/",
+          "fonte": "PubMed · Neuromodulation : journal of the International Neuromodulation Society",
+          "data": "2027 Jan"
+        },
+        {
           "titulo": "AMIB Guidelines on circulatory shock: evaluation, monitoring, and hemodynamic assessment.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43171626/",
           "fonte": "PubMed · Critical care science",
@@ -379,72 +385,9 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43138618/",
           "fonte": "PubMed · European journal of anaesthesiology",
           "data": "2027 Jan 1"
-        },
-        {
-          "titulo": "Asia-Pacific clinical practice guidelines for the use of long-acting growth hormone in pediatric growth disorders: addressing regional formulations, expanded indications, and real-world evidence.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43123278/",
-          "fonte": "PubMed · World journal of pediatrics : WJP",
-          "data": "2026 Dec"
         }
       ]
     }
   },
-  "carreiraNoticias": [
-    {
-      "titulo": "Enamed 2027: publicado edital com diretrizes e prazos para instituições de educação superior",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2027-publicado-edital-com-diretrizes-e-prazos-para-instituicoes-de-educacao-superior",
-      "fonte": "INEP · ENAMED",
-      "data": "2026-12-30",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2027-publicado-edital-com-diretrizes-e-prazos-para-instituicoes-de-educacao-superior/whatsapp-image-2026-12-30-at-12-11-25.jpeg/@@images/3befcd6b-3a6e-4a2a-bbe8-e5c9e339e452.jpeg"
-    },
-    {
-      "titulo": "Universidades federais lideram em medicina com conceito 4 ou 5",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/universidades-federais-lideram-em-medicina-com-conceito-4-ou-5",
-      "fonte": "INEP · ENAMED",
-      "data": "2026-12-17",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/universidades-federais-lideram-em-medicina-com-conceito-4-ou-5/portal-19-6-enamed.png/@@images/d01e216f-d396-49b2-9bab-29656cc081a3.png"
-    },
-    {
-      "titulo": "Prounistas e cotistas têm desempenho acima da média no Enamed",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/prounistas-e-cotistas-tem-desempenho-acima-da-media-no-enamed",
-      "fonte": "INEP · ENAMED",
-      "data": "2026-12-17",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/prounistas-e-cotistas-tem-desempenho-acima-da-media-no-enamed/portal-imagem-17-12-1.jpeg/@@images/89317556-d3f8-47af-87e3-952f363ca93b.jpeg"
-    },
-    {
-      "titulo": "Enamed 2026 aponta melhoria na qualidade da formação médica no Brasil",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-aponta-melhoria-na-qualidade-da-formacao-medica-no-brasil",
-      "fonte": "INEP · ENAMED",
-      "data": "2026-12-16",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-aponta-melhoria-na-qualidade-da-formacao-medica-no-brasil/enamed-1.jpeg/@@images/4da4927c-25a2-4140-9b41-a6f043ed7041.jpeg"
-    },
-    {
-      "titulo": "Revalida 2026/2: divulgado resultado definitivo da primeira etapa",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-divulgado-resultado-definitivo-da-primeira-etapa",
-      "fonte": "INEP · Revalida",
-      "data": "2026-12-04",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-divulgado-resultado-definitivo-da-primeira-etapa/portal-03-07-ii.png/@@images/c154115c-a273-4c81-a8ef-3a7ac1cf22d5.png"
-    },
-    {
-      "titulo": "Inep anuncia segunda etapa do Revalida para 14 de março de 2027",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/inep-anuncia-segunda-etapa-do-revalida-para-14-de-marco-de-2027",
-      "fonte": "INEP · Revalida",
-      "data": "2026-11-12",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/inep-anuncia-segunda-etapa-do-revalida-para-14-de-marco-de-2027/portal-10-07-ii.png/@@images/6715524e-3e8c-4884-8bc3-66b63fc64727.png"
-    },
-    {
-      "titulo": "Revalida 2026/2: resultado de pedidos que dão direito à isenção sai em 19/10",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-resultado-de-pedidos-que-dao-direito-a-isencao-sai-em-19-10",
-      "fonte": "INEP · Revalida",
-      "data": "2026-10-16",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-resultado-de-pedidos-que-dao-direito-a-isencao-sai-em-19-10/portal-10-07-v1.png/@@images/e3d5777a-e54f-49f2-b916-3d16d61aa84e.png"
-    },
-    {
-      "titulo": "Revalida 2026/2: resultado da análise da documentação da 1ª etapa está disponível",
-      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-resultado-da-analise-da-documentacao-da-1a-etapa-esta-disponivel",
-      "fonte": "INEP · Revalida",
-      "data": "2026-10-09",
-      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-resultado-da-analise-da-documentacao-da-1a-etapa-esta-disponivel/portal-10-07-ii.png/@@images/22250922-d8b0-40e7-a501-ad209501893b.png"
-    }
-  ]
+  "carreiraNoticias": []
 }
