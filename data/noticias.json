@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2027-01-01T07:05:03.067Z",
+  "atualizadoEm": "2027-01-02T06:49:35.228Z",
   "oficiais": [
     {
       "titulo": "QuickStats: Percentage of Adults Aged ≥18 Years with Any Difficulty Seeing Even When Wearing Glasses or Contact Lenses, by Age Group - United States, 2025",
@@ -187,40 +187,40 @@
       "nome": "Cirurgia",
       "itens": [
         {
+          "titulo": "Adiposity Changes Following Anterior Cruciate Ligament Rupture: A Systematic Review With Longitudinal Meta-analysis.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43263953/",
+          "fonte": "PubMed · The Journal of orthopaedic and sports physical therapy",
+          "data": "2027 Jan"
+        },
+        {
+          "titulo": "The 2026 Formal EU-US ACL Rehabilitation Consensus: An ESSKA-AOSSM-AASPT Initiative: Part I-Prevention, Nonoperative Treatment, and Prerehabilitation.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43263939/",
+          "fonte": "PubMed · JOSPT open",
+          "data": "2027 Jan"
+        },
+        {
+          "titulo": "Tunnel Convergence in Anterior Cruciate Ligament Reconstruction Augmented With a Lateral Extra-articular Procedure: A Systematic Review.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43263923/",
+          "fonte": "PubMed · The American journal of sports medicine",
+          "data": "2027 Jan"
+        },
+        {
+          "titulo": "Lighting the Future of Neuro-Oncology: Laser Interstitial Thermal Therapy for Brain Tumours.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43263896/",
+          "fonte": "PubMed · JPMA. The Journal of the Pakistan Medical Association",
+          "data": "2026 Nov"
+        },
+        {
+          "titulo": "Role Of Intraoperative Neurophysiological Monitoring In Intradural Extramedullary Spinal Tumours: Current Evidence And Selective Indications.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43263849/",
+          "fonte": "PubMed · JPMA. The Journal of the Pakistan Medical Association",
+          "data": "2026 Dec"
+        },
+        {
           "titulo": "Endocarditis risk after Melody and SAPIEN transcatheter pulmonary valve implantation: a systematic review and meta-analysis.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43263610/",
           "fonte": "PubMed · Open heart",
           "data": "2026 Dec 31"
-        },
-        {
-          "titulo": "Systematic review of the rate of postoperative periprosthetic fracture around composite beam femoral stems.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43263188/",
-          "fonte": "PubMed · The bone & joint journal",
-          "data": "2027 Jan 1"
-        },
-        {
-          "titulo": "Do people with acute myeloid leukaemia and high-risk myelodysplastic neoplasms benefit from pretransplantation chemotherapy?",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43263161/",
-          "fonte": "PubMed · The Lancet. Haematology",
-          "data": "2027 Jan"
-        },
-        {
-          "titulo": "Traditional Chinese Medicine-Based Interventions After Trabeculectomy for Glaucoma: A Systematic Review and Meta-Analysis.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43261999/",
-          "fonte": "PubMed · Journal of visualized experiments : JoVE",
-          "data": "2026 Dec 24"
-        },
-        {
-          "titulo": "Cytosine base editing in porcine donor engineering: a critical evidence gap and off-target safety concerns in xenotransplantation.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43260961/",
-          "fonte": "PubMed · Frontiers in immunology",
-          "data": "2026"
-        },
-        {
-          "titulo": "Halting insulitis: the rationale and potential for immune resetting via autologous hematopoietic stem cell transplantation in type 1 diabetes.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43260908/",
-          "fonte": "PubMed · Frontiers in immunology",
-          "data": "2026"
         }
       ]
     },
@@ -310,6 +310,12 @@
       "nome": "Clínica Médica",
       "itens": [
         {
+          "titulo": "AI and Digital Health in Cardiovascular Medicine: Webcast Dec 8 2026.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/43264848/",
+          "fonte": "PubMed · Methodist DeBakey cardiovascular journal",
+          "data": "2026"
+        },
+        {
           "titulo": "Patient-reported outcomes in oncology: four decades of progress, impact, and future directions.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/43258582/",
           "fonte": "PubMed · The Lancet. Oncology",
@@ -338,12 +344,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/43238003/",
           "fonte": "PubMed · Current oncology (Toronto, Ont.)",
           "data": "2026 Nov 25"
-        },
-        {
-          "titulo": "[Development, current status, and future of the discipline of pediatric endocrinology and inherited metabolic diseases].",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/43235792/",
-          "fonte": "PubMed · Zhongguo dang dai er ke za zhi = Chinese journal of contemporary pediatrics",
-          "data": "2026 Dec 15"
         }
       ]
     },
@@ -389,5 +389,62 @@
       ]
     }
   },
-  "carreiraNoticias": []
+  "carreiraNoticias": [
+    {
+      "titulo": "Enamed 2027: publicado edital com diretrizes e prazos para instituições de educação superior",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2027-publicado-edital-com-diretrizes-e-prazos-para-instituicoes-de-educacao-superior",
+      "fonte": "INEP · ENAMED",
+      "data": "2026-12-30",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2027-publicado-edital-com-diretrizes-e-prazos-para-instituicoes-de-educacao-superior/whatsapp-image-2026-12-30-at-12-11-25.jpeg/@@images/3befcd6b-3a6e-4a2a-bbe8-e5c9e339e452.jpeg"
+    },
+    {
+      "titulo": "Universidades federais lideram em medicina com conceito 4 ou 5",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/universidades-federais-lideram-em-medicina-com-conceito-4-ou-5",
+      "fonte": "INEP · ENAMED",
+      "data": "2026-12-17",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/universidades-federais-lideram-em-medicina-com-conceito-4-ou-5/portal-19-6-enamed.png/@@images/d01e216f-d396-49b2-9bab-29656cc081a3.png"
+    },
+    {
+      "titulo": "Prounistas e cotistas têm desempenho acima da média no Enamed",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/prounistas-e-cotistas-tem-desempenho-acima-da-media-no-enamed",
+      "fonte": "INEP · ENAMED",
+      "data": "2026-12-17",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/prounistas-e-cotistas-tem-desempenho-acima-da-media-no-enamed/portal-imagem-17-12-1.jpeg/@@images/89317556-d3f8-47af-87e3-952f363ca93b.jpeg"
+    },
+    {
+      "titulo": "Enamed 2026 aponta melhoria na qualidade da formação médica no Brasil",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-aponta-melhoria-na-qualidade-da-formacao-medica-no-brasil",
+      "fonte": "INEP · ENAMED",
+      "data": "2026-12-16",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-aponta-melhoria-na-qualidade-da-formacao-medica-no-brasil/enamed-1.jpeg/@@images/4da4927c-25a2-4140-9b41-a6f043ed7041.jpeg"
+    },
+    {
+      "titulo": "Revalida 2026/2: divulgado resultado definitivo da primeira etapa",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-divulgado-resultado-definitivo-da-primeira-etapa",
+      "fonte": "INEP · Revalida",
+      "data": "2026-12-04",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-divulgado-resultado-definitivo-da-primeira-etapa/portal-03-07-ii.png/@@images/c154115c-a273-4c81-a8ef-3a7ac1cf22d5.png"
+    },
+    {
+      "titulo": "Inep anuncia segunda etapa do Revalida para 14 de março de 2027",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/inep-anuncia-segunda-etapa-do-revalida-para-14-de-marco-de-2027",
+      "fonte": "INEP · Revalida",
+      "data": "2026-11-12",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/inep-anuncia-segunda-etapa-do-revalida-para-14-de-marco-de-2027/portal-10-07-ii.png/@@images/6715524e-3e8c-4884-8bc3-66b63fc64727.png"
+    },
+    {
+      "titulo": "Revalida 2026/2: resultado de pedidos que dão direito à isenção sai em 19/10",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-resultado-de-pedidos-que-dao-direito-a-isencao-sai-em-19-10",
+      "fonte": "INEP · Revalida",
+      "data": "2026-10-16",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-resultado-de-pedidos-que-dao-direito-a-isencao-sai-em-19-10/portal-10-07-v1.png/@@images/e3d5777a-e54f-49f2-b916-3d16d61aa84e.png"
+    },
+    {
+      "titulo": "Revalida 2026/2: resultado da análise da documentação da 1ª etapa está disponível",
+      "link": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-resultado-da-analise-da-documentacao-da-1a-etapa-esta-disponivel",
+      "fonte": "INEP · Revalida",
+      "data": "2026-10-09",
+      "imagem": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/revalida/revalida-2026-2-resultado-da-analise-da-documentacao-da-1a-etapa-esta-disponivel/portal-10-07-ii.png/@@images/22250922-d8b0-40e7-a501-ad209501893b.png"
+    }
+  ]
 }
